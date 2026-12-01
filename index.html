@@ -419,6 +419,57 @@ body.has-savebar .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 @media (max-width:900px){.res-grid{grid-template-columns:1fr}.side{position:static}}
 @media (max-width:600px){.people{grid-template-columns:1fr}}
 
+/* Vagas e bicos: visual suave */
+.soft-page .res-top{background:linear-gradient(180deg,var(--sec-blue),var(--bg));border-bottom:0;padding-block:18px 8px}
+.soft-page .crumbs{margin-bottom:6px}
+.res-title{font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.res-title small{display:block;font-family:var(--fb);font-size:14px;font-weight:500;color:var(--ink-3);margin-top:4px;letter-spacing:0}
+.soft-page .search{border-radius:999px;border-color:transparent;box-shadow:0 2px 6px rgba(20,35,58,.05),0 10px 30px rgba(20,35,58,.08);padding:5px;gap:4px}
+.soft-page .search label{padding:0 16px}
+.soft-page .search .btn{border-radius:999px;min-height:46px}
+.qf-row{display:flex;gap:8px;align-items:center;margin-top:14px}
+.qf{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;flex:1;min-width:0}
+.soft-page > .res-top .qf#bicoCats{margin-top:14px}
+.qf::-webkit-scrollbar{display:none}
+.qf button,.qf-more{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--card);box-shadow:0 1px 3px rgba(20,35,58,.08);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;min-height:38px;white-space:nowrap}
+.qf button:hover,.qf-more:hover{color:var(--ink)}
+.qf button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:none}
+.qf-more[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+.qf-n{min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.soft-page .filters{margin-top:8px;padding:12px;background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(20,35,58,.06)}
+.soft-page .filters select{border-radius:999px;border-color:var(--line);background:var(--bg)}
+.soft-page .filters .btn{border-radius:999px}
+.soft-page .res-grid{padding-top:16px}
+.soft-page .jlist{gap:12px}
+.soft-page .jcard{border:0;border-radius:18px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(20,35,58,.05),0 6px 20px rgba(20,35,58,.06);transition:transform .15s,box-shadow .15s}
+.soft-page .jcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,35,58,.06),0 14px 30px rgba(20,35,58,.10)}
+.soft-page .jcard.mine{box-shadow:0 0 0 2px var(--accent),0 6px 20px rgba(20,35,58,.06)}
+.soft-page .jcard .lg{border-radius:14px}
+.soft-page .meta{gap:6px}
+.soft-page .meta li{background:var(--bg-alt);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.soft-page .meta li.money{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.soft-page .meta li.money svg{color:var(--accent)}
+.soft-page .desc{color:var(--ink-3)}
+.soft-page .jc-acts{display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.soft-page .jc-acts .btn{border-radius:999px;min-height:40px;padding:8px 18px;font-size:14px}
+.soft-page .jc-acts .btn-ghost{border:0;background:var(--bg-alt);color:var(--ink)}
+.soft-page .jc-acts .btn-ghost:hover{background:var(--brand-soft);color:var(--brand)}
+.save-btn{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg-alt);color:var(--ink-3);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.save-btn:hover{color:var(--brand)}
+.save-btn[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand)}
+.save-btn[aria-pressed="true"] svg{fill:currentColor}
+.soft-page .pill{border-radius:999px;padding:3px 10px}
+.price{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.price small{font-family:var(--fb);font-size:13px;font-weight:500;color:var(--ink-3)}
+.soft-page .side .sbox{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(20,35,58,.05),0 6px 20px rgba(20,35,58,.06)}
+.soft-page .side .sbox.blue{background:linear-gradient(160deg,var(--brand-soft),var(--card))}
+.soft-page .side .btn{border-radius:999px}
+.soft-page .empty{border:0;border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(20,35,58,.05),0 6px 20px rgba(20,35,58,.06);padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.soft-page .empty .e-ic{width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.soft-page .more .btn{border-radius:999px}
+@media (prefers-reduced-motion:reduce){.soft-page .jcard{transition:none}.soft-page .jcard:hover{transform:none}}
+@media (max-width:640px){.soft-page .search{border-radius:20px}.soft-page .search label + label{border-top:1px solid var(--line)}.soft-page .jc-acts .btn{flex:1}.qf-row{flex-wrap:wrap}.qf-row .qf{flex-basis:100%}}
+
 /* Rodapé */
 footer{background:var(--bg-alt);border-top:1px solid var(--line);padding-block:40px 24px;color:var(--ink-2)}
 .f-grid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:24px}
@@ -719,16 +770,21 @@ body.has-notice .help-fab{display:none}
 </div>
 
 <!-- ===== RESULTADOS: VAGAS ===== -->
-<div id="view-vagas" data-view hidden>
+<div id="view-vagas" data-view hidden class="soft-page">
   <div class="res-top">
     <div class="wrap">
       <nav class="crumbs" aria-label="Você está em"><button data-go="inicio">Início</button><span>›</span><button id="crumbAll">Todas as vagas</button><span id="crumbQ"></span></nav>
+      <h1 class="res-title" id="resCount">Vagas</h1>
       <form class="search" id="resSearch" role="search">
         <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" placeholder="Digite um cargo ou palavra-chave" autocomplete="off" enterkeyhint="search" aria-label="Cargo ou palavra-chave"></label>
         <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="place-sel" aria-label="Cidade ou região"></select></label>
         <button class="btn btn-accent" type="submit">Buscar</button>
       </form>
-      <div class="filters">
+      <div class="qf-row">
+        <div class="qf" id="quickF" aria-label="Filtros rápidos"></div>
+        <button class="qf-more" id="moreF" type="button" aria-expanded="false" aria-controls="advF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Mais filtros<span class="qf-n" id="advN" hidden></span></button>
+      </div>
+      <div class="filters" id="advF" hidden>
         <select id="fDate" aria-label="Data"><option value="">Data</option><option value="0">Hoje</option><option value="3">Últimos 3 dias</option><option value="7">Última semana</option></select>
         <select id="fSal" aria-label="Salário"><option value="">Salário</option><option value="1">Até R$ 1.600</option><option value="2">R$ 1.600 a R$ 2.500</option><option value="3">Acima de R$ 2.500</option></select>
         <select id="fType" aria-label="Tipo de vaga"></select>
@@ -740,7 +796,6 @@ body.has-notice .help-fab{display:none}
   </div>
   <div class="wrap res-grid">
     <div>
-      <p class="res-count" id="resCount"></p>
       <div class="jlist" id="jobs"></div>
       <div class="more" style="margin-top:16px"><button class="btn btn-ghost" id="moreBtn">Ver mais vagas</button></div>
     </div>
@@ -749,21 +804,21 @@ body.has-notice .help-fab{display:none}
 </div>
 
 <!-- ===== RESULTADOS: BICOS ===== -->
-<div id="view-bicos" data-view hidden>
+<div id="view-bicos" data-view hidden class="soft-page">
   <div class="res-top">
     <div class="wrap">
       <nav class="crumbs" aria-label="Você está em"><button data-go="inicio">Início</button><span>›</span><span>Bicos e diárias</span></nav>
+      <h1 class="res-title" id="bicoCount">Bicos e diárias</h1>
       <form class="search" id="bicoSearch" role="search">
         <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" placeholder="Pedreiro, diarista, colheita…" autocomplete="off" enterkeyhint="search" aria-label="Buscar bico"></label>
         <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="place-sel" aria-label="Cidade ou região"></select></label>
         <button class="btn btn-accent" type="submit">Buscar</button>
       </form>
-      <div class="cats" id="bicoCats" aria-label="Categorias"></div>
+      <div class="qf" id="bicoCats" aria-label="Categorias"></div>
     </div>
   </div>
   <div class="wrap res-grid">
     <div>
-      <p class="res-count" id="bicoCount"></p>
       <div class="jlist" id="bicos"></div>
     </div>
     <aside class="side">
@@ -1222,7 +1277,7 @@ function confirmDelete(){
   openSheet("Apagar meus dados?",`<p>Isto apaga do aparelho seu perfil, contato, candidaturas, conversas, serviços e vagas que você publicou.</p><p><strong>Não dá para desfazer.</strong></p>`,
   `<button class="btn btn-plain" data-act="perfil">Cancelar</button><button class="btn btn-danger" id="delYes">Apagar tudo</button>`,()=>{
     $("#delYes").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("ej-")&&k!=="ej-tema"&&k!=="ej-aviso").forEach(k=>localStorage.removeItem(k))}catch(e){}
-      P=null;C=null;applied=new Set();posted=[];CONVS=seedConvs();JOBS=JOBS.filter(j=>!j.mine);BICOS=BICOS.filter(b=>!b.mine);WORKERS=WORKERS.filter(w=>!w.mine);
+      P=null;C=null;applied=new Set();posted=[];SAVED=new Set();CONVS=seedConvs();JOBS=JOBS.filter(j=>!j.mine);BICOS=BICOS.filter(b=>!b.mine);WORKERS=WORKERS.filter(w=>!w.mine);
       closeSheet();renderAll();toast("Seus dados foram apagados.")};
   });
 }
@@ -1340,7 +1395,27 @@ $(".popular").addEventListener("click",e=>{const b=e.target.closest("[data-pop]"
 $("#homeSearch").onsubmit=e=>{e.preventDefault();resetFilters();S.q=$("#hq").value.trim();go("vagas");renderJobs()};
 
 /* Vagas (resultados) */
-function resetFilters(){S.q="";S.area="";S.type="";S.sal="";S.date="";S.comp="";S.match=false;S.limit=8}
+function resetFilters(){S.q="";S.area="";S.type="";S.sal="";S.date="";S.comp="";S.match=false;S.saved=false;S.limit=8}
+let SAVED=new Set(load("ej-salvas",[]));
+const BOOKMARK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const QF=[["todas","Todas"],["novas","Novas hoje"],["clt","CLT"],["temp","Temporário"],["meio","Meio período"],["ate","Até R$ 1.600"],["acima","Acima de R$ 2.500"],["salvas","Salvas"]];
+const qfOn=k=>({todas:!S.date&&!S.type&&!S.sal&&!S.saved&&!S.area&&!S.comp&&!S.q&&!S.match,novas:S.date==="0",clt:S.type==="CLT",temp:S.type==="Temporário",meio:S.type==="Meio período",ate:S.sal==="1",acima:S.sal==="3",salvas:!!S.saved})[k];
+function renderQuick(){
+  $("#quickF").innerHTML=QF.map(([k,l])=>`<button type="button" data-qf="${k}" aria-pressed="${qfOn(k)}">${k==="salvas"?BOOKMARK.replace('width="18" height="18"','width="14" height="14"'):""}${l}${k==="salvas"&&SAVED.size?` (${SAVED.size})`:""}</button>`).join("");
+  const n=[S.area,S.comp,S.date&&S.date!=="0",S.sal==="2"].filter(Boolean).length;
+  $("#advN").hidden=!n;$("#advN").textContent=n;
+}
+$("#quickF").addEventListener("click",e=>{const b=e.target.closest("[data-qf]");if(!b)return;const k=b.dataset.qf;
+  if(k==="todas")resetFilters();
+  else if(k==="novas")S.date=S.date==="0"?"":"0";
+  else if(k==="clt"||k==="temp"||k==="meio"){const t={clt:"CLT",temp:"Temporário",meio:"Meio período"}[k];S.type=S.type===t?"":t}
+  else if(k==="ate"||k==="acima"){const v=k==="ate"?"1":"3";S.sal=S.sal===v?"":v}
+  else if(k==="salvas")S.saved=!S.saved;
+  S.limit=8;renderJobs()});
+$("#moreF").onclick=()=>{const a=$("#advF"),open=a.hidden;a.hidden=!open;$("#moreF").setAttribute("aria-expanded",String(open))};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b)return;const id=b.dataset.save;
+  SAVED.has(id)?SAVED.delete(id):SAVED.add(id);plainSave("ej-salvas",[...SAVED]);
+  toast(SAVED.has(id)?"Vaga salva. Veja em “Salvas”.":"Vaga removida das salvas.");renderJobs()});
 function fillFilters(){
   const base=JOBS.filter(j=>inPlace(j.city));
   $("#fArea").innerHTML=`<option value="">Área</option>`+AREAS.map(a=>`<option value="${a}">${a} (${base.filter(j=>j.a===a).length})</option>`).join("");
@@ -1360,24 +1435,26 @@ function jobList(){
   return JOBS.filter(j=>inPlace(j.city)&&(!S.area||j.a===S.area)&&(!S.type||j.k===S.type)&&(!S.comp||j.c===S.comp)
     &&(!S.date||(j.d||0)<=+S.date)
     &&(!S.sal||(S.sal==="1"?salNum(j.s)<1600:S.sal==="2"?salNum(j.s)>=1600&&salNum(j.s)<=2500:salNum(j.s)>2500))
+    &&(!S.saved||SAVED.has(j.id))
     &&(!S.match||!P||P.areas.includes(j.a))&&(!S.q||matches(S.q,`${j.t} ${j.c} ${j.a} ${j.city}`))).sort(byDist);
 }
 function jobCard(j){
-  const done=applied.has(j.id);
+  const done=applied.has(j.id),sv=SAVED.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}</div>
-    <ul class="meta"><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}Presencial · ${esc(j.k)}</li><li>${I.money}<span class="sal">${esc(j.s)}</span></li><li>${I.cal}${pubTxt(j.d||0)}</li></ul>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
+    <ul class="meta"><li class="money">${I.money}${esc(j.s)}</li><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}${esc(j.k)}</li><li>${I.cal}${pubTxt(j.d||0).replace("Publicada ","")}</li></ul>
     <p class="desc">${esc(DESC[j.a]||"")}</p>
-    <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Mais detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
+    <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
   </article>`;
 }
+const emptyHTML=(t,btn)=>`<div class="empty"><span class="e-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><strong>${t}</strong><span class="muted">Tente outra região ou outro filtro.</span>${btn||""}</div>`;
 function renderJobs(){
-  syncFilterUI();
+  syncFilterUI();renderQuick();
   const list=jobList();
-  const label=S.match?"para o seu perfil":S.q?`para “${S.q}”`:S.area?`de ${S.area}`:S.comp?`na empresa ${S.comp},`:"";
-  $("#crumbQ").textContent=label?`› ${S.q||S.area||S.comp||"Para você"}`:"";
-  $("#resCount").textContent=`${list.length} ${list.length===1?"vaga de emprego":"vagas de emprego"} ${label} ${placeTxt()}`.replace(/\s+/g," ");
-  $("#jobs").innerHTML=list.length?list.slice(0,S.limit).map(jobCard).join(""):`<div class="empty">Nenhuma vaga com esses filtros. Tente outra região ou <button class="link" id="emptyClear">limpe os filtros</button>.</div>`;
+  const label=S.saved?(list.length===1?"salva":"salvas"):S.match?"para o seu perfil":S.q?`para “${esc(S.q)}”`:S.area?`de ${esc(S.area)}`:S.comp?`em ${esc(S.comp)}`:"";
+  $("#crumbQ").textContent=label?`› ${S.q||S.area||S.comp||(S.saved?"Salvas":"Para você")}`:"";
+  $("#resCount").innerHTML=`${list.length} ${list.length===1?"vaga":"vagas"} ${label}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · mais próximas primeiro</small>`;
+  $("#jobs").innerHTML=list.length?list.slice(0,S.limit).map(jobCard).join(""):emptyHTML(S.saved?"Você ainda não salvou nenhuma vaga":"Nenhuma vaga com esses filtros",`<button class="btn btn-ghost" id="emptyClear" style="border-radius:999px">Ver todas as vagas</button>`);
   const ec=$("#emptyClear");if(ec)ec.onclick=()=>{resetFilters();renderJobs()};
   $("#moreBtn").hidden=list.length<=S.limit;$("#moreBtn").textContent=`Ver mais vagas (${Math.max(0,list.length-S.limit)})`;
 }
@@ -1408,12 +1485,12 @@ $("#bicoCats").onclick=e=>{const b=e.target.closest("[data-bcat]");if(!b)return;
 $("#bicoSearch").onsubmit=e=>{e.preventDefault();S.bq=$("#bq").value.trim();$("#bq").blur();renderBicos()};
 function renderBicos(){
   const list=BICOS.filter(b=>inPlace(b.city)&&(!S.bcat||b.cat===S.bcat)&&(!S.bq||matches(S.bq,`${b.t} ${b.cat} ${b.who} ${b.city}`))).sort(byDist);
-  $("#bicoCount").textContent=`${list.length} ${list.length===1?"bico":"bicos"} ${placeTxt()}`;
+  $("#bicoCount").innerHTML=`${list.length} ${list.length===1?"bico":"bicos"}${S.bcat?` de ${esc(S.bcat)}`:""}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · pagamento por hora, dia ou serviço</small>`;
   $("#bicos").innerHTML=list.length?list.map(b=>`<article class="jcard${b.mine?" mine":""}">
-    <div class="jc-top"><div class="mn"><h3>${esc(b.t)}</h3><p class="co">${esc(b.who)}</p></div><span class="pill b">${esc(b.cat)}</span></div>
-    <ul class="meta"><li>${I.pin}${cityLabel(b.city)}</li><li>${I.money}<span class="sal">R$ ${esc(b.v)} por ${esc(b.u)}</span></li><li>${I.clock}${esc(b.when)}</li></ul>
-    <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Mais detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
-  </article>`).join(""):`<div class="empty">Nenhum bico com esse filtro. Aumente a região.</div>`;
+    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
+    <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
+    <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
+  </article>`).join(""):emptyHTML("Nenhum bico com esse filtro");
 }
 function openBico(id){
   const b=BICOS.find(x=>x.id===id);if(!b)return;
