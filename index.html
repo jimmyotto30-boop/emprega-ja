@@ -170,9 +170,10 @@ section.alt{background:var(--bg-alt)}
 .how-text p{font-size:17px;color:var(--ink-2);max-width:460px}
 .how-text b{color:var(--ink);font-weight:700}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.how-steps{list-style:none;padding:0;margin:4px 0 6px;display:flex;flex-direction:column;gap:16px;counter-reset:st}
-.how-steps li{font-size:17px;color:var(--ink-2);display:flex;gap:12px;align-items:baseline;counter-increment:st}
-.how-steps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:14px;display:grid;place-items:center;flex-shrink:0;transform:translateY(-2px)}
+.how-steps{list-style:none;padding:0;margin:6px 0 8px;display:flex;flex-direction:column;gap:22px;counter-reset:st}
+.how-steps li{position:relative;display:block;padding-left:48px;min-height:32px;font-size:17px;line-height:32px;color:var(--ink-2);counter-increment:st}
+.how-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;line-height:32px;text-align:center;box-shadow:0 0 0 4px var(--brand-soft)}
+.how-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:-26px;width:2px;background:var(--brand);opacity:.35;border-radius:1px}
 .how-art{display:flex;justify-content:center}
 .stack{position:relative;height:330px;width:100%;max-width:420px;margin:0 auto}
 .mock-job{position:absolute;width:min(300px,82%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px}
