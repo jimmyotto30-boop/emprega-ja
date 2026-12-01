@@ -159,13 +159,23 @@ section.alt{background:var(--bg-alt)}
 .chatband p{color:var(--ink-2);margin-top:8px}
 .chatband .mini{display:flex;flex-direction:column;gap:8px;background:var(--bg-alt);border-radius:12px;padding:16px}
 .center{display:flex;justify-content:center;margin-top:24px}
-.areas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.area{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:18px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink)}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:880px;margin:0 auto}
+.area{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;color:var(--ink);min-height:50px}
 .area:hover{border-color:var(--brand);color:var(--brand)}
-.area .ic{width:44px;height:44px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-family:var(--fd);font-weight:800}
-.area strong{font-size:14px;line-height:1.3}
-.area span{font-size:12px;color:var(--ink-3)}
-.area.g .ic{background:var(--accent-soft);color:var(--accent)}
+.area strong{font-size:14px;font-weight:600;line-height:1.25}
+.area span{font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 8px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.area.g span{color:var(--accent);background:var(--accent-soft)}
+.area.all{border-style:dashed;color:var(--brand)}
+.area.all span{background:none;padding:0;font-size:16px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tip{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s}
+.tip:hover{border-color:var(--brand);transform:translateY(-2px)}
+.tip-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
+.tip.g .tip-tag{color:var(--accent);background:var(--accent-soft)}
+.tip h3{font-size:19px}
+.tip p{font-size:14px;color:var(--ink-2);flex:1}
+.tip-more{font-size:14px;font-weight:600;color:var(--brand)}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}.tip:hover{transform:none}}
 .logos{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .logo-tile{flex:0 0 170px;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;color:var(--ink)}
 .logo-tile:hover{border-color:var(--brand)}
@@ -180,8 +190,7 @@ section.alt{background:var(--bg-alt)}
 .seo-list button{background:none;border:0;padding:5px 0;cursor:pointer;color:var(--ink-2);font-size:14px;text-align:left}
 .seo-list button:hover{color:var(--brand);text-decoration:underline}
 .seo-list small{color:var(--ink-3)}
-@media (max-width:900px){.solutions,.steps,.chatband{grid-template-columns:1fr}.areas{grid-template-columns:repeat(3,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.areas{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.solutions,.steps,.chatband,.tips{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
 
 /* Página de resultados */
 .res-top{border-bottom:1px solid var(--line);padding-block:14px 16px;background:var(--bg)}
@@ -425,15 +434,17 @@ body.has-notice .help-fab{display:none}
     <div class="wrap">
       <h2 class="sec-title">Encontre vagas grátis na <em>sua área</em></h2>
       <div class="areas" id="areas"></div>
-      <div class="center"><button class="btn btn-ghost" data-go="vagas">Descubra vagas na sua área</button></div>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
-      <h2 class="sec-title">As melhores empresas da região <em>contratam aqui</em></h2>
-      <div class="logos" id="logos"></div>
-      <div class="center"><button class="btn btn-ghost" data-go="vagas">Confira todas as vagas</button></div>
+      <h2 class="sec-title">Dicas para <em>conseguir sua vaga</em></h2>
+      <div class="tips">
+        <button class="tip" data-tip="0"><span class="tip-tag">Currículo</span><h3>Monte um currículo simples pelo celular</h3><p>O que colocar, o que deixar de fora e como chamar atenção.</p><span class="tip-more">Ler dicas →</span></button>
+        <button class="tip" data-tip="1"><span class="tip-tag">Entrevista</span><h3>Como se sair bem na entrevista</h3><p>O que levar, o que falar e o que perguntar no final.</p><span class="tip-more">Ler dicas →</span></button>
+        <button class="tip g" data-tip="2"><span class="tip-tag">Segurança</span><h3>Cuidado com golpes de emprego</h3><p>Sinais de vaga falsa e como se proteger.</p><span class="tip-more">Ler dicas →</span></button>
+      </div>
     </div>
   </section>
 
@@ -941,13 +952,18 @@ function renderHome(){
   const fresh=base.filter(j=>(j.d||0)===0);
   $("#hNew").textContent=fresh.length;
   $("#artRows").innerHTML=fresh.slice(0,4).map(j=>`<div class="art-row"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><b>${esc(j.t)}</b><small>${esc(j.c)}</small></div><em>${esc(j.s.split(" +")[0])}</em></div>`).join("");
-  $("#areas").innerHTML=AREAS.slice(0,11).map(a=>{const n=base.filter(j=>j.a===a).length;return `<button class="area" data-area="${a}"><span class="ic">${esc(a[0])}</span><strong>${a}</strong><span>${n} ${n===1?"vaga":"vagas"}</span></button>`}).join("")+`<button class="area g" data-go="bicos"><span class="ic">B</span><strong>Bicos e diárias</strong><span>${BICOS.filter(b=>inPlace(b.city)).length} bicos</span></button>`;
-  const m=new Map();base.filter(j=>!j.mine).forEach(j=>m.set(j.c,(m.get(j.c)||0)+1));
-  $("#logos").innerHTML=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([c,n])=>`<button class="logo-tile" data-comp="${esc(c)}"><span class="lg" style="background:${colorFor(c)}">${esc(initials(c))}</span><strong>${esc(c)}</strong><span>${n} ${n===1?"vaga":"vagas"}</span></button>`).join("")||`<p class="muted">Nenhuma empresa nesta região ainda.</p>`;
+  const top=AREAS.map(a=>[a,base.filter(j=>j.a===a).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("#areas").innerHTML=top.map(([a,n])=>`<button class="area" data-area="${a}"><strong>${a}</strong><span>${n}</span></button>`).join("")
+    +`<button class="area g" data-go="bicos"><strong>Bicos e diárias</strong><span>${BICOS.filter(b=>inPlace(b.city)).length}</span></button>`
+    +`<button class="area all" data-go="vagas"><strong>Todas as áreas</strong><span aria-hidden="true">→</span></button>`;
   renderSeo();
 }
 $("#areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(!b)return;resetFilters();S.area=b.dataset.area;go("vagas");renderJobs()});
-$("#logos").addEventListener("click",e=>{const b=e.target.closest("[data-comp]");if(!b)return;resetFilters();S.comp=b.dataset.comp;go("vagas");renderJobs()});
+const TIPS=[
+ ["Monte um currículo simples pelo celular",["Comece com nome, cidade e um telefone ou e-mail que você usa.","Liste os últimos trabalhos, inclusive bicos e trabalhos informais.","Escreva o que você sabe fazer: atender cliente, dirigir, cozinhar, operar máquina.","Não precisa colocar CPF, documentos nem foto.","Leia tudo de novo antes de enviar para corrigir erros."]],
+ ["Como se sair bem na entrevista",["Chegue 10 minutos antes e leve RG e carteira de trabalho, se tiver.","Veja antes o que a empresa faz e quais são os produtos ou serviços.","Conte exemplos reais do que você já fez em outros trabalhos.","No final, pergunte sobre horário, salário e benefícios.","Agradeça e pergunte quando terá retorno."]],
+ ["Cuidado com golpes de emprego",["Nenhuma empresa séria cobra para você participar da seleção.","Desconfie de salário muito alto para pouco trabalho.","Não envie foto de documentos pelo chat antes da contratação.","Faça a entrevista na empresa ou em lugar público.","Se pedirem dinheiro ou dados bancários, pare a conversa."]]];
+$$("[data-tip]").forEach(b=>b.onclick=()=>{const[t,items]=TIPS[+b.dataset.tip];openSheet(t,`<ul class="sol-list">${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`,`<button class="btn btn-brand" data-go="vagas">Ver vagas</button>`)});
 function renderSeo(){
   $$("[data-seo]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.seo===S.seo)));
   let items=[];
