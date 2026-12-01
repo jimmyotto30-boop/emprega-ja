@@ -1,11 +1,12 @@
 # Emprega Já
 
-Protótipo de site de vagas de emprego e bicos com foco regional (teste: Capitão Poço, Pará).
+Site de vagas de emprego e bicos com foco regional (teste: Capitão Poço, Pará).
 
-- **Sou funcionário**: buscar vagas, criar perfil, candidatar-se com 1 toque.
+- **Início**: busca por cargo e cidade, áreas, empresas e vagas em alta.
+- **Busca de vagas**: filtros de data, salário, tipo, área e empresa; detalhes e candidatura com 1 clique.
 - **Bicos e diárias**: trabalhos por hora, diária ou empreitada.
-- **Sou patrão**: publicar vaga ou bico e ver trabalhadores disponíveis.
-- **Chat** entre funcionário e patrão (respostas simuladas).
+- **Para contratantes**: anunciar vaga ou bico e ver pessoas disponíveis.
+- **Chat** entre contratado e contratante, e **assistente de ajuda**.
+- **LGPD**: consentimento, contato protegido, ver/copiar/apagar dados. Detalhes em [LGPD.md](LGPD.md).
 
-É uma página única (`index.html`), sem servidor. Vagas, empresas e conversas são exemplos.
-O que o visitante cadastra fica salvo só no navegador dele.
+Página única (`index.html`), sem servidor. Vagas, empresas e conversas são exemplos.
