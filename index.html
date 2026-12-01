@@ -381,7 +381,7 @@ body.has-notice .help-fab{display:none}
       <div>
         <span class="eyebrow"><i></i><span id="hNew">0</span> vagas novas hoje</span>
         <h1>Seu próximo emprego está <em>perto de você</em>.</h1>
-        <p class="lead">Vagas e bicos <span data-where>no nordeste do Pará</span>. Candidate-se grátis e fale direto com quem contrata.</p>
+        <p class="lead">Vagas e bicos <span data-where>na Região Norte</span>. Candidate-se grátis e fale direto com quem contrata.</p>
         <form class="search" id="homeSearch" role="search">
           <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="Digite um cargo ou palavra-chave" autocomplete="off" enterkeyhint="search" aria-label="Cargo ou palavra-chave"></label>
           <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="place-sel" aria-label="Cidade ou região"></select></label>
@@ -522,7 +522,7 @@ body.has-notice .help-fab{display:none}
 <div id="view-contratante" data-view hidden>
   <div class="hero" style="padding-block:36px 40px">
     <div class="wrap">
-      <h1>Anuncie vagas grátis e contrate <em data-where>no nordeste do Pará</em></h1>
+      <h1>Anuncie vagas grátis e contrate <em data-where>na Região Norte</em></h1>
       <p class="lead">Emprego fixo ou bico. Os candidatos falam com você pelo chat.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button><button class="btn btn-ghost" data-scroll="pessoas">Ver pessoas disponíveis</button></div>
     </div>
@@ -630,7 +630,7 @@ const I={
 const CP="Capitão Poço";
 // cidade: [UF, região, km aproximados de Capitão Poço]
 const CITIES={"Capitão Poço":["PA","Norte",0],"Ourém":["PA","Norte",30],"Garrafão do Norte":["PA","Norte",45],"Irituia":["PA","Norte",55],"Nova Esperança do Piriá":["PA","Norte",60],"São Miguel do Guamá":["PA","Norte",95],"Capanema":["PA","Norte",110],"Bragança":["PA","Norte",150],"Castanhal":["PA","Norte",150],"Paragominas":["PA","Norte",200],"Ananindeua":["PA","Norte",200],"Belém":["PA","Norte",210],"Macapá":["AP","Norte",null],"Manaus":["AM","Norte",null],"Palmas":["TO","Norte",null],"Porto Velho":["RO","Norte",null],"Fortaleza":["CE","Nordeste",null],"São Paulo":["SP","Sudeste",null],"Goiânia":["GO","Centro-Oeste",null],"Curitiba":["PR","Sul",null]};
-const PLACES=[["ne","Nordeste do Pará","no nordeste do Pará"],["pa","Todo o Pará","no Pará"],["norte","Região Norte","na Região Norte"],["br","Todo o Brasil","em todo o Brasil"]];
+const PLACES=[["norte","Região Norte","na Região Norte"],["pa","Todo o Pará","no Pará"],["br","Todo o Brasil","em todo o Brasil"]];
 const AREAS=["Comercial e vendas","Administrativo","Serviços gerais","Logística e transporte","Informática e TI","Saúde","Finanças","Indústria","Construção civil","Gastronomia","Agro e rural","Educação"];
 const TYPES=["CLT","Temporário","Meio período","Jovem aprendiz","Estágio"];
 const BCATS=["Pedreiro e servente","Diarista e limpeza","Roçagem e capina","Colheita","Eletricista e encanador","Pintura","Frete e mudança","Cuidador(a)","Garçom e eventos"];
@@ -765,12 +765,12 @@ function buildData(servicos){
   WORKERS=[...servicos,...BASE_WORKERS];
 }
 buildData([]);
-const S={view:"inicio",place:load("ej-local","ne"),q:"",area:"",type:"",sal:"",date:"",comp:"",match:false,limit:8,bq:"",bcat:"",seo:"cidade",pendingApply:null};
-if(!PLACES.some(p=>p[0]===S.place))S.place="ne";
+const S={view:"inicio",place:load("ej-local","norte"),q:"",area:"",type:"",sal:"",date:"",comp:"",match:false,limit:8,bq:"",bcat:"",seo:"cidade",pendingApply:null};
+if(!PLACES.some(p=>p[0]===S.place))S.place="norte";
 
 const km=c=>(CITIES[c]||[])[2];
 const cityLabel=c=>{const x=CITIES[c];return x?`${esc(c)}, ${x[0]}`:esc(c)};
-function inPlace(c){const x=CITIES[c];if(!x)return S.place==="br";const[uf,reg,k]=x;switch(S.place){case"ne":return k!=null&&k<=160;case"pa":return uf==="PA";case"norte":return reg==="Norte";default:return true}}
+function inPlace(c){const x=CITIES[c];if(!x)return S.place==="br";const[uf,reg,k]=x;switch(S.place){case"pa":return uf==="PA";case"norte":return reg==="Norte";default:return true}}
 const byDist=(a,b)=>(b.mine?1:0)-(a.mine?1:0)||(km(a.city)??9999)-(km(b.city)??9999)||(a.d||0)-(b.d||0);
 const placeTxt=()=>PLACES.find(p=>p[0]===S.place)[2];
 const cityOpts=sel=>Object.keys(CITIES).map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
