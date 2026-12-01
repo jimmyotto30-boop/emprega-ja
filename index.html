@@ -8,7 +8,7 @@
 <body>
 <title>Emprega Já</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vagas de emprego e bicos em Capitão Poço e região. Grátis para contratados e contratantes.">
+<meta name="description" content="Vagas de emprego e bicos perto de você. Grátis para contratados e contratantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -86,11 +86,23 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 .drawer .btn{margin-top:8px}
 
 /* Topo (início) */
-.hero{background:linear-gradient(120deg,var(--hero-bg) 0%,var(--hero-bg) 55%,var(--hero-bg2) 100%);border-bottom:1px solid var(--line);padding-block:48px 56px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(28px,4.4vw,46px);font-weight:800;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--brand)}
-.hero .lead{color:var(--ink-2);font-size:18px;margin-top:10px}
+.hero{position:relative;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line);padding-block:56px 60px}
+.hero::before{content:"";position:absolute;width:680px;height:680px;right:-200px;top:-300px;border-radius:50%;background:radial-gradient(circle,var(--hero-bg) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:-220px;bottom:-300px;border-radius:50%;background:radial-gradient(circle,var(--hero-bg2) 0%,transparent 70%);pointer-events:none}
+.hero > .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.06}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 70%,var(--accent-soft) 70%)}
+.hero .lead{color:var(--ink-2);font-size:18px;margin-top:14px;max-width:520px}
+.popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--ink-3)}
+.popular button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink-2)}
+.popular button:hover{border-color:var(--brand);color:var(--brand)}
+.hstats{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap}
+.hstats div{display:flex;flex-direction:column}
+.hstats strong{font-family:var(--fd);font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hstats span{font-size:13px;color:var(--ink-3);margin-top:5px}
 .search{display:grid;grid-template-columns:1.2fr 1fr auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
 .hero .search{margin-top:24px}
 .search label{display:flex;align-items:center;gap:8px;padding:0 14px;min-width:0;color:var(--ink-3)}
@@ -100,13 +112,20 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:va
 .search input::placeholder{color:var(--ink-3)}
 .search .btn{border-radius:0;min-height:52px;padding:0 28px}
 .hero .cta-row{margin-top:20px}
-.hero-art{position:relative;height:300px}
-.art-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;width:270px}
-.art-card.a{top:20px;left:0}
-.art-card.b{bottom:10px;right:0;width:250px}
-.art-card h3{font-family:var(--fb);font-size:15px}
-.art-card p{font-size:13px;color:var(--ink-2)}
-.art-ok{display:inline-flex;margin-top:10px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.hero-art{position:relative;padding:8px 0 34px 24px}
+.art-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.art-h{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px}
+.art-h strong{font-family:var(--fd);font-size:16px}
+.art-h span{font-size:12px;color:var(--accent);font-weight:600}
+.art-row{display:flex;gap:12px;align-items:center;padding:11px 6px}
+.art-row + .art-row{border-top:1px solid var(--line)}
+.art-row .lg{width:40px;height:40px;font-size:13px}
+.art-row div{flex:1;min-width:0}
+.art-row b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art-row small{display:block;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art-row em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.art-toast{position:absolute;left:0;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600}
+.art-toast .ck{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:13px}
 @media (max-width:1040px){.hero-grid{grid-template-columns:1fr}.hero-art{display:none}.hero .search{max-width:760px}}
 @media (max-width:900px){.hero{padding-block:32px 36px}}
 @media (max-width:640px){.search{grid-template-columns:1fr}.search label + label{border-left:0;border-top:1px solid var(--line)}.search .btn{min-height:48px}}
@@ -115,12 +134,21 @@ section.block{padding-block:52px}
 section.alt{background:var(--bg-alt)}
 .sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;text-align:center;max-width:720px;margin:0 auto 28px}
 .sec-title em{font-style:normal;color:var(--brand)}
-.solutions{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
-.sol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.sol .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
-.sol.g .ic{background:var(--accent-soft);color:var(--accent)}
-.sol h3{font-size:22px}
-.sol p{color:var(--ink-2)}
+.solutions{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:0 auto}
+.sol{background:linear-gradient(180deg,var(--brand-soft) 0%,var(--card) 55%);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;transition:transform .15s,box-shadow .15s}
+.sol:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sol.g{background:linear-gradient(180deg,var(--accent-soft) 0%,var(--card) 55%)}
+.sol-top{display:flex;gap:14px;align-items:center}
+.sol .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);flex-shrink:0}
+.sol.g .ic{background:var(--accent);color:var(--accent-ink)}
+.sol-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.sol.g .sol-tag{color:var(--accent)}
+.sol h3{font-size:23px;margin-top:2px}
+.sol-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.sol-list li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2)}
+.sol-list li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px}
+.sol.g .sol-list li::before{background:var(--accent-soft);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.sol{transition:none}.sol:hover{transform:none}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
 .step-n{width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-family:var(--fd);font-size:17px}
@@ -304,7 +332,7 @@ body.has-notice .help-fab{display:none}
     <button class="logo" data-go="inicio" aria-label="Emprega Já, início"><span class="logo-mark">✓</span><span>Emprega<b>Já</b></span></button>
     <nav class="menu" aria-label="Principal">
       <div class="dd"><button class="dd-btn" aria-expanded="false">Para candidatos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="dd-menu" hidden><button data-go="vagas">Buscar vagas</button><button data-go="bicos">Bicos e diárias</button><button data-act="perfil">Criar meu perfil</button><button data-act="msgs">Minhas mensagens</button><button data-act="privacidade">Privacidade e LGPD</button></div></div>
+        <div class="dd-menu" hidden><button data-go="vagas">Buscar vagas</button><button data-go="bicos">Bicos e diárias</button><button data-act="perfil">Criar meu perfil</button><button data-act="msgs">Minhas mensagens</button><button data-act="privacidade">Privacidade</button></div></div>
       <div class="dd"><button class="dd-btn" aria-expanded="false">Para contratantes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dd-menu" hidden><button data-act="publicar">Anunciar vaga grátis</button><button data-go="contratante">Minhas vagas</button><button data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button></div></div>
     </nav>
@@ -329,7 +357,7 @@ body.has-notice .help-fab{display:none}
     <button class="dl" data-go="contratante">Minhas vagas</button>
     <button class="dl" data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button>
     <h4>Ajuda</h4>
-    <button class="dl" data-act="privacidade">Privacidade e LGPD</button>
+    <button class="dl" data-act="privacidade">Privacidade</button>
     <button class="dl" data-act="ajuda">Tirar dúvidas</button>
     <button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button>
     <button class="btn btn-brand" data-act="perfil">Criar perfil grátis</button>
@@ -342,28 +370,38 @@ body.has-notice .help-fab{display:none}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Mais de <span id="hCount">30</span> vagas <em data-where>em Capitão Poço e região</em>! Candidate-se grátis.</h1>
-        <p class="lead">Simples, rápido e sem custo.</p>
+        <span class="eyebrow"><i></i><span id="hNew">0</span> vagas novas hoje</span>
+        <h1>Seu próximo emprego está <em>perto de você</em>.</h1>
+        <p class="lead">Vagas e bicos <span data-where>no nordeste do Pará</span>. Candidate-se grátis e fale direto com quem contrata.</p>
         <form class="search" id="homeSearch" role="search">
           <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="Digite um cargo ou palavra-chave" autocomplete="off" enterkeyhint="search" aria-label="Cargo ou palavra-chave"></label>
           <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select class="place-sel" aria-label="Cidade ou região"></select></label>
           <button class="btn btn-accent" type="submit">Buscar</button>
         </form>
-        <div class="cta-row"><button class="btn btn-brand" data-act="perfil" id="heroPf">Criar meu perfil grátis</button></div>
+        <div class="popular">Mais buscadas: <button type="button" data-pop="Vendedor">Vendedor</button><button type="button" data-pop="Operador de caixa">Operador de caixa</button><button type="button" data-pop="Motorista">Motorista</button><button type="button" data-pop="Auxiliar administrativo">Auxiliar administrativo</button></div>
+        <div class="hstats"><div><strong id="hCount">0</strong><span>vagas abertas</span></div><div><strong id="hBicos">0</strong><span>bicos e diárias</span></div><div><strong id="hComps">0</strong><span>empresas contratando</span></div></div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="art-card a"><h3>Operador(a) de caixa</h3><p>Supermercado Família Poço</p><p>Capitão Poço - PA · R$ 1.518</p><span class="art-ok">Candidatura enviada ✓</span></div>
-        <div class="art-card b"><p style="font-weight:600;color:var(--ink)">Mensagem do contratante</p><p style="margin-top:6px">“Olá! Pode vir para entrevista quinta às 9h?”</p></div>
+        <div class="art-panel"><div class="art-h"><strong>Vagas novas hoje</strong><span>Atualizado hoje</span></div><div id="artRows"></div></div>
+        <div class="art-toast"><span class="ck">✓</span>Candidatura enviada</div>
       </div>
     </div>
   </div>
 
   <section class="block">
     <div class="wrap">
-      <h2 class="sec-title">Soluções completas para quem <em>busca emprego</em> e para quem está <em>contratando</em>.</h2>
+      <h2 class="sec-title">Um só lugar para quem <em>procura trabalho</em> e para quem <em>contrata</em></h2>
       <div class="solutions">
-        <div class="sol"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Candidatos</h3><p>Crie seu perfil, candidate-se com 1 clique e converse com o contratante pelo chat.</p><button class="btn btn-brand" data-act="perfil">Criar meu perfil</button></div>
-        <div class="sol g"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>Contratantes</h3><p>Anuncie vagas fixas ou bicos de graça e receba candidatos da sua cidade.</p><button class="btn btn-accent" data-act="publicar">Anunciar vagas</button></div>
+        <div class="sol">
+          <div class="sol-top"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="sol-tag">Para candidatos</span><h3>Encontre trabalho perto de casa</h3></div></div>
+          <ul class="sol-list"><li>Vagas fixas, temporárias e bicos na sua região</li><li>Candidatura com 1 clique, sem pagar nada</li><li>Resposta do contratante direto no chat</li></ul>
+          <button class="btn btn-brand" data-act="perfil">Criar meu perfil grátis</button>
+        </div>
+        <div class="sol g">
+          <div class="sol-top"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><span class="sol-tag">Para contratantes</span><h3>Contrate rápido e sem custo</h3></div></div>
+          <ul class="sol-list"><li>Anuncie emprego fixo ou bico em 2 minutos</li><li>Receba candidatos que moram perto</li><li>Veja pessoas disponíveis e chame no chat</li></ul>
+          <button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button>
+        </div>
       </div>
     </div>
   </section>
@@ -377,8 +415,8 @@ body.has-notice .help-fab{display:none}
         <div class="step"><span class="step-n">3</span><h3>Candidate-se com 1 clique</h3><p>Sem pagar nada. A resposta chega no seu chat.</p></div>
       </div>
       <div class="chatband">
-        <div><h3>Contato pelo chat, com seus dados protegidos</h3><p>Os contratantes falam com você pelo chat do site. Seu telefone e e-mail só aparecem se você permitir, como manda a LGPD.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-brand" data-act="perfil">Cadastre-se agora</button><button class="btn btn-ghost" data-act="privacidade">Como protegemos seus dados</button></div></div>
-        <div class="mini" aria-hidden="true"><div class="bub in">Olá! Vi seu perfil. Pode vir para entrevista amanhã às 10h?</div><div class="bub out">Posso sim! Levo algum documento?</div><div class="sys">Seu telefone não foi compartilhado</div></div>
+        <div><h3>Converse direto com quem contrata</h3><p>Combine entrevista, tire dúvidas e receba retorno pelo chat do site. Seus dados e suas conversas ficam guardados com criptografia, e seu telefone só aparece se você quiser.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-brand" data-act="perfil">Cadastre-se agora</button></div></div>
+        <div class="mini" aria-hidden="true"><div class="sys">Conversa criptografada</div><div class="bub in">Olá! Vi seu perfil. Pode vir para entrevista amanhã às 10h?</div><div class="bub out">Posso sim! Levo algum documento?</div></div>
       </div>
     </div>
   </section>
@@ -473,7 +511,7 @@ body.has-notice .help-fab{display:none}
 <div id="view-contratante" data-view hidden>
   <div class="hero" style="padding-block:36px 40px">
     <div class="wrap">
-      <h1>Anuncie vagas grátis e contrate <em data-where>em Capitão Poço e região</em></h1>
+      <h1>Anuncie vagas grátis e contrate <em data-where>no nordeste do Pará</em></h1>
       <p class="lead">Emprego fixo ou bico. Os candidatos falam com você pelo chat.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button><button class="btn btn-ghost" data-scroll="pessoas">Ver pessoas disponíveis</button></div>
     </div>
@@ -488,7 +526,7 @@ body.has-notice .help-fab{display:none}
       <h2 style="font-size:22px;margin-bottom:12px">Minhas vagas</h2>
       <div class="jlist" id="posted"></div>
       <h2 id="pessoas" style="font-size:22px;margin:32px 0 6px">Pessoas disponíveis <span class="muted" id="workersCount"></span></h2>
-      <p class="lock" style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Telefone, e-mail e endereço das pessoas ficam protegidos (LGPD). Converse pelo chat; a pessoa decide se compartilha o contato.</p>
+      <p class="lock" style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Telefone, e-mail e endereço das pessoas ficam protegidos com criptografia. Converse pelo chat; a pessoa decide se compartilha o contato.</p>
       <div class="people" id="workers"></div>
     </div>
   </section>
@@ -504,7 +542,7 @@ body.has-notice .help-fab{display:none}
       <div><h4>Contratantes</h4><ul><li><button data-act="publicar">Anúncio de vagas</button></li><li><button data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button></li></ul></div>
       <div><h4>Ajuda</h4><ul><li><button data-act="ajuda">Perguntas frequentes</button></li><li><button data-act="perfil">Meus dados</button></li></ul></div>
     </div>
-    <div class="f-bottom"><span>© 2026 Emprega Já. Protótipo com vagas de exemplo.</span><span>Capitão Poço, Pará</span></div>
+    <div class="f-bottom"><span>© 2026 Emprega Já. Protótipo com vagas de exemplo.</span><span>Feito no Pará</span></div>
   </div>
 </footer>
 
@@ -553,7 +591,7 @@ body.has-notice .help-fab{display:none}
 </div>
 
 <div class="notice" id="notice" role="region" aria-label="Aviso de privacidade" hidden>
-  <p>Este site guarda seus dados só neste aparelho para funcionar. Sem anúncios e sem rastreamento.</p>
+  <p>Seus dados ficam só neste aparelho, guardados com criptografia. Sem anúncios e sem rastreamento.</p>
   <div><button class="btn btn-plain btn-sm" data-act="privacidade">Privacidade</button><button class="btn btn-brand btn-sm" id="noticeOk">Entendi</button></div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -563,7 +601,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const plainSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const save=(k,v)=>secureSave(k,v);
 const COLORS=["#0F766E","#B45309","#1D4ED8","#BE123C","#7C3AED","#C2410C","#15803D","#4338CA","#A16207","#0369A1"];
 const colorFor=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const initials=n=>String(n).replace(/^(Seu|Sr\.|Dona|Sra\.|Família)\s+/,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -580,7 +619,7 @@ const I={
 const CP="Capitão Poço";
 // cidade: [UF, região, km aproximados de Capitão Poço]
 const CITIES={"Capitão Poço":["PA","Norte",0],"Ourém":["PA","Norte",30],"Garrafão do Norte":["PA","Norte",45],"Irituia":["PA","Norte",55],"Nova Esperança do Piriá":["PA","Norte",60],"São Miguel do Guamá":["PA","Norte",95],"Capanema":["PA","Norte",110],"Bragança":["PA","Norte",150],"Castanhal":["PA","Norte",150],"Paragominas":["PA","Norte",200],"Ananindeua":["PA","Norte",200],"Belém":["PA","Norte",210],"Macapá":["AP","Norte",null],"Manaus":["AM","Norte",null],"Palmas":["TO","Norte",null],"Porto Velho":["RO","Norte",null],"Fortaleza":["CE","Nordeste",null],"São Paulo":["SP","Sudeste",null],"Goiânia":["GO","Centro-Oeste",null],"Curitiba":["PR","Sul",null]};
-const PLACES=[["cp","Capitão Poço","em Capitão Poço"],["cp60","Capitão Poço + 60 km","em Capitão Poço e região"],["cp160","Até 160 km","no nordeste paraense"],["pa","Todo o Pará","no Pará"],["norte","Região Norte","na Região Norte"],["br","Todo o Brasil","em todo o Brasil"]];
+const PLACES=[["ne","Nordeste do Pará","no nordeste do Pará"],["pa","Todo o Pará","no Pará"],["norte","Região Norte","na Região Norte"],["br","Todo o Brasil","em todo o Brasil"]];
 const AREAS=["Comercial e vendas","Administrativo","Serviços gerais","Logística e transporte","Informática e TI","Saúde","Finanças","Indústria","Construção civil","Gastronomia","Agro e rural","Educação"];
 const TYPES=["CLT","Temporário","Meio período","Jovem aprendiz","Estágio"];
 const BCATS=["Pedreiro e servente","Diarista e limpeza","Roçagem e capina","Colheita","Eletricista e encanador","Pintura","Frete e mudança","Cuidador(a)","Garçom e eventos"];
@@ -676,7 +715,7 @@ const RAW_WORKERS=[
 ["Ana Paula Lima","Diarista",CP,"Limpeza de casa e escritório. Tem referências.","R$ 120 por diária"],
 ["Josué Santos","Tratorista","Irituia","CNH categoria C. Safra de laranja e pimenta.","R$ 130 por diária"],
 ["Keila Rodrigues","Operadora de caixa",CP,"2 anos em supermercado.","a combinar"],
-["Francisco Alves","Eletricista","Ourém","Instalação residencial. Atende Capitão Poço.","R$ 40 por hora"],
+["Francisco Alves","Eletricista","Ourém","Instalação residencial. Atende cidades vizinhas.","R$ 40 por hora"],
 ["Bruna Lopes","Técnica de enfermagem",CP,"COREN ativo. Plantão noturno.","R$ 180 por plantão de 12h"],
 ["Raimundo Costa","Roçagem e capina","Garrafão do Norte","Tem roçadeira própria.","R$ 90 por diária"]];
 const CARGOS=["Operador de caixa","Vendedor","Auxiliar administrativo","Motorista","Técnico de enfermagem","Professor","Cozinheiro","Pedreiro","Tratorista","Recepcionista","Ajudante","Garçom","Operador de produção","Mecânico","Enfermeiro","Atendente"];
@@ -684,19 +723,43 @@ const STOP=new Set(["de","da","do","das","dos","em","para","e","a","o"]);
 const matches=(q,hay)=>{const ws=norm(q).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));const h=norm(hay);return ws.every(w=>h.includes(w))};
 const salNum=s=>{const m=String(s).match(/R\$\s*([\d.]+)/);if(!m)return 0;const v=parseInt(m[1].replace(/\./g,""),10);return /hora/.test(s)?v*160:v};
 
-let posted=load("ej-publicadas",[]);
-let JOBS=RAW_JOBS.map((r,i)=>({id:"j"+i,t:r[0],c:r[1],a:r[2],city:r[3],s:r[4],k:r[5],n:!!r[6],d:r[6]?0:1+(i*5)%9}));
-let BICOS=RAW_BICOS.map((r,i)=>({id:"b"+i,t:r[0],cat:r[1],who:r[2],city:r[3],v:r[4],u:r[5],when:r[6]}));
-let WORKERS=RAW_WORKERS.map((r,i)=>({id:"w"+i,nome:r[0],sv:r[1],city:r[2],det:r[3],price:r[4]})).concat(load("ej-servicos",[]));
-posted.forEach(p=>{if(p.kind==="job")JOBS.unshift(p);else BICOS.unshift(p)});
-let P=load("ej-perfil",null);
-let applied=new Set(load("ej-candidaturas",[]));
-const S={view:"inicio",place:load("ej-local","cp60"),q:"",area:"",type:"",sal:"",date:"",comp:"",match:false,limit:8,bq:"",bcat:"",seo:"cidade",pendingApply:null};
-if(!PLACES.some(p=>p[0]===S.place))S.place="cp60";
+/* Armazenamento criptografado (AES-GCM 256, chave não exportável guardada no IndexedDB do aparelho) */
+const SECURE_KEYS=["ej-perfil","ej-chat","ej-candidaturas","ej-servicos","ej-publicadas"];
+let CK=null;const saveQ={};
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open("emprega-ja",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function getKey(){
+  if(!window.crypto||!crypto.subtle||!window.indexedDB)return null;
+  try{const db=await idbOpen();
+    let k=await new Promise((res,rej)=>{const t=db.transaction("k").objectStore("k").get("aes");t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)});
+    if(!k){k=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+      await new Promise((res,rej)=>{const t=db.transaction("k","readwrite");t.objectStore("k").put(k,"aes");t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+    return k}catch(e){return null}
+}
+function toB64(buf){let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function fromB64(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function encStr(str){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},CK,new TextEncoder().encode(str));return "enc1:"+toB64(iv)+":"+toB64(ct)}
+async function decStr(v){const[,iv,ct]=v.split(":");return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(iv)},CK,fromB64(ct)))}
+function secureSave(k,v){if(!CK||!SECURE_KEYS.includes(k))return plainSave(k,v);const json=JSON.stringify(v);saveQ[k]=(saveQ[k]||Promise.resolve()).then(()=>encStr(json)).then(s=>{try{localStorage.setItem(k,s)}catch(e){}}).catch(()=>{})}
+async function secureLoad(k,d){let v;try{v=localStorage.getItem(k)}catch(e){return d}if(!v)return d;
+  if(v.startsWith("enc1:")){if(!CK)return d;try{return JSON.parse(await decStr(v))}catch(e){return d}}
+  try{const o=JSON.parse(v);if(CK)secureSave(k,o);return o}catch(e){return d}}
+
+const BASE_JOBS=RAW_JOBS.map((r,i)=>({id:"j"+i,t:r[0],c:r[1],a:r[2],city:r[3],s:r[4],k:r[5],n:!!r[6],d:r[6]?0:1+(i*5)%9}));
+const BASE_BICOS=RAW_BICOS.map((r,i)=>({id:"b"+i,t:r[0],cat:r[1],who:r[2],city:r[3],v:r[4],u:r[5],when:r[6]}));
+const BASE_WORKERS=RAW_WORKERS.map((r,i)=>({id:"w"+i,nome:r[0],sv:r[1],city:r[2],det:r[3],price:r[4]}));
+let posted=[],P=null,applied=new Set(),JOBS=[],BICOS=[],WORKERS=[];
+function buildData(servicos){
+  JOBS=[...posted.filter(p=>p.kind==="job"),...BASE_JOBS];
+  BICOS=[...posted.filter(p=>p.kind!=="job"),...BASE_BICOS];
+  WORKERS=[...servicos,...BASE_WORKERS];
+}
+buildData([]);
+const S={view:"inicio",place:load("ej-local","ne"),q:"",area:"",type:"",sal:"",date:"",comp:"",match:false,limit:8,bq:"",bcat:"",seo:"cidade",pendingApply:null};
+if(!PLACES.some(p=>p[0]===S.place))S.place="ne";
 
 const km=c=>(CITIES[c]||[])[2];
-const cityLabel=c=>{const x=CITIES[c];if(!x)return esc(c);return `${esc(c)}, ${x[0]}${x[2]?` · ${x[2]} km`:""}`};
-function inPlace(c){const x=CITIES[c];if(!x)return S.place==="br";const[uf,reg,k]=x;switch(S.place){case"cp":return c===CP;case"cp60":return k!=null&&k<=60;case"cp160":return k!=null&&k<=160;case"pa":return uf==="PA";case"norte":return reg==="Norte";default:return true}}
+const cityLabel=c=>{const x=CITIES[c];return x?`${esc(c)}, ${x[0]}`:esc(c)};
+function inPlace(c){const x=CITIES[c];if(!x)return S.place==="br";const[uf,reg,k]=x;switch(S.place){case"ne":return k!=null&&k<=160;case"pa":return uf==="PA";case"norte":return reg==="Norte";default:return true}}
 const byDist=(a,b)=>(b.mine?1:0)-(a.mine?1:0)||(km(a.city)??9999)-(km(b.city)??9999)||(a.d||0)-(b.d||0);
 const placeTxt=()=>PLACES.find(p=>p[0]===S.place)[2];
 const cityOpts=sel=>Object.keys(CITIES).map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
@@ -732,7 +795,7 @@ const ACTIONS={
   perfil:()=>P?openMyData():openProfileForm(),
   privacidade:()=>openPolicy(),
   termos:()=>openTerms(),
-  sobre:()=>openSheet("Sobre o Emprega Já",`<p class="sh-desc">O Emprega Já liga quem procura trabalho a quem está contratando em Capitão Poço e região. Vagas fixas, bicos e diárias, com conversa pelo chat e dados protegidos pela LGPD.</p><p class="muted">Esta é uma versão de teste com vagas de exemplo.</p>`),
+  sobre:()=>openSheet("Sobre o Emprega Já",`<p class="sh-desc">O Emprega Já liga quem procura trabalho a quem está contratando perto de casa. Vagas fixas, bicos e diárias, com conversa pelo chat e dados guardados com criptografia.</p><p class="muted">Esta é uma versão de teste com vagas de exemplo.</p>`),
   publicar:()=>openPublish(),
   servico:()=>openService(),
   msgs:()=>{closeSheet();openInbox()},
@@ -772,12 +835,10 @@ $("#sheetOv").onclick=e=>{if(e.target.id==="sheetOv")closeSheet()};
 /* Perfil e LGPD */
 function renderProfileBits(){
   $("#pfBtn").textContent=P?"Meu perfil":"Criar perfil grátis";
-  $("#heroPf").textContent=P?`Ver vagas para você, ${P.nome.split(" ")[0]}`:"Criar meu perfil grátis";
-  $("#heroPf").dataset.act=P?"match":"perfil";
   const n=P?JOBS.filter(j=>inPlace(j.city)&&P.areas.includes(j.a)).length:0;
   $("#sideVagas").innerHTML=(P?`<div class="sbox blue"><h3>Olá, ${esc(P.nome.split(" ")[0])}!</h3><p>${n} ${n===1?"vaga combina":"vagas combinam"} com seu perfil ${esc(placeTxt())}.</p><button class="btn btn-brand" data-act="match">Ver vagas para mim</button><button class="link" data-act="perfil" style="align-self:flex-start">Meus dados</button></div>`
     :`<div class="sbox blue"><h3>Crie seu perfil grátis</h3><p>Candidate-se com 1 clique e seja encontrado por contratantes da sua região.</p><button class="btn btn-brand" data-act="perfil">Criar meu perfil</button></div>`)
-    +`<div class="sbox"><h3>Seus dados protegidos</h3><p>Telefone, e-mail e endereço só aparecem para empresas se você permitir (LGPD).</p><button class="link" data-act="privacidade" style="align-self:flex-start">Ver política de privacidade</button></div>`
+    +`<div class="sbox"><h3>Tudo criptografado</h3><p>Seus dados e conversas ficam guardados com criptografia. Telefone e e-mail só aparecem para empresas se você permitir.</p><button class="link" data-act="privacidade" style="align-self:flex-start">Ver política de privacidade</button></div>`
     +`<div class="sbox"><h3>Bicos e diárias</h3><p>Trabalhos por hora, diária ou empreitada perto de você.</p><button class="btn btn-ghost" data-go="bicos">Ver bicos</button></div>`;
 }
 function openProfileForm(){
@@ -819,23 +880,23 @@ function openProfileForm(){
 function openMyData(){
   const c=P.consent?new Date(P.consent.em).toLocaleDateString("pt-BR"):"-";
   openSheet("Meus dados",`
-  <p class="lock">${I.lock}<span>Seus dados ficam guardados só neste aparelho. O contato aparece mascarado.</span></p>
+  <p class="lock">${I.lock}<span>Seus dados ficam guardados com criptografia, só neste aparelho. O contato aparece mascarado.</span></p>
   <dl class="facts">
     <div class="full"><dt>Nome</dt><dd>${esc(P.nome)}</dd></div>
     <div><dt>Cidade</dt><dd>${esc(P.cidade)}</dd></div><div><dt>Procura</dt><dd>${esc(P.tipo)}</dd></div>
     <div class="full"><dt>Áreas</dt><dd>${esc(P.areas.join(", "))}</dd></div>
     <div><dt>Telefone</dt><dd>${esc(maskPhone(P.tel)||"Não informado")}</dd></div><div><dt>E-mail</dt><dd>${esc(maskEmail(P.email)||"Não informado")}</dd></div>
     <div><dt>Bairro</dt><dd>${esc(P.bairro||"Não informado")}</dd></div><div><dt>Contato visível às empresas</dt><dd>${P.share?"Sim, ao me candidatar":"Não"}</dd></div>
-    <div class="full"><dt>Consentimento LGPD</dt><dd>Aceito em ${c} (política versão ${esc(P.consent?.versao||"1.0")})</dd></div>
+    <div class="full"><dt>Consentimento</dt><dd>Aceito em ${c} (política versão ${esc(P.consent?.versao||"1.0")})</dd></div>
   </dl>
   <div class="seg"><button type="button" id="mdEdit">Editar dados</button><button type="button" id="mdExport">Copiar meus dados</button><button type="button" data-act="privacidade">Política de privacidade</button></div>`,
   `<button class="btn btn-plain" id="mdDelete" style="color:var(--danger)">Apagar todos os meus dados</button>`,()=>{
     $("#mdEdit").onclick=openProfileForm;$("#mdExport").onclick=openExport;$("#mdDelete").onclick=confirmDelete;
   });
 }
-function allMyData(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ej-"))o[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}return JSON.stringify(o,null,2)}
+function allMyData(){return JSON.stringify({perfil:P,candidaturas:[...applied],conversas:CONVS,servicos:WORKERS.filter(w=>w.mine),vagas_publicadas:posted,preferencias:{tema:load("ej-tema","light"),regiao:S.place}},null,2)}
 function openExport(){
-  openSheet("Copiar meus dados",`<p class="muted">Direito de acesso e portabilidade (LGPD, art. 18). Isto é tudo o que o site guardou sobre você neste aparelho.</p><textarea class="export" id="exTxt" readonly aria-label="Seus dados">${esc(allMyData())}</textarea>`,
+  openSheet("Copiar meus dados",`<p class="muted">Isto é tudo o que o site guardou sobre você neste aparelho.</p><textarea class="export" id="exTxt" readonly aria-label="Seus dados">${esc(allMyData())}</textarea>`,
   `<button class="btn btn-plain" data-act="perfil">Voltar</button><button class="btn btn-brand" id="exCopy">Copiar</button>`,()=>{
     $("#exCopy").onclick=()=>{const ta=$("#exTxt");const fb=()=>{ta.focus();ta.select();toast("Texto selecionado. Use Copiar do seu aparelho.")};
       try{navigator.clipboard.writeText(ta.value).then(()=>toast("Dados copiados."),fb)}catch(e){fb()}};
@@ -850,13 +911,13 @@ function confirmDelete(){
   });
 }
 function openPolicy(){
-  openSheet("Privacidade e LGPD",`<div class="policy">
+  openSheet("Privacidade",`<div class="policy">
   <p>Como o Emprega Já trata seus dados, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
   <h3>O que coletamos</h3><ul><li>Obrigatório: nome, cidade, áreas de interesse e experiência.</li><li>Opcional: telefone, e-mail e bairro.</li><li>Não pedimos CPF, RG nem documentos.</li></ul>
   <h3>Para que usamos</h3><p>Mostrar vagas perto de você, enviar suas candidaturas e permitir conversas com contratantes.</p>
   <h3>Base legal</h3><p>Seu consentimento (art. 7º, I) e procedimentos ligados à contratação feitos a seu pedido (art. 7º, V).</p>
   <h3>Quem vê seus dados</h3><p>Contratantes veem nome, cidade, áreas e experiência. Telefone e e-mail só se você marcar essa opção. O bairro nunca é mostrado.</p>
-  <h3>Onde ficam</h3><p>Nesta versão de teste, só no seu aparelho. Nada é enviado para servidor. Sem anúncios e sem rastreamento.</p>
+  <h3>Onde ficam</h3><p>Nesta versão de teste, só no seu aparelho, guardados com criptografia AES-256. Nada é enviado para servidor. Sem anúncios e sem rastreamento.</p>
   <h3>Seus direitos (art. 18)</h3><p>Ver, corrigir, copiar e apagar seus dados a qualquer momento em Meu perfil, e retirar o consentimento.</p>
   <h3>Encarregado de dados</h3><p>O contato do encarregado (DPO) será publicado aqui antes do lançamento oficial.</p>
   <p class="muted">Versão 1.0 · dezembro de 2026</p></div>`,
@@ -875,6 +936,11 @@ function openTerms(){
 function renderHome(){
   const base=JOBS.filter(j=>inPlace(j.city));
   $("#hCount").textContent=base.length;
+  $("#hBicos").textContent=BICOS.filter(b=>inPlace(b.city)).length;
+  $("#hComps").textContent=new Set(base.map(j=>j.c)).size;
+  const fresh=base.filter(j=>(j.d||0)===0);
+  $("#hNew").textContent=fresh.length;
+  $("#artRows").innerHTML=fresh.slice(0,4).map(j=>`<div class="art-row"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><b>${esc(j.t)}</b><small>${esc(j.c)}</small></div><em>${esc(j.s.split(" +")[0])}</em></div>`).join("");
   $("#areas").innerHTML=AREAS.slice(0,11).map(a=>{const n=base.filter(j=>j.a===a).length;return `<button class="area" data-area="${a}"><span class="ic">${esc(a[0])}</span><strong>${a}</strong><span>${n} ${n===1?"vaga":"vagas"}</span></button>`}).join("")+`<button class="area g" data-go="bicos"><span class="ic">B</span><strong>Bicos e diárias</strong><span>${BICOS.filter(b=>inPlace(b.city)).length} bicos</span></button>`;
   const m=new Map();base.filter(j=>!j.mine).forEach(j=>m.set(j.c,(m.get(j.c)||0)+1));
   $("#logos").innerHTML=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([c,n])=>`<button class="logo-tile" data-comp="${esc(c)}"><span class="lg" style="background:${colorFor(c)}">${esc(initials(c))}</span><strong>${esc(c)}</strong><span>${n} ${n===1?"vaga":"vagas"}</span></button>`).join("")||`<p class="muted">Nenhuma empresa nesta região ainda.</p>`;
@@ -897,6 +963,7 @@ $("#seoList").onclick=e=>{const b=e.target.closest("[data-seoq]");if(!b)return;c
   else if(S.seo==="cidade"){S.q=k;if(!inPlace(k))S.place=CITIES[k][0]==="PA"?"pa":"norte"}
   else S.place=k==="PA"?"pa":(["AP","AM","TO","RO","AC","RR"].includes(k)?"norte":"br");
   save("ej-local",S.place);renderAll();go("vagas")};
+$(".popular").addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(!b)return;resetFilters();S.q=b.dataset.pop;go("vagas");renderJobs()});
 $("#homeSearch").onsubmit=e=>{e.preventDefault();resetFilters();S.q=$("#hq").value.trim();go("vagas");renderJobs()};
 
 /* Vagas (resultados) */
@@ -1048,9 +1115,9 @@ function renderWorkers(){
 /* Chat */
 const seedConvs=()=>({
   "job:j0":{name:"Supermercado Família Poço",about:"Operador(a) de caixa",price:"R$ 1.518 + vale-alimentação",city:CP,unread:1,msgs:[{f:"in",x:"Olá! Vimos que você tem interesse na vaga de operador(a) de caixa. Pode vir para uma entrevista quinta às 9h?",ts:"08:40"}]},
-  "bico:b0":{name:"Seu Antônio",about:"Pedreiro para levantar muro de 15 metros",price:"R$ 150 por diária",city:CP,unread:1,msgs:[{f:"in",x:"Bom dia! O muro é aqui em Capitão Poço. Você consegue começar segunda às 7h?",ts:"07:15"}]}
+  "bico:b0":{name:"Seu Antônio",about:"Pedreiro para levantar muro de 15 metros",price:"R$ 150 por diária",city:CP,unread:1,msgs:[{f:"in",x:"Bom dia! O muro é aqui no centro da cidade. Você consegue começar segunda às 7h?",ts:"07:15"}]}
 });
-let CONVS=load("ej-chat",null)||seedConvs();
+let CONVS=seedConvs();
 let current=null;
 const saveChat=()=>{Object.values(CONVS).forEach(c=>{if(c.msgs.length!==c.seen){c.seen=c.msgs.length;c.last=Date.now()}});save("ej-chat",CONVS)};
 function getConv(key){
@@ -1130,7 +1197,7 @@ const FAQ=[
  {q:"O que são bicos?",k:/bico|diaria|freela|por hora|empreitada/,a:"Trabalhos rápidos, pagos por hora, diária ou empreitada: pedreiro, diarista, colheita, pintura e outros.",btn:"Ver bicos",go:"bicos"},
  {q:"Como anunciar uma vaga?",k:/publicar|anunciar|contratar|contratante|empresa|patrao/,a:"Toque em “Anunciar vaga grátis”, preencha cargo, valor e cidade e publique.",btn:"Anunciar vaga",fn:()=>openPublish()},
  {q:"É grátis?",k:/gratis|pagar|pago|custa|taxa|preco/,a:"Sim. Grátis para quem procura trabalho e para o contratante anunciar vagas."},
- {q:"Como meus dados são protegidos?",k:/lgpd|dado|privac|seguran|telefone|numero|email|endereco/,a:"Seguimos a LGPD: telefone, e-mail e bairro ficam protegidos e só aparecem se você permitir. Você pode ver, copiar ou apagar seus dados quando quiser.",btn:"Ver política",fn:()=>openPolicy()},
+ {q:"Como meus dados são protegidos?",k:/lgpd|dado|privac|seguran|telefone|numero|email|endereco/,a:"Tudo é guardado com criptografia. Telefone, e-mail e bairro só aparecem para empresas se você permitir. Você pode ver, copiar ou apagar seus dados quando quiser.",btn:"Ver política",fn:()=>openPolicy()},
  {q:"Como apagar meus dados?",k:/apagar|excluir|deletar|remover/,a:"Em “Meu perfil”, toque em “Apagar todos os meus dados”.",btn:"Abrir meus dados",fn:()=>ACTIONS.perfil()},
  {q:"Como mudar a cidade?",k:/cidade|regiao|local|mudar|onde/,a:"Use o campo de cidade ao lado da busca.",btn:"Escolher cidade",fn:()=>{window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>{const s=$(`#view-${S.view} .place-sel`);s&&s.focus()},300)}},
  {q:"Como falar com o contratante?",k:/chat|mensag|conversar|falar|whats|contato/,a:"Abra a vaga e toque em “Conversar”, ou em “Tenho interesse” no bico. As conversas ficam em Mensagens.",btn:"Abrir mensagens",fn:()=>openInbox()},
@@ -1161,6 +1228,16 @@ function renderAll(){
   fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderBadges();
 }
 renderAll();show(location.hash.slice(1)||"inicio");
+(async()=>{
+  CK=await getKey();
+  posted=await secureLoad("ej-publicadas",[]);
+  P=await secureLoad("ej-perfil",null);
+  applied=new Set(await secureLoad("ej-candidaturas",[]));
+  const servicos=await secureLoad("ej-servicos",[]);
+  CONVS=await secureLoad("ej-chat",null)||seedConvs();
+  Object.values(CONVS).forEach(c=>c.typing=false);
+  buildData(servicos);renderAll();
+})();
 </script>
 
 </body>

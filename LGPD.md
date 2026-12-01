@@ -9,6 +9,7 @@
 - **Direitos do titular (art. 18)**: ver, corrigir, copiar (portabilidade) e apagar todos os dados em "Meu perfil".
 - **Alerta no chat** quando a pessoa tenta mandar telefone, e-mail ou endereço.
 - **Sem rastreamento**: nada de anúncios, cookies de terceiros ou análise de visitas. Aviso na primeira visita.
+- **Criptografia no aparelho**: perfil, candidaturas, conversas, serviços e vagas publicadas são gravados cifrados com AES-GCM de 256 bits. A chave é gerada no próprio navegador, não pode ser exportada e fica no IndexedDB.
 - Nesta versão, tudo fica **só no navegador** da pessoa. Nada vai para servidor.
 
 ## O que o servidor precisa ter quando o site tiver banco de dados
