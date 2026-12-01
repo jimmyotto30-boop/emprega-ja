@@ -20,6 +20,7 @@
   --bg:#FFFFFF;--bg-alt:#F5F8FC;--card:#FFFFFF;--hero-bg:#EAF2FD;--hero-bg2:#E9F7EF;
   --ink:#14233A;--ink-2:#4A5A70;--ink-3:#6A788C;--line:#DDE5EF;
   --danger:#D93036;
+  --tile1:#1A6FD6;--tile2:#0E4A96;--tile3:#1FA454;--tile4:#13733A;
   --bubble-in:#EEF3F9;--bubble-out:#1A6FD6;--bubble-out-ink:#FFFFFF;
   --overlay:rgba(20,35,58,.4);--shadow:0 6px 24px rgba(20,35,58,.10);
   --fd:'Outfit','Segoe UI',system-ui,sans-serif;
@@ -31,6 +32,7 @@
   --accent:#3DD07A;--accent-soft:#163325;--accent-ink:#06170D;--ja:#4ADE80;
   --bg:#101722;--bg-alt:#151E2B;--card:#1A2433;--hero-bg:#142033;--hero-bg2:#13271E;
   --ink:#E6EDF5;--ink-2:#AAB6C6;--ink-3:#8794A6;--line:#273446;--danger:#FF6B6F;
+  --tile1:#1F5FAE;--tile2:#123A6E;--tile3:#1C7F45;--tile4:#11502C;
   --bubble-in:#223045;--bubble-out:#6AA8F5;--bubble-out-ink:#0B1320;
   --overlay:rgba(0,0,0,.6);--shadow:0 6px 24px rgba(0,0,0,.45);color-scheme:dark}
 
@@ -159,23 +161,105 @@ section.alt{background:var(--bg-alt)}
 .chatband p{color:var(--ink-2);margin-top:8px}
 .chatband .mini{display:flex;flex-direction:column;gap:8px;background:var(--bg-alt);border-radius:12px;padding:16px}
 .center{display:flex;justify-content:center;margin-top:24px}
-.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:880px;margin:0 auto}
-.area{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;color:var(--ink);min-height:50px}
-.area:hover{border-color:var(--brand);color:var(--brand)}
-.area strong{font-size:14px;font-weight:600;line-height:1.25}
-.area span{font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 8px;flex-shrink:0;font-variant-numeric:tabular-nums}
-.area.g span{color:var(--accent);background:var(--accent-soft)}
-.area.all{border-style:dashed;color:var(--brand)}
-.area.all span{background:none;padding:0;font-size:16px}
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tip{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s}
-.tip:hover{border-color:var(--brand);transform:translateY(-2px)}
-.tip-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
-.tip.g .tip-tag{color:var(--accent);background:var(--accent-soft)}
-.tip h3{font-size:19px}
-.tip p{font-size:14px;color:var(--ink-2);flex:1}
-.tip-more{font-size:14px;font-weight:600;color:var(--brand)}
-@media (prefers-reduced-motion:reduce){.tip{transition:none}.tip:hover{transform:none}}
+/* Como funciona (linhas alternadas texto/ilustração) */
+.how{display:flex;flex-direction:column;gap:72px}
+.how-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.how-row.rev .how-text{order:2}
+.how-text{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.how-text h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;letter-spacing:-.02em}
+.how-text p{font-size:17px;color:var(--ink-2);max-width:460px}
+.how-text b{color:var(--ink);font-weight:700}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.how-steps{list-style:none;padding:0;margin:4px 0 6px;display:flex;flex-direction:column;gap:16px;counter-reset:st}
+.how-steps li{font-size:17px;color:var(--ink-2);display:flex;gap:12px;align-items:baseline;counter-increment:st}
+.how-steps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:14px;display:grid;place-items:center;flex-shrink:0;transform:translateY(-2px)}
+.how-art{display:flex;justify-content:center}
+.stack{position:relative;height:330px;width:100%;max-width:420px;margin:0 auto}
+.mock-job{position:absolute;width:min(300px,82%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px}
+.mock-job.s1{top:0;left:0}.mock-job.s2{top:48px;left:7%}.mock-job.s3{top:96px;left:14%}
+.mj-top{display:flex;gap:10px;align-items:center}
+.mj-top .lg{width:40px;height:40px;font-size:13px}
+.mj-top b{display:block;font-size:14px}
+.mj-top small{font-size:12px;color:var(--brand)}
+.mj-meta{font-size:12px;color:var(--ink-3)}
+.mj-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.mj-btn{font-size:12px;font-weight:700;text-align:center;padding:9px 6px;border-radius:7px;background:var(--accent);color:var(--accent-ink)}
+.mj-btn.ghost{background:var(--card);color:var(--brand);border:1.5px solid var(--brand)}
+.mj-cursor{position:absolute;left:calc(14% + min(300px,82%) - 60px);top:268px}
+.mock-alert{width:min(340px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.ma-title{text-align:center;font-family:var(--fd);font-weight:700;font-size:20px;color:var(--accent)}
+.ma-sub{font-weight:600;font-size:14px}
+.ma-opt{display:flex;gap:10px;align-items:center}
+.ma-opt > span:nth-child(2){flex:1}
+.ma-opt b{display:block;font-size:13px}
+.ma-opt small{font-size:12px;color:var(--ink-3)}
+.ma-ic{color:var(--ink-2);display:grid}
+.sw{width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--accent)}.sw.on::after{left:21px}
+.ma-h{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px}
+.ma-h span{color:var(--accent);font-size:13px;font-weight:600}
+.ma-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ma-chips span{font-size:12px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.mock-chat{width:min(400px,100%);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.mc-head{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.mc-head .av{width:36px;height:36px;font-size:12px}
+.mc-head b{display:block;font-size:14px}
+.mc-head small{font-size:12px;color:var(--accent);font-weight:600}
+.mc-body{display:flex;flex-direction:column;gap:8px;padding:16px;background-color:var(--bg-alt);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px}
+.mc-body .bub{font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mc-body .bub.in{background:var(--card)}
+.mc-event{align-self:center;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px;margin-top:4px}
+@media (max-width:900px){.how{gap:48px}.how-row{grid-template-columns:1fr;gap:28px}.how-row.rev .how-text{order:0}.stack{height:310px}}
+
+/* Áreas (blocos quadrados com ícone) */
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1060px;margin:0 auto}
+.area-tile{position:relative;aspect-ratio:1/1;max-width:100%;border:0;border-radius:12px;overflow:hidden;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;background:linear-gradient(155deg,var(--tile1),var(--tile2));transition:transform .18s}
+.area-tile:hover{transform:translateY(-3px)}
+.area-tile .big{position:absolute;right:-18px;bottom:-18px;width:120px;height:120px;opacity:.14;pointer-events:none}
+.area-tile .ic{width:40px;height:40px}
+.area-tile strong{font-size:15px;font-weight:600;line-height:1.2;position:relative}
+.area-tile small{font-size:12px;opacity:.85;position:relative}
+.area-tile.g{background:linear-gradient(155deg,var(--tile3),var(--tile4))}
+.pill-btn{border-radius:999px;padding:12px 26px}
+@media (max-width:900px){.areas{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.areas{grid-template-columns:repeat(2,1fr);gap:10px}.area-tile{aspect-ratio:16/10;gap:5px}.area-tile .ic{width:28px;height:28px}.area-tile strong{font-size:14px}.area-tile .big{width:90px;height:90px}}
+@media (prefers-reduced-motion:reduce){.area-tile{transition:none}.area-tile:hover{transform:none}}
+
+/* Dicas */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.tip-head{display:flex;gap:12px;align-items:center}
+.tip-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex-shrink:0}
+.tip.g .tip-ic{background:var(--accent-soft);color:var(--accent)}
+.tip-tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand)}
+.tip.g .tip-tag{color:var(--accent)}
+.tip h3{font-size:19px;line-height:1.25}
+.tip-prev{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.tip-prev li{font-size:14px;color:var(--ink-2);display:flex;gap:8px}
+.tip-prev li::before{content:"✓";color:var(--accent);font-weight:800}
+.tip-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.tip-foot small{font-size:12px;color:var(--ink-3)}
+.tip-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:t}
+.tip-steps li{display:flex;gap:12px;font-size:15px;color:var(--ink-2);counter-increment:t}
+.tip-steps li::before{content:counter(t);width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+
+/* Em alta */
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pills button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;color:var(--ink-2);min-height:40px}
+.pills button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.trend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1000px;margin:0 auto}
+.trend-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;cursor:pointer;color:var(--ink);min-width:0}
+.trend-item:hover{border-color:var(--brand)}
+.trend-item .rank{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.trend-item:nth-child(-n+3) .rank{background:var(--accent);color:var(--accent-ink)}
+.trend-item .mn{flex:1;min-width:0}
+.trend-item strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-item small{font-size:12px;color:var(--ink-3)}
+.trend-item svg{color:var(--ink-3);flex-shrink:0}
+@media (max-width:900px){.trend{grid-template-columns:repeat(2,1fr)}.tips{grid-template-columns:1fr}}
+@media (max-width:520px){.trend{gap:8px}.trend-item{padding:12px 10px;gap:8px}.trend-item svg{display:none}}
+@media (max-width:340px){.trend{grid-template-columns:1fr}}
 .logos{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .logo-tile{flex:0 0 170px;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;color:var(--ink)}
 .logo-tile:hover{border-color:var(--brand)}
@@ -415,17 +499,64 @@ body.has-notice .help-fab{display:none}
     </div>
   </section>
 
-  <section class="block alt">
-    <div class="wrap">
-      <h2 class="sec-title">Encontre e se candidate a vagas 100% grátis. São <em>3 passos simples</em>:</h2>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><h3>Crie seu perfil</h3><p>Nome, cidade e área. É rápido e fácil.</p></div>
-        <div class="step"><span class="step-n">2</span><h3>Escolha a vaga</h3><p>Veja salário, local e detalhes antes de se candidatar.</p></div>
-        <div class="step"><span class="step-n">3</span><h3>Candidate-se com 1 clique</h3><p>Sem pagar nada. A resposta chega no seu chat.</p></div>
+  <section class="block alt" id="como-funciona">
+    <div class="wrap how">
+      <div class="how-row">
+        <div class="how-text">
+          <span class="kicker">Como funciona</span>
+          <h2>São 3 passos simples:</h2>
+          <ol class="how-steps">
+            <li>Crie <b>seu perfil</b> grátis. É rápido e fácil.</li>
+            <li><b>Complete seu currículo</b> sem custo.</li>
+            <li><b>Candidate-se às vagas</b> com 1 clique, sem pagar nada.</li>
+          </ol>
+          <button class="btn btn-brand" data-act="perfil">Criar meu perfil grátis</button>
+        </div>
+        <div class="how-art stack" aria-hidden="true">
+          <div class="mock-job s1"><div class="mj-top"><span class="lg" style="background:#B45309">PO</span><div><b>Operador(a) de produção</b><small>Polpas Ourém</small></div></div><p class="mj-meta">Ourém, PA · Presencial</p></div>
+          <div class="mock-job s2"><div class="mj-top"><span class="lg" style="background:#0F766E">AT</span><div><b>Desenvolvedor(a) web júnior</b><small>Açaí Tech</small></div></div><p class="mj-meta">Belém, PA · Presencial</p></div>
+          <div class="mock-job s3"><div class="mj-top"><span class="lg" style="background:#4338CA">GV</span><div><b>Analista de RH</b><small>Grupo Varejo Pará</small></div></div>
+            <p class="mj-meta">Castanhal, PA · Presencial · CLT</p><p class="mj-meta">R$ 3.200 · Publicada hoje</p>
+            <div class="mj-acts"><span class="mj-btn ghost">Ver mais detalhes</span><span class="mj-btn">Me candidatar</span></div></div>
+          <svg class="mj-cursor" width="44" height="52" viewBox="0 0 44 52"><path d="M2 2l40 22-18 4-6 22z" fill="var(--accent)" stroke="var(--card)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        </div>
       </div>
-      <div class="chatband">
-        <div><h3>Converse direto com quem contrata</h3><p>Combine entrevista, tire dúvidas e receba retorno pelo chat do site. Seus dados e suas conversas ficam guardados com criptografia, e seu telefone só aparece se você quiser.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-brand" data-act="perfil">Cadastre-se agora</button></div></div>
-        <div class="mini" aria-hidden="true"><div class="sys">Conversa criptografada</div><div class="bub in">Olá! Vi seu perfil. Pode vir para entrevista amanhã às 10h?</div><div class="bub out">Posso sim! Levo algum documento?</div></div>
+
+      <div class="how-row rev">
+        <div class="how-art" aria-hidden="true">
+          <div class="mock-alert">
+            <p class="ma-title">Alerta de vagas</p>
+            <p class="ma-sub">Escolha como quer ser avisado</p>
+            <div class="ma-opt"><span class="ma-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span><b>Avisos no site</b><small>Aparecem no seu perfil</small></span><span class="sw on"></span></div>
+            <div class="ma-opt"><span class="ma-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>Avisos por e-mail</b><small>Enviados para seu e-mail</small></span><span class="sw"></span></div>
+            <div class="ma-h"><b>Áreas</b><span>Editar</span></div>
+            <div class="ma-chips"><span>Comercial e vendas</span><span>Administrativo</span></div>
+          </div>
+        </div>
+        <div class="how-text">
+          <h2>Receba vagas no seu perfil</h2>
+          <p><b>Ative o alerta</b> e veja primeiro as vagas que combinam com você, assim que forem publicadas.</p>
+          <button class="btn btn-ghost" data-act="alerta">Ativar alerta de vagas</button>
+        </div>
+      </div>
+
+      <div class="how-row">
+        <div class="how-text">
+          <h2>Chat direto com a empresa</h2>
+          <p>O Emprega Já tem <b>chat próprio</b>. Se a empresa gostar do seu perfil, ela pode <b>mandar mensagem para você</b> e marcar uma entrevista ou combinar o primeiro dia de trabalho. Tudo criptografado, sem expor seu número.</p>
+          <button class="btn btn-ghost" data-act="msgs">Ver minhas mensagens</button>
+        </div>
+        <div class="how-art" aria-hidden="true">
+          <div class="mock-chat">
+            <div class="mc-head"><span class="av" style="background:#4338CA">GV</span><div><b>Grupo Varejo Pará</b><small>● online</small></div></div>
+            <div class="mc-body">
+              <div class="bub in">Olá, Maria! Tudo bem? Gostamos muito do seu perfil. Podemos marcar uma entrevista?</div>
+              <div class="bub out">Oi! Tudo ótimo, e com vocês?</div>
+              <div class="bub out">Claro! Pode ser quinta às 9h?</div>
+              <div class="mc-event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Entrevista marcada · quinta, 9h</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -434,31 +565,27 @@ body.has-notice .help-fab{display:none}
     <div class="wrap">
       <h2 class="sec-title">Encontre vagas grátis na <em>sua área</em></h2>
       <div class="areas" id="areas"></div>
+      <div class="center"><button class="btn btn-accent pill-btn" data-go="vagas">Descubra vagas na sua área</button></div>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
       <h2 class="sec-title">Dicas para <em>conseguir sua vaga</em></h2>
-      <div class="tips">
-        <button class="tip" data-tip="0"><span class="tip-tag">Currículo</span><h3>Monte um currículo simples pelo celular</h3><p>O que colocar, o que deixar de fora e como chamar atenção.</p><span class="tip-more">Ler dicas →</span></button>
-        <button class="tip" data-tip="1"><span class="tip-tag">Entrevista</span><h3>Como se sair bem na entrevista</h3><p>O que levar, o que falar e o que perguntar no final.</p><span class="tip-more">Ler dicas →</span></button>
-        <button class="tip g" data-tip="2"><span class="tip-tag">Segurança</span><h3>Cuidado com golpes de emprego</h3><p>Sinais de vaga falsa e como se proteger.</p><span class="tip-more">Ler dicas →</span></button>
-      </div>
+      <div class="tips" id="tips"></div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
       <h2 class="sec-title">Vagas que estão <em>em alta</em></h2>
-      <div class="tabs-line" role="tablist" aria-label="Agrupar vagas">
-        <button role="tab" aria-selected="true" data-seo="cidade">Vagas por cidade</button>
-        <button role="tab" aria-selected="false" data-seo="estado">Vagas por estado</button>
-        <button role="tab" aria-selected="false" data-seo="area">Vagas por área</button>
-        <button role="tab" aria-selected="false" data-seo="cargo">Cargos mais procurados</button>
+      <div class="pills" role="tablist" aria-label="Agrupar vagas">
+        <button role="tab" aria-selected="true" data-seo="cidade">Cidades</button>
+        <button role="tab" aria-selected="false" data-seo="cargo">Cargos</button>
+        <button role="tab" aria-selected="false" data-seo="area">Áreas</button>
+        <button role="tab" aria-selected="false" data-seo="estado">Estados</button>
       </div>
-      <ul class="seo-list" id="seoList"></ul>
-      <div class="center"><button class="btn btn-accent" data-go="vagas">Ver todas as vagas</button></div>
+      <div class="trend" id="seoList"></div>
     </div>
   </section>
 </div>
@@ -811,7 +938,8 @@ const ACTIONS={
   servico:()=>openService(),
   msgs:()=>{closeSheet();openInbox()},
   ajuda:()=>openHelp(),
-  match:()=>{S.match=true;S.area="";S.limit=8;go("vagas");renderJobs()}
+  match:()=>{S.match=true;S.area="";S.limit=8;go("vagas");renderJobs()},
+  alerta:()=>openAlert()
 };
 document.addEventListener("click",e=>{
   const t=e.target;
@@ -847,11 +975,27 @@ $("#sheetOv").onclick=e=>{if(e.target.id==="sheetOv")closeSheet()};
 function renderProfileBits(){
   $("#pfBtn").textContent=P?"Meu perfil":"Criar perfil grátis";
   const n=P?JOBS.filter(j=>inPlace(j.city)&&P.areas.includes(j.a)).length:0;
-  $("#sideVagas").innerHTML=(P?`<div class="sbox blue"><h3>Olá, ${esc(P.nome.split(" ")[0])}!</h3><p>${n} ${n===1?"vaga combina":"vagas combinam"} com seu perfil ${esc(placeTxt())}.</p><button class="btn btn-brand" data-act="match">Ver vagas para mim</button><button class="link" data-act="perfil" style="align-self:flex-start">Meus dados</button></div>`
+  const al=alertJobs();
+  $("#sideVagas").innerHTML=(P&&P.alert&&P.alert.on?`<div class="sbox" style="border-color:var(--accent)"><h3>Alerta ativo</h3><p>${al.length} ${al.length===1?"vaga nova hoje":"vagas novas hoje"} em ${esc(P.alert.areas.join(", "))}.</p><button class="link" data-act="alerta" style="align-self:flex-start">Editar alerta</button></div>`:P?`<div class="sbox"><h3>Alerta de vagas</h3><p>Seja avisado das vagas novas da sua área.</p><button class="btn btn-ghost" data-act="alerta">Ativar alerta</button></div>`:"")+(P?`<div class="sbox blue"><h3>Olá, ${esc(P.nome.split(" ")[0])}!</h3><p>${n} ${n===1?"vaga combina":"vagas combinam"} com seu perfil ${esc(placeTxt())}.</p><button class="btn btn-brand" data-act="match">Ver vagas para mim</button><button class="link" data-act="perfil" style="align-self:flex-start">Meus dados</button></div>`
     :`<div class="sbox blue"><h3>Crie seu perfil grátis</h3><p>Candidate-se com 1 clique e seja encontrado por contratantes da sua região.</p><button class="btn btn-brand" data-act="perfil">Criar meu perfil</button></div>`)
     +`<div class="sbox"><h3>Tudo criptografado</h3><p>Seus dados e conversas ficam guardados com criptografia. Telefone e e-mail só aparecem para empresas se você permitir.</p><button class="link" data-act="privacidade" style="align-self:flex-start">Ver política de privacidade</button></div>`
     +`<div class="sbox"><h3>Bicos e diárias</h3><p>Trabalhos por hora, diária ou empreitada perto de você.</p><button class="btn btn-ghost" data-go="bicos">Ver bicos</button></div>`;
 }
+function openAlert(){
+  if(!P){openProfileForm();toast("Crie seu perfil para ativar o alerta.");return}
+  const a=P.alert||{on:true,areas:[...P.areas]};let areas=[...a.areas];
+  openSheet("Alerta de vagas",`<form class="form" id="alForm" novalidate>
+    <label class="check"><input type="checkbox" id="al-site" ${a.on?"checked":""}><span><b>Avisos no site</b><br><span class="muted">As vagas novas das áreas escolhidas aparecem no seu perfil e na busca.</span></span></label>
+    <label class="check" style="opacity:.6;cursor:default"><input type="checkbox" disabled><span><b>Avisos por e-mail</b><br><span class="muted">Em breve.</span></span></label>
+    <fieldset class="fld"><legend>Áreas do alerta</legend><div class="seg" id="alAreas">${AREAS.map(x=>`<button type="button" aria-pressed="${areas.includes(x)}" data-a="${x}">${x}</button>`).join("")}</div></fieldset>
+    <p class="err" id="alErr" hidden></p></form>`,`<button class="btn btn-brand" type="submit" form="alForm">Salvar alerta</button>`,()=>{
+    $("#alAreas").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const x=b.dataset.a;areas=areas.includes(x)?areas.filter(y=>y!==x):[...areas,x];b.setAttribute("aria-pressed",String(areas.includes(x)))};
+    $("#alForm").onsubmit=e=>{e.preventDefault();if(!areas.length){const er=$("#alErr");er.textContent="Escolha pelo menos uma área.";er.hidden=false;return}
+      P.alert={on:$("#al-site").checked,areas};save("ej-perfil",P);closeSheet();renderAll();
+      const n=alertJobs().length;toast(P.alert.on?`Alerta ativado. ${n} ${n===1?"vaga nova combina":"vagas novas combinam"} hoje.`:"Alerta desligado.")};
+  });
+}
+const alertJobs=()=>P&&P.alert&&P.alert.on?JOBS.filter(j=>inPlace(j.city)&&(j.d||0)===0&&P.alert.areas.includes(j.a)):[];
 function openProfileForm(){
   const o=P||{};let areas=o.areas?[...o.areas]:[];
   openSheet(P?"Editar meu perfil":"Criar perfil grátis",`
@@ -952,27 +1096,47 @@ function renderHome(){
   const fresh=base.filter(j=>(j.d||0)===0);
   $("#hNew").textContent=fresh.length;
   $("#artRows").innerHTML=fresh.slice(0,4).map(j=>`<div class="art-row"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><b>${esc(j.t)}</b><small>${esc(j.c)}</small></div><em>${esc(j.s.split(" +")[0])}</em></div>`).join("");
-  const top=AREAS.map(a=>[a,base.filter(j=>j.a===a).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  $("#areas").innerHTML=top.map(([a,n])=>`<button class="area" data-area="${a}"><strong>${a}</strong><span>${n}</span></button>`).join("")
-    +`<button class="area g" data-go="bicos"><strong>Bicos e diárias</strong><span>${BICOS.filter(b=>inPlace(b.city)).length}</span></button>`
-    +`<button class="area all" data-go="vagas"><strong>Todas as áreas</strong><span aria-hidden="true">→</span></button>`;
+  const svg=(p,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  $("#areas").innerHTML=TILES.map(([a,label,p])=>{const n=base.filter(j=>j.a===a).length;return `<button class="area-tile" data-area="${a}">${svg(p,"big")}${svg(p,"ic")}<strong>${label}</strong><small>${n} ${n===1?"vaga":"vagas"}</small></button>`}).join("")
+    +`<button class="area-tile g" data-go="bicos">${svg(BICO_ICON,"big")}${svg(BICO_ICON,"ic")}<strong>Bicos e diárias</strong><small>${BICOS.filter(b=>inPlace(b.city)).length} bicos</small></button>`;
   renderSeo();
 }
-$("#areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(!b)return;resetFilters();S.area=b.dataset.area;go("vagas");renderJobs()});
+const BICO_ICON='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+const TILES=[
+ ["Comercial e vendas","Comercial e vendas",'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/>'],
+ ["Administrativo","Administrativo",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],
+ ["Serviços gerais","Serviços gerais",'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'],
+ ["Logística e transporte","Logística",'<path d="M1 7h13v9H1zM14 10h4l3 3v3h-7z"/><circle cx="5.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/>'],
+ ["Informática e TI","Informática e TI",'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'],
+ ["Saúde","Saúde",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/>'],
+ ["Agro e rural","Agro e rural",'<path d="M12 21v-9"/><path d="M12 12C12 7 8 4 4 4c0 4 3 8 8 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/>'],
+ ["Indústria","Indústria",'<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/>'],
+ ["Construção civil","Construção civil",'<path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M10 10V6h4v4"/>']];
 const TIPS=[
- ["Monte um currículo simples pelo celular",["Comece com nome, cidade e um telefone ou e-mail que você usa.","Liste os últimos trabalhos, inclusive bicos e trabalhos informais.","Escreva o que você sabe fazer: atender cliente, dirigir, cozinhar, operar máquina.","Não precisa colocar CPF, documentos nem foto.","Leia tudo de novo antes de enviar para corrigir erros."]],
- ["Como se sair bem na entrevista",["Chegue 10 minutos antes e leve RG e carteira de trabalho, se tiver.","Veja antes o que a empresa faz e quais são os produtos ou serviços.","Conte exemplos reais do que você já fez em outros trabalhos.","No final, pergunte sobre horário, salário e benefícios.","Agradeça e pergunte quando terá retorno."]],
- ["Cuidado com golpes de emprego",["Nenhuma empresa séria cobra para você participar da seleção.","Desconfie de salário muito alto para pouco trabalho.","Não envie foto de documentos pelo chat antes da contratação.","Faça a entrevista na empresa ou em lugar público.","Se pedirem dinheiro ou dados bancários, pare a conversa."]]];
-$$("[data-tip]").forEach(b=>b.onclick=()=>{const[t,items]=TIPS[+b.dataset.tip];openSheet(t,`<ul class="sol-list">${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`,`<button class="btn btn-brand" data-go="vagas">Ver vagas</button>`)});
+ {tag:"Currículo",ic:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',t:"Monte um currículo que chama atenção",items:["Comece com nome, cidade e um telefone ou e-mail que você usa.","Liste os últimos trabalhos, inclusive bicos e trabalhos informais.","Escreva o que você sabe fazer: atender cliente, dirigir, cozinhar, operar máquina.","Coloque cursos curtos, mesmo os gratuitos e online.","Não precisa colocar CPF, documentos nem foto.","Leia tudo de novo antes de enviar para corrigir erros."],cta:["Criar meu currículo grátis","perfil"]},
+ {tag:"Entrevista",ic:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',t:"Como se sair bem na entrevista",items:["Chegue 10 minutos antes e leve RG e carteira de trabalho, se tiver.","Veja antes o que a empresa faz e quais são os produtos ou serviços.","Conte exemplos reais do que você já fez em outros trabalhos.","Fale da sua disponibilidade de horário com sinceridade.","No final, pergunte sobre horário, salário e benefícios.","Agradeça e pergunte quando terá retorno."],cta:["Ver vagas abertas","vagas"]},
+ {tag:"Segurança",g:1,ic:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',t:"Cuidado com golpes de emprego",items:["Nenhuma empresa séria cobra para você participar da seleção.","Desconfie de salário muito alto para pouco trabalho.","Não envie foto de documentos pelo chat antes da contratação.","Faça a entrevista na empresa ou em lugar público.","Se pedirem dinheiro ou dados bancários, pare a conversa."],cta:["Ver vagas abertas","vagas"]}];
+$("#tips").innerHTML=TIPS.map((x,i)=>`<article class="tip${x.g?" g":""}">
+  <div class="tip-head"><span class="tip-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ic}</svg></span><span class="tip-tag">${x.tag}</span></div>
+  <h3>${x.t}</h3>
+  <ul class="tip-prev">${x.items.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+  <div class="tip-foot"><small>${x.items.length} dicas · 1 min de leitura</small><button class="link" data-tip="${i}">Ler todas →</button></div>
+</article>`).join("");
+$("#tips").addEventListener("click",e=>{const b=e.target.closest("[data-tip]");if(!b)return;const x=TIPS[+b.dataset.tip];
+  openSheet(x.t,`<ol class="tip-steps">${x.items.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`,x.cta[1]==="perfil"?`<button class="btn btn-brand" data-act="perfil">${x.cta[0]}</button>`:`<button class="btn btn-brand" data-go="vagas">${x.cta[0]}</button>`)});
+const UF_NAME={PA:"Pará",AM:"Amazonas",AP:"Amapá",TO:"Tocantins",RO:"Rondônia",AC:"Acre",RR:"Roraima",CE:"Ceará",SP:"São Paulo",GO:"Goiás",PR:"Paraná"};
+const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>';
 function renderSeo(){
   $$("[data-seo]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.seo===S.seo)));
   let items=[];
-  if(S.seo==="cidade")items=Object.keys(CITIES).filter(c=>CITIES[c][1]==="Norte").map(c=>[c,JOBS.filter(j=>j.city===c).length,"Vagas em "+c]).filter(x=>x[1]);
-  else if(S.seo==="estado"){const m={};JOBS.forEach(j=>{const uf=(CITIES[j.city]||[])[0];if(uf)m[uf]=(m[uf]||0)+1});items=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([uf,n])=>[uf,n,"Vagas em "+uf])}
-  else if(S.seo==="area")items=AREAS.map(a=>[a,JOBS.filter(j=>j.a===a&&inPlace(j.city)).length,"Vagas de "+a]).filter(x=>x[1]);
-  else items=CARGOS.map(k=>[k,JOBS.filter(j=>inPlace(j.city)&&matches(k,j.t)).length,"Vagas de "+k]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
-  $("#seoList").innerHTML=items.map(([k,n,l])=>`<li><button data-seoq="${esc(k)}">${esc(l)}</button> <small>(${n})</small></li>`).join("");
+  if(S.seo==="cidade")items=Object.keys(CITIES).filter(c=>CITIES[c][1]==="Norte").map(c=>[c,`${c}, ${CITIES[c][0]}`,JOBS.filter(j=>j.city===c).length]);
+  else if(S.seo==="estado"){const m={};JOBS.forEach(j=>{const uf=(CITIES[j.city]||[])[0];if(uf)m[uf]=(m[uf]||0)+1});items=Object.entries(m).map(([uf,n])=>[uf,UF_NAME[uf]||uf,n])}
+  else if(S.seo==="area")items=AREAS.map(a=>[a,a,JOBS.filter(j=>j.a===a&&inPlace(j.city)).length]);
+  else items=CARGOS.map(k=>[k,k,JOBS.filter(j=>inPlace(j.city)&&matches(k,j.t)).length]);
+  items=items.filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,8);
+  $("#seoList").innerHTML=items.map(([k,l,n],i)=>`<button class="trend-item" data-seoq="${esc(k)}"><span class="rank">${i+1}</span><span class="mn"><strong>${esc(l)}</strong><small>${n} ${n===1?"vaga":"vagas"}</small></span>${ARROW}</button>`).join("");
 }
+$("#areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(!b)return;resetFilters();S.area=b.dataset.area;go("vagas");renderJobs()});
 $$("[data-seo]").forEach(b=>b.onclick=()=>{S.seo=b.dataset.seo;renderSeo()});
 $("#seoList").onclick=e=>{const b=e.target.closest("[data-seoq]");if(!b)return;const k=b.dataset.seoq;resetFilters();
   if(S.seo==="cargo")S.q=k;else if(S.seo==="area")S.area=k;
