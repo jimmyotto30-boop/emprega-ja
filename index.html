@@ -8,7 +8,7 @@
 <body>
 <title>Emprega Já</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vagas de emprego e bicos perto de você. Grátis para contratados e contratantes.">
+<meta name="description" content="Vagas de emprego e bicos perto de você. Grátis para quem procura trabalho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -301,6 +301,34 @@ section.alt{background:var(--bg-alt)}
 .seo-list button:hover{color:var(--brand);text-decoration:underline}
 .seo-list small{color:var(--ink-3)}
 @media (max-width:900px){.solutions,.steps,.chatband,.tips{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
+
+/* Planos e pagamento */
+.plan-tabs{max-width:420px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{position:relative;background:var(--card);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(20,35,58,.05),0 8px 26px rgba(20,35,58,.07)}
+.plan.pop{box-shadow:0 0 0 2px var(--accent),0 14px 34px rgba(20,35,58,.12)}
+.plan.cur{box-shadow:0 0 0 2px var(--brand),0 8px 26px rgba(20,35,58,.07)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:22px}
+.plan-price{font-family:var(--fd);font-size:34px;font-weight:800;line-height:1;color:var(--ink)}
+.plan-price small{font-family:var(--fb);font-size:14px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.plan-cur{font-size:13px;font-weight:700;color:var(--brand)}
+.plan .sol-list{flex:1}
+.plan .sol-list li{font-size:14px}
+.plan .btn{border-radius:999px}
+.support{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--accent-soft),var(--brand-soft));border-radius:20px;padding:24px 26px}
+.support h2{font-size:22px}
+.support p{color:var(--ink-2);max-width:560px;margin-top:6px}
+.support .btn{border-radius:999px}
+.ck-mini{display:flex;flex-direction:column;gap:8px;background:var(--bg-alt);border-radius:12px;padding:12px 14px}
+.ck-mini div{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-2)}
+.ck-mini b{color:var(--ink);white-space:nowrap}
+.ck-mini .tot{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.ck-mini .tot b{color:var(--accent)}
+.check.boost{background:var(--accent-soft);border-radius:12px;padding:12px}
+.pill.dest{background:#FFF1C2;color:#8A5A00}
+:root[data-theme="dark"] .pill.dest{background:#3A2E0A;color:#FFD66B}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:460px;margin:0 auto;width:100%}}
 
 /* Entrar */
 .login-bg{background:linear-gradient(160deg,var(--sec-blue),var(--bg) 55%,var(--sec-green));min-height:calc(100vh - 64px);padding-block:40px 60px}
@@ -622,9 +650,10 @@ body.has-notice .help-fab{display:none}
       <button class="nl" data-go="vagas">Vagas</button>
       <button class="nl" data-go="bicos">Bicos e diárias</button>
       <button class="nl" data-go="inicio" data-scroll="como-funciona">Como funciona</button>
+      <button class="nl" data-go="planos">Planos</button>
       <div class="dd"><button class="dd-btn nl" id="ddContr" aria-expanded="false">Para contratantes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dd-menu wide" hidden>
-          <button data-act="publicar"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Anunciar vaga grátis</b><small>Emprego fixo ou bico em 2 minutos</small></span></button>
+          <button data-act="publicar"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Anunciar vaga</b><small>A partir de R$ 1,90 · pronto em 2 minutos</small></span></button>
           <button data-go="contratante"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Minhas vagas</b><small>Veja e gerencie seus anúncios</small></span></button>
           <button data-go="empresa"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span><span><b>Perfil da empresa</b><small>Logo, benefícios e o que você procura</small></span></button>
           <button data-go="contratante" data-scroll="pessoas"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg></span><span><b>Pessoas disponíveis</b><small>Chame no chat quem procura trabalho</small></span></button>
@@ -658,7 +687,8 @@ body.has-notice .help-fab{display:none}
     <h4>Ajuda</h4>
     <button class="dl" data-act="privacidade">Privacidade</button>
     <button class="dl" data-act="ajuda">Tirar dúvidas</button>
-    <button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button>
+    <button class="dl" data-go="planos">Planos</button>
+    <button class="btn btn-accent" data-act="publicar">Anunciar vaga</button>
     <button class="btn btn-brand" data-act="perfil">Criar perfil grátis</button>
   </nav>
 </div>
@@ -697,9 +727,9 @@ body.has-notice .help-fab{display:none}
           <button class="btn btn-brand" data-act="perfil">Criar meu perfil grátis</button>
         </div>
         <div class="sol g">
-          <div class="sol-top"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><span class="sol-tag">Para contratantes</span><h3>Contrate rápido e sem custo</h3></div></div>
+          <div class="sol-top"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><span class="sol-tag">Para contratantes</span><h3>Contrate rápido, por um valor simbólico</h3></div></div>
           <ul class="sol-list"><li>Anuncie emprego fixo ou bico em 2 minutos</li><li>Receba candidatos que moram perto</li><li>Veja pessoas disponíveis e chame no chat</li></ul>
-          <button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button>
+          <button class="btn btn-accent" data-act="publicar">Anunciar vaga</button>
         </div>
       </div>
     </div>
@@ -859,9 +889,9 @@ body.has-notice .help-fab{display:none}
 <div id="view-contratante" data-view hidden>
   <div class="hero" style="padding-block:36px 40px">
     <div class="wrap">
-      <h1>Anuncie vagas grátis e contrate <em data-where>na Região Norte</em></h1>
-      <p class="lead">Emprego fixo ou bico. Os candidatos falam com você pelo chat.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-accent" data-act="publicar">Anunciar vaga grátis</button><button class="btn btn-ghost" data-scroll="pessoas">Ver pessoas disponíveis</button></div>
+      <h1>Anuncie vagas e contrate <em data-where>na Região Norte</em></h1>
+      <p class="lead">Vaga fixa por R$ 4,90 ou bico por R$ 1,90, no ar por 30 dias. Os candidatos falam com você pelo chat.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-accent" data-act="publicar">Anunciar vaga</button><button class="btn btn-ghost" data-go="planos" data-pt-go="emp">Ver planos para empresas</button><button class="btn btn-ghost" data-scroll="pessoas">Ver pessoas disponíveis</button></div>
     </div>
   </div>
   <section class="block" style="padding-block:32px">
@@ -880,6 +910,28 @@ body.has-notice .help-fab{display:none}
     </div>
   </section>
 </div>
+<!-- ===== PLANOS ===== -->
+<div id="view-planos" data-view hidden class="soft-page">
+  <div class="res-top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><button data-go="inicio">Início</button><span>›</span><span>Planos</span></nav>
+      <h1 class="res-title">Planos do Emprega Já<small>Criar perfil e se candidatar continua grátis. Os planos ajudam você a ser visto e mantêm o site no ar.</small></h1>
+      <div class="login-tabs plan-tabs" role="tablist" aria-label="Tipo de plano">
+        <button type="button" role="tab" data-pt="cand" aria-selected="true">Para candidatos</button>
+        <button type="button" role="tab" data-pt="emp" aria-selected="false">Para empresas</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-block:22px 56px;display:flex;flex-direction:column;gap:22px">
+    <div class="plans" id="plans"></div>
+    <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pagamento por Pix e cartão será ativado em breve. Nesta versão de teste, os planos podem ser ativados para experimentar, sem nenhuma cobrança. Você pode cancelar quando quiser.</span></p>
+    <div class="support">
+      <div><h2>Apoie o Emprega Já</h2><p>O site nasceu para ajudar quem procura trabalho na região. Se ele te ajudou, você pode contribuir com qualquer valor para mantê-lo no ar.</p></div>
+      <button class="btn btn-accent" data-act="apoiar">Quero apoiar</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== ENTRAR ===== -->
 <div id="view-entrar" data-view hidden>
   <div class="login-bg">
@@ -941,7 +993,7 @@ body.has-notice .help-fab{display:none}
   <div class="wrap">
     <div class="f-grid">
       <div><button class="logo" data-go="inicio"><span class="logo-mark">✓</span><span>Emprega<b>Já</b></span></button><p style="margin-top:10px;font-size:14px;max-width:250px">Vagas e bicos perto de você, com chat entre contratado e contratante.</p></div>
-      <div><h4>Institucional</h4><ul><li><button data-act="sobre">Sobre o Emprega Já</button></li><li><button data-act="privacidade">Política de privacidade</button></li><li><button data-act="termos">Termos e regras de uso</button></li><li><button data-act="faq">Perguntas frequentes</button></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><button data-act="sobre">Sobre o Emprega Já</button></li><li><button data-act="privacidade">Política de privacidade</button></li><li><button data-act="termos">Termos e regras de uso</button></li><li><button data-act="faq">Perguntas frequentes</button></li><li><button data-go="planos">Planos e preços</button></li></ul></div>
       <div><h4>Candidatos</h4><ul><li><button data-go="vagas">Busca de vagas</button></li><li><button data-go="bicos">Bicos e diárias</button></li><li><button data-act="perfil">Criar perfil</button></li><li><button data-act="alerta">Alerta de vagas</button></li></ul></div>
       <div><h4>Contratantes</h4><ul><li><button data-act="publicar">Anúncio de vagas</button></li><li><button data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button></li></ul></div>
       <div><h4>Contato</h4><ul><li><span class="f-txt">Chai Tecnologia</span></li><li><span class="f-txt" id="fMail"></span></li><li><button data-act="ajuda">Falar com o assistente</button></li><li><button data-act="perfil">Meus dados</button></li></ul></div>
@@ -1164,7 +1216,7 @@ if(!PLACES.some(p=>p[0]===S.place))S.place="norte";
 const km=c=>(CITIES[c]||[])[2];
 const cityLabel=c=>{const x=CITIES[c];return x?`${esc(c)}, ${x[0]}`:esc(c)};
 function inPlace(c){const x=CITIES[c];if(!x)return S.place==="br";const[uf,reg,k]=x;switch(S.place){case"pa":return uf==="PA";case"norte":return reg==="Norte";default:return true}}
-const byDist=(a,b)=>(b.mine?1:0)-(a.mine?1:0)||(km(a.city)??9999)-(km(b.city)??9999)||(a.d||0)-(b.d||0);
+const byDist=(a,b)=>(b.mine?1:0)-(a.mine?1:0)||((b.destAte&&new Date(b.destAte)>new Date())?1:0)-((a.destAte&&new Date(a.destAte)>new Date())?1:0)||(km(a.city)??9999)-(km(b.city)??9999)||(a.d||0)-(b.d||0);
 const placeTxt=()=>PLACES.find(p=>p[0]===S.place)[2];
 const cityOpts=sel=>Object.keys(CITIES).map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
 const pubTxt=d=>d===0?"Publicada hoje":d===1?"Publicada há 1 dia":`Publicada há ${d} dias`;
@@ -1182,7 +1234,7 @@ function scrollToId(id){const el=document.getElementById(id);if(!el)return;const
 function lockScroll(){document.body.style.overflow=($("#sheetOv").hidden&&$("#chatOv").hidden&&$("#drawer").hidden)?"":"hidden"}
 
 /* Navegação */
-const VIEWS=["inicio","vagas","bicos","contratante","perfil","empresa","entrar"];
+const VIEWS=["inicio","vagas","bicos","contratante","perfil","empresa","entrar","planos"];
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 function show(v){
   if(v==="patrao")v="contratante";
@@ -1192,6 +1244,7 @@ function show(v){
   if(v==="entrar"&&location.hash!=="#entrar")history.replaceState(null,"","#entrar");
   const changed=S.view!==v;S.view=v;
   if(v==="entrar")renderLogin();
+  if(v==="planos")renderPlans();
   $$("[data-view]").forEach(el=>el.hidden=el.id!=="view-"+v);
   $$(".nl[data-go]").forEach(b=>b.dataset.go===v&&!b.dataset.scroll?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   $("#ddContr").classList.toggle("on",v==="contratante"||v==="empresa");
@@ -1359,7 +1412,7 @@ function openPolicy(){
   <h3>2. Dados que coletamos</h3><ul><li><b>Perfil:</b> nome, cidade, áreas de interesse, tipo de trabalho procurado e experiência.</li><li><b>Contato (opcional):</b> telefone, e-mail e bairro.</li><li><b>Uso do site:</b> candidaturas, mensagens do chat, alertas, vagas e serviços que você publica.</li><li>Não pedimos CPF, RG, foto nem dados bancários.</li></ul>
   <h3>3. Para que usamos</h3><ul><li>Mostrar vagas e bicos perto de você.</li><li>Enviar suas candidaturas para as empresas.</li><li>Permitir conversas entre candidatos e contratantes.</li><li>Avisar sobre vagas novas, se você ativar o alerta.</li><li>Prevenir golpes e manter o site seguro.</li></ul>
   <h3>4. Bases legais</h3><p>Usamos seus dados com o seu consentimento (art. 7º, I), para procedimentos ligados a uma contratação que você pediu (art. 7º, V) e para cumprir obrigações legais (art. 7º, II).</p>
-  <h3>5. Com quem compartilhamos</h3><p>Ao se candidatar, a empresa recebe nome, cidade, áreas e experiência. Telefone e e-mail só são enviados se você marcar essa opção no perfil. O bairro nunca é mostrado. Não vendemos nem alugamos seus dados.</p>
+  <h3>5. Com quem compartilhamos</h3><p>Ao se candidatar, a empresa recebe nome, cidade, áreas e experiência. Telefone e e-mail só são enviados se você marcar essa opção no perfil. O bairro nunca é mostrado. Não vendemos nem alugamos seus dados. Pagamentos de planos e anúncios são feitos por empresa de pagamento parceira; não guardamos dados de cartão.</p>
   <h3>6. Armazenamento e segurança</h3><p>Seus dados e conversas são guardados com criptografia AES de 256 bits. Nesta versão de teste, tudo fica só no seu aparelho e nada é enviado para servidor.</p>
   <h3>7. Por quanto tempo guardamos</h3><p>Enquanto sua conta estiver ativa. Contas sem uso por 24 meses podem ser apagadas. Você pode apagar tudo quando quiser.</p>
   <h3>8. Seus direitos</h3><p>Você pode confirmar se tratamos seus dados, ver, corrigir, copiar, apagar e retirar o consentimento a qualquer momento (art. 18). Quase tudo pode ser feito em Meu perfil.</p>
@@ -1373,19 +1426,21 @@ function openTerms(){
   openSheet("Termos e regras de uso",`<div class="policy">
   <p>Ao usar o Emprega Já, você concorda com estas regras. O site é desenvolvido e operado pela ${COMPANY}.</p>
   <h3>1. O serviço</h3><p>O Emprega Já aproxima quem procura trabalho de quem está contratando, com vagas fixas, bicos e diárias e um chat entre as partes. Não somos empregadores nem agência de emprego, e não garantimos contratação.</p>
-  <h3>2. Cadastro e identificação obrigatória</h3><ul><li>As informações do perfil devem ser verdadeiras.</li><li>Para se candidatar, conversar ou oferecer serviços, o candidato precisa ter foto de rosto, nome completo, telefone com DDD, cidade e senha.</li><li>Para anunciar vagas ou chamar pessoas, a empresa precisa informar CNPJ (ou CPF do responsável), telefone, endereço, logo ou foto da fachada e senha.</li><li>Instagram ou site são recomendados para aumentar a confiança.</li><li>Cada pessoa é responsável pelo uso da própria conta.</li><li>O cadastro é grátis para candidatos e contratantes.</li></ul>
+  <h3>2. Cadastro e identificação obrigatória</h3><ul><li>As informações do perfil devem ser verdadeiras.</li><li>Para se candidatar, conversar ou oferecer serviços, o candidato precisa ter foto de rosto, nome completo, telefone com DDD, cidade e senha.</li><li>Para anunciar vagas ou chamar pessoas, a empresa precisa informar CNPJ (ou CPF do responsável), telefone, endereço, logo ou foto da fachada e senha.</li><li>Instagram ou site são recomendados para aumentar a confiança.</li><li>Cada pessoa é responsável pelo uso da própria conta.</li><li>Criar perfil e se candidatar é grátis. Publicar vagas tem um valor simbólico.</li></ul>
   <h3>3. Regras para candidatos</h3><ul><li>Candidate-se apenas a vagas que você realmente pode assumir.</li><li>Compareça às entrevistas marcadas ou avise pelo chat se não puder ir.</li></ul>
   <h3>4. Regras para contratantes</h3><ul><li>Publique apenas vagas reais, com salário ou valor e local verdadeiros.</li><li>É proibido cobrar do candidato qualquer valor para participar da seleção.</li><li>É proibido discriminar por raça, cor, sexo, religião, idade, deficiência, orientação sexual ou origem.</li><li>Use os dados dos candidatos só para aquela contratação.</li></ul>
   <h3>5. Condutas proibidas</h3><ul><li>Golpes, pedidos de dinheiro, pirâmides e vagas falsas.</li><li>Mensagens ofensivas, assédio ou ameaças.</li><li>Divulgar dados de outras pessoas sem autorização.</li><li>Usar robôs para copiar vagas ou perfis.</li></ul>
   <h3>6. Chat</h3><p>Use o chat para tratar de vagas e serviços. Não envie fotos de documentos nem dados bancários antes da contratação.</p>
   <h3>7. Suspensão de conta</h3><p>Contas que descumprirem estas regras podem ser suspensas ou removidas, e as vagas podem ser apagadas.</p>
   <h3>8. Responsabilidade</h3><p>Os acordos de trabalho são feitos diretamente entre candidato e contratante. Fazemos o possível para manter o site seguro, mas cada parte responde pelo que publica e combina.</p>
-  <h3>9. Mudanças</h3><p>Estas regras podem ser atualizadas. A versão em vigor fica sempre disponível aqui.</p>
-  <h3>10. Contato</h3><p>Dúvidas ou denúncias: ${contactTxt()}.</p>
+  <h3>9. Planos e pagamentos</h3><ul><li>Candidatar-se a vagas é sempre grátis. Os planos para candidatos (Destaque e Prioridade) são opcionais e só aumentam a visibilidade do perfil; não garantem contratação.</li><li>Publicar vaga custa R$ 4,90 (fixa) ou R$ 1,90 (bico) por 30 dias. O destaque de vaga custa R$ 9,90 por 7 dias. O plano Empresa custa R$ 29,90 por mês.</li><li>Os planos podem ser cancelados a qualquer momento e valem até o fim do período pago.</li><li>Compras feitas pela internet podem ser desfeitas em até 7 dias, com devolução do valor, conforme o Código de Defesa do Consumidor (art. 49).</li><li>Os pagamentos são processados por empresa de pagamento parceira. O Emprega Já não guarda dados de cartão.</li></ul>
+  <h3>10. Mudanças</h3><p>Estas regras podem ser atualizadas. A versão em vigor fica sempre disponível aqui.</p>
+  <h3>11. Contato</h3><p>Dúvidas ou denúncias: ${contactTxt()}.</p>
   <p class="muted">Versão 1.1 · dezembro de 2026 · ${COMPANY}</p></div>`);
 }
 const FAQS=[
- ["O Emprega Já é grátis?","Sim. Criar perfil, se candidatar, conversar no chat e anunciar vagas é grátis."],
+ ["O Emprega Já é grátis?","Para quem procura trabalho, sim: criar perfil, se candidatar e conversar no chat é grátis. Empresas pagam um valor simbólico para publicar: R$ 4,90 por vaga fixa ou R$ 1,90 por bico, por 30 dias."],
+ ["Para que servem os planos Destaque e Prioridade?","São opcionais. Seu perfil aparece antes para as empresas da sua região e ganha um selo. Não garantem contratação, e você pode cancelar quando quiser."],
  ["Como entro na minha conta?","Toque em “Entrar” no topo, escolha candidato ou empresa e use o e-mail ou telefone e a senha que você criou no perfil."],
  ["Por que preciso me identificar?","Para proteger as duas partes contra golpes e roubo de dados. Candidatos colocam foto, nome completo e telefone. Empresas informam CNPJ ou CPF, telefone, endereço e foto."],
  ["Como crio meu perfil?","Toque em “Criar perfil grátis” no topo e preencha nome, cidade, áreas e experiência. Leva cerca de 1 minuto."],
@@ -1510,7 +1565,7 @@ function jobList(){
 function jobCard(j){
   const done=applied.has(j.id),sv=SAVED.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
     <ul class="meta"><li class="money">${I.money}${esc(j.s)}</li><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}${esc(j.k)}</li><li>${I.cal}${pubTxt(j.d||0).replace("Publicada ","")}</li></ul>
     <p class="desc">${esc(DESC[j.a]||"")}</p>
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
@@ -1556,7 +1611,7 @@ function renderBicos(){
   const list=BICOS.filter(b=>inPlace(b.city)&&(!S.bcat||b.cat===S.bcat)&&(!S.bq||matches(S.bq,`${b.t} ${b.cat} ${b.who} ${b.city}`))).sort(byDist);
   $("#bicoCount").innerHTML=`${list.length} ${list.length===1?"bico":"bicos"}${S.bcat?` de ${esc(S.bcat)}`:""}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · pagamento por hora, dia ou serviço</small>`;
   $("#bicos").innerHTML=list.length?list.map(b=>`<article class="jcard${b.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
     <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
     <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
   </article>`).join(""):emptyHTML("Nenhum bico com esse filtro");
@@ -1590,7 +1645,7 @@ function openService(){
 function openPublish(){
   if(!gate("emp","anunciar vagas"))return;
   let tipo="job";
-  openSheet("Anunciar vaga grátis",`<form class="form" id="pjForm" novalidate>
+  openSheet("Anunciar vaga",`<form class="form" id="pjForm" novalidate>
     <fieldset class="fld"><legend>Tipo</legend><div class="seg" id="pjTipo"><button type="button" aria-pressed="true" data-v="job">Emprego fixo</button><button type="button" aria-pressed="false" data-v="bico">Bico ou diária</button></div></fieldset>
     <label class="fld"><span>Nome da empresa ou seu nome</span><input id="pj-nome" placeholder="Ex.: Mercadinho São José"></label>
     <label class="fld"><span id="pjCargoLbl">Cargo</span><input id="pj-cargo" placeholder="Ex.: Atendente de balcão"></label>
@@ -1598,14 +1653,19 @@ function openPublish(){
     <label class="fld"><span>Cidade</span><select id="pj-cidade">${cityOpts(CP)}</select></label></div>
     <div class="two-col"><label class="fld"><span id="pjAreaLbl">Área</span><select id="pj-area"></select></label>
     <label class="fld" id="pjQFld"><span>Contrato</span><select id="pj-quando"></select></label></div>
+    <label class="check boost"><input type="checkbox" id="pj-dest" ${S.preDest?"checked":""}><span><b>Destacar por 7 dias</b><br><span class="muted">Sua vaga aparece no topo da busca com o selo Destaque.</span></span></label>
+    <div class="ck-mini" id="pjPrice"></div>
     <label class="check"><input type="checkbox" id="pj-lgpd"><span>Declaro que a vaga é real e aceito a <button type="button" class="link" data-act="privacidade">Política de Privacidade</button>. Vou usar os dados dos candidatos só para esta contratação.</span></label>
-    <p class="err" id="pjErr" hidden></p></form>`,`<button class="btn btn-accent" type="submit" form="pjForm">Publicar agora</button>`,()=>{
+    <p class="err" id="pjErr" hidden></p></form>`,`<button class="btn btn-accent" type="submit" form="pjForm" id="pjSubmit">Continuar</button>`,()=>{
+    S.preDest=false;
+    const upPrice=()=>{const q=pubQuote(tipo,$("#pj-dest").checked);$("#pjPrice").innerHTML=q.lines.map(([t,v])=>`<div><span>${esc(t)}</span><b>${v?brl(v):"Incluído"}</b></div>`).join("")+`<div class="tot"><span>Total</span><b>${brl(q.total)}</b></div>`;$("#pjSubmit").textContent=q.total?`Continuar para pagamento (${brl(q.total)})`:"Publicar agora"};
+    $("#pj-dest").onchange=upPrice;
     const setTipo=v=>{tipo=v;const bico=v==="bico";$$("#pjTipo button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
       $("#pjCargoLbl").textContent=bico?"Serviço":"Cargo";$("#pj-cargo").placeholder=bico?"Ex.: Pedreiro para calçada":"Ex.: Atendente de balcão";
       $("#pjValLbl").textContent=bico?"Valor por diária (R$)":"Salário";$("#pj-valor").placeholder=bico?"120":"R$ 1.518";
       $("#pjAreaLbl").textContent=bico?"Categoria":"Área";$("#pj-area").innerHTML=(bico?BCATS:AREAS).map(a=>`<option>${a}</option>`).join("");
       $("#pjQFld").querySelector("span").textContent=bico?"Quando":"Contrato";
-      $("#pj-quando").outerHTML=bico?'<input id="pj-quando" placeholder="Sábado, 7h">':`<select id="pj-quando">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select>`};
+      $("#pj-quando").outerHTML=bico?'<input id="pj-quando" placeholder="Sábado, 7h">':`<select id="pj-quando">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select>`;upPrice()};
     setTipo("job");
     if(C){$("#pj-nome").value=C.nome||"";if(C.cidade)$("#pj-cidade").value=C.cidade}
     $("#pjTipo").onclick=e=>{const b=e.target.closest("[data-v]");if(b)setTipo(b.dataset.v)};
@@ -1613,25 +1673,33 @@ function openPublish(){
       const nome=$("#pj-nome").value.trim(),cargo=$("#pj-cargo").value.trim(),val=$("#pj-valor").value.trim();
       if(!nome||!cargo||!val)return fail(`Preencha nome, ${tipo==="bico"?"serviço":"cargo"} e valor.`);
       if(!$("#pj-lgpd").checked)return fail("Confirme a declaração para publicar.");
-      const city=$("#pj-cidade").value,q=$("#pj-quando").value.trim();let item;
-      if(tipo==="job"){item={kind:"job",id:"pj"+Date.now(),t:cargo,c:nome,a:$("#pj-area").value,city,s:/^R\$/.test(val)?val:"R$ "+val,k:q||"CLT",n:true,d:0,mine:true,logo:C&&C.nome===nome?safeImg(C.logo):""};JOBS.unshift(item)}
-      else{item={kind:"bico",id:"pb"+Date.now(),t:cargo,cat:$("#pj-area").value,who:nome,city,v:val.replace(/^R\$\s*/,""),u:"diária",when:q||"A combinar",mine:true};BICOS.unshift(item)}
-      posted.unshift(item);save("ej-publicadas",posted);
-      if(!inPlace(city)){S.place="br";save("ej-local","br")}
-      closeSheet();renderAll();go("contratante");toast(tipo==="job"?"Vaga publicada. Ela já aparece na busca de vagas.":"Bico publicado. Ele já aparece em Bicos e diárias.")};
+      const city=$("#pj-cidade").value,q=$("#pj-quando").value.trim(),dest=$("#pj-dest").checked;let item;
+      const now=Date.now(),destAte=dest?new Date(now+7*864e5).toISOString():"",ate=new Date(now+30*864e5).toISOString();
+      if(tipo==="job")item={kind:"job",id:"pj"+now,t:cargo,c:nome,a:$("#pj-area").value,city,s:/^R\$/.test(val)?val:"R$ "+val,k:q||"CLT",n:true,d:0,mine:true,logo:C&&C.nome===nome?safeImg(C.logo):"",destAte,ate};
+      else item={kind:"bico",id:"pb"+now,t:cargo,cat:$("#pj-area").value,who:nome,city,v:val.replace(/^R\$\s*/,""),u:"diária",when:q||"A combinar",mine:true,destAte,ate};
+      const quote=pubQuote(tipo,dest);
+      const finish=()=>{
+        if(tipo==="job")JOBS.unshift(item);else BICOS.unshift(item);
+        posted.unshift(item);save("ej-publicadas",posted);
+        if(quote.empPlan){const u=C.uso&&C.uso.mes===mesAtual()?C.uso:{mes:mesAtual(),pub:0,dest:0};u.pub++;if(dest)u.dest++;C.uso=u;save("ej-empresa",C)}
+        if(!inPlace(city)){S.place="br";save("ej-local","br")}
+        closeSheet();renderAll();go("contratante");toast(tipo==="job"?"Vaga publicada por 30 dias. Ela já aparece na busca.":"Bico publicado por 30 dias. Ele já aparece em Bicos e diárias.")};
+      if(quote.total>0)openCheckout(tipo==="job"?"Pagamento da vaga":"Pagamento do bico",quote.lines,finish);else finish()};
+    upPrice();
   });
 }
 function renderPosted(){
-  $("#posted").innerHTML=posted.length?posted.map(p=>`<article class="jcard mine"><div class="jc-top"><div class="mn"><h3>${esc(p.t)}</h3><p class="co">${esc(p.kind==="job"?p.c:p.who)}</p></div><span class="pill">${p.kind==="job"?"Emprego fixo":"Bico"}</span></div>
-    <ul class="meta"><li>${I.pin}${cityLabel(p.city)}</li><li>${I.money}<span class="sal">${esc(p.kind==="job"?p.s:`R$ ${p.v} por ${p.u}`)}</span></li></ul>
-    <div class="jc-acts"><button class="btn btn-ghost" ${p.kind==="job"?`data-job="${p.id}"`:`data-bico="${p.id}"`}>Ver anúncio</button><button class="btn btn-plain" data-unpost="${p.id}" style="color:var(--danger)">Remover</button></div></article>`).join("")
+  $("#posted").innerHTML=posted.length?posted.map(p=>`<article class="jcard mine"><div class="jc-top"><div class="mn"><h3>${esc(p.t)} ${isDest(p)?'<span class="pill dest">★ Destaque</span>':""}</h3><p class="co">${esc(p.kind==="job"?p.c:p.who)}</p></div><span class="pill">${p.kind==="job"?"Emprego fixo":"Bico"}</span></div>
+    <ul class="meta"><li>${I.pin}${cityLabel(p.city)}</li><li>${I.money}<span class="sal">${esc(p.kind==="job"?p.s:`R$ ${p.v} por ${p.u}`)}</span></li>${p.ate?`<li>${I.cal}No ar até ${new Date(p.ate).toLocaleDateString("pt-BR")}</li>`:""}${isDest(p)?`<li>★ Destaque até ${new Date(p.destAte).toLocaleDateString("pt-BR")}</li>`:""}</ul>
+    <div class="jc-acts"><button class="btn btn-ghost" ${p.kind==="job"?`data-job="${p.id}"`:`data-bico="${p.id}"`}>Ver anúncio</button>${isDest(p)?"":`<button class="btn btn-accent" data-boost="${p.id}">★ Destacar</button>`}<button class="btn btn-plain" data-unpost="${p.id}" style="color:var(--danger)">Remover</button></div></article>`).join("")
     :`<div class="empty">Você ainda não anunciou nenhuma vaga. <button class="link" data-act="publicar">Anunciar a primeira</button></div>`;
 }
-$("#posted").addEventListener("click",e=>{const b=e.target.closest("[data-unpost]");if(!b)return;const id=b.dataset.unpost;posted=posted.filter(p=>p.id!==id);JOBS=JOBS.filter(j=>j.id!==id);BICOS=BICOS.filter(x=>x.id!==id);save("ej-publicadas",posted);renderAll();toast("Vaga removida.")});
+$("#posted").addEventListener("click",e=>{const bo=e.target.closest("[data-boost]");if(bo){boostPosted(bo.dataset.boost);return}const b=e.target.closest("[data-unpost]");if(!b)return;const id=b.dataset.unpost;posted=posted.filter(p=>p.id!==id);JOBS=JOBS.filter(j=>j.id!==id);BICOS=BICOS.filter(x=>x.id!==id);save("ej-publicadas",posted);renderAll();toast("Vaga removida.")});
 function renderWorkers(){
-  const list=[...(P?[{id:"me",nome:P.nome,sv:P.areas.join(", "),city:P.cidade,price:P.exp,me:true}]:[]),...WORKERS].filter(w=>inPlace(w.city)).sort(byDist);
+  const myPlan=planOn(P),rank={prioridade:2,destaque:1};
+  const list=[...(P?[{id:"me",nome:P.nome,sv:P.areas.join(", "),city:P.cidade,price:P.exp,me:true,plan:myPlan}]:[]),...WORKERS].filter(w=>inPlace(w.city)).sort((a,b)=>(rank[b.plan]||0)-(rank[a.plan]||0)||byDist(a,b));
   $("#workersCount").textContent=`(${list.length})`;
-  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':""}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
+  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.plan?`<span class="pill dest">★ ${w.plan==="prioridade"?"Prioridade":"Destaque"}</span> `:""}${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':""}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
 }
 
 /* Chat */
@@ -1779,7 +1847,7 @@ function collectCv(){return {insta:gv("cv-insta"),nome:gv("cv-nome"),nasc:gv("cv
   experiencias:CV.experiencias.filter(x=>x.cargo||x.empresa).map(x=>({...x})),cursos:CV.cursos.filter(x=>x.nome).map(x=>({...x})),cartas:CV.cartas.map(x=>({...x}))}}
 function cvTop(d,consent){
   $("#cvTopPhoto").innerHTML=avatarHTML(d.foto,d.nome||"Eu");
-  $("#cvTopName").textContent=d.nome||"Meu perfil profissional";
+  const pl=planOn(P);$("#cvTopName").innerHTML=esc(d.nome||"Meu perfil profissional")+(pl?` <span class="pill dest" style="font-size:13px;vertical-align:middle">★ ${pl==="prioridade"?"Prioridade":"Destaque"}</span>`:"");
   $("#cvTopSub").textContent=[d.cargo,d.cidade].filter(Boolean).join(" · ")||"Quanto mais completo, mais as empresas chamam você.";
   const p=pctOf(CV_SECS,d,consent),miss=cvMissing({...d,cidade:d.cidade});$("#cvMeter").style.width=p+"%";
   $("#cvPct").textContent=`Perfil ${p}% completo · ${miss.length?`falta identificação: ${miss.join(", ").toLowerCase()}`:"identificado ✓"}`;
@@ -1977,6 +2045,82 @@ function renderCoCard(){
   el.innerHTML=`<div class="co-card"><div class="pf-photo sq">${avatarHTML(C.logo,C.nome)}</div><div class="mn"><h3>${esc(C.nome)}</h3><p class="muted">${esc([C.seg,C.cidade].filter(Boolean).join(" · "))} · perfil ${p}% completo</p><div class="meter"><span style="width:${p}%"></span></div></div><button class="btn btn-ghost" data-go="empresa">Editar perfil da empresa</button></div>`;
 }
 
+/* ---------- Planos, pagamentos e destaques ---------- */
+const PRICE={job:4.9,bico:1.9,dest:9.9};
+const brl=v=>"R$ "+Number(v).toFixed(2).replace(".",",");
+const planOn=o=>o&&o.plano&&new Date(o.plano.ate)>new Date()?o.plano.id:"";
+const mesAtual=()=>new Date().toISOString().slice(0,7);
+const isDest=x=>x&&x.destAte&&new Date(x.destAte)>new Date()?1:0;
+const CAND_PLANS=[
+ {id:"gratis",nome:"Grátis",preco:0,per:"",desc:"Tudo o que você precisa para procurar trabalho.",itens:["Perfil e currículo completos","Candidaturas ilimitadas","Chat com contratantes","Alerta de vagas"]},
+ {id:"destaque",nome:"Destaque",preco:9.9,per:"/mês",desc:"Apareça antes para as empresas da região.",itens:["Tudo do plano Grátis","Selo Destaque no seu perfil","Aparece antes em Pessoas disponíveis","Recomendado nas vagas da sua área"],pop:true},
+ {id:"prioridade",nome:"Prioridade",preco:19.9,per:"/mês",desc:"O máximo de visibilidade para ser chamado.",itens:["Tudo do plano Destaque","Topo da lista de recomendados","Selo Prioridade no perfil","Aviso de vagas novas antes de todos"]}];
+const EMP_PLANS=[
+ {id:"avulso",nome:"Por vaga",preco:4.9,per:"/vaga",desc:"Valor simbólico para manter o site no ar.",itens:["Vaga no ar por 30 dias","Bico ou diária por R$ 1,90","Chat com os candidatos","Perfil da empresa"]},
+ {id:"empresa",nome:"Empresa",preco:29.9,per:"/mês",desc:"Para quem contrata com frequência.",itens:["Até 10 vagas ou bicos por mês","1 destaque de vaga por mês","Selo Empresa parceira","Candidatos em destaque aparecem primeiro"],pop:true},
+ {id:"dest",nome:"Vaga em destaque",preco:9.9,per:"/7 dias",desc:"Coloque uma vaga no topo da busca.",itens:["Primeiro lugar na lista de vagas","Selo Destaque na vaga","Mais pessoas vendo sua vaga"]}];
+let PT="cand";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pt-go]");if(b)PT=b.dataset.ptGo},true);
+function pubQuote(tipo,dest){
+  const empPlan=planOn(C)==="empresa",u=C&&C.uso&&C.uso.mes===mesAtual()?C.uso:{pub:0,dest:0},lines=[];
+  const incl=empPlan&&u.pub<10;
+  lines.push([(tipo==="job"?"Publicação de vaga":"Publicação de bico")+" por 30 dias"+(incl?" (plano Empresa)":""),incl?0:(tipo==="job"?PRICE.job:PRICE.bico)]);
+  if(dest){const di=empPlan&&u.dest<1;lines.push(["Destaque por 7 dias"+(di?" (plano Empresa)":""),di?0:PRICE.dest])}
+  return {lines,total:lines.reduce((s,l)=>s+l[1],0),empPlan:incl};
+}
+function openCheckout(title,lines,onOk){
+  const total=lines.reduce((s,l)=>s+l[1],0);
+  openSheet(title,`<div class="ck-mini">${lines.map(([t,v])=>`<div><span>${esc(t)}</span><b>${v?brl(v):"Incluído"}</b></div>`).join("")}<div class="tot"><span>Total</span><b>${brl(total)}</b></div></div>
+    <fieldset class="fld"><legend>Forma de pagamento</legend><div class="seg" id="ckPay"><button type="button" aria-pressed="true">Pix</button><button type="button" aria-pressed="false">Cartão de crédito</button></div></fieldset>
+    <p class="lock">${I.lock}<span><b>Pagamento simulado.</b> Nesta versão de teste nada é cobrado. Quando o pagamento for ativado, aqui aparecerá o QR Code do Pix ou o formulário seguro do cartão.</span></p>`,
+    `<button class="btn btn-plain" id="ckNo">Cancelar</button><button class="btn btn-accent" id="ckOk">Confirmar pagamento (teste)</button>`,()=>{
+    $("#ckPay").onclick=e=>{const b=e.target.closest("button");if(b)$$("#ckPay button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};
+    $("#ckNo").onclick=closeSheet;$("#ckOk").onclick=()=>{closeSheet();onOk()};
+  });
+}
+function renderPlans(){
+  $$("[data-pt]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.pt===PT)));
+  const list=PT==="cand"?CAND_PLANS:EMP_PLANS,cur=PT==="cand"?(planOn(P)||"gratis"):planOn(C),owner=PT==="cand"?P:C;
+  $("#plans").innerHTML=list.map(p=>{
+    const isCur=cur===p.id,ate=isCur&&owner&&owner.plano?new Date(owner.plano.ate).toLocaleDateString("pt-BR"):"";
+    let btn;
+    if(PT==="cand")btn=p.id==="gratis"?(isCur?`<button class="btn btn-plain" disabled>Seu plano atual</button>`:`<button class="btn btn-plain" data-cancel="cand">Voltar ao Grátis</button>`):(isCur?`<button class="btn btn-plain" data-cancel="cand">Cancelar plano</button>`:`<button class="btn ${p.pop?"btn-accent":"btn-brand"}" data-sub="${p.id}">Assinar ${p.nome}</button>`);
+    else btn=p.id==="avulso"?`<button class="btn btn-brand" data-act="publicar">Anunciar vaga</button>`:p.id==="empresa"?(isCur?`<button class="btn btn-plain" data-cancel="emp">Cancelar plano</button>`:`<button class="btn btn-accent" data-sub="empresa">Assinar Empresa</button>`):`<button class="btn btn-brand" data-boostnew>Anunciar com destaque</button>`;
+    return `<div class="plan${p.pop?" pop":""}${isCur&&p.preco?" cur":""}">${p.pop?'<span class="plan-badge">Mais escolhido</span>':""}
+      <h3>${p.nome}</h3><p class="muted">${p.desc}</p>
+      <p class="plan-price">${p.preco?brl(p.preco):"R$ 0"}<small>${p.per}</small></p>
+      ${ate&&p.preco?`<p class="plan-cur">Ativo até ${ate}</p>`:""}
+      <ul class="sol-list">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul>${btn}</div>`}).join("");
+}
+$$("[data-pt]").forEach(b=>b.onclick=()=>{PT=b.dataset.pt;renderPlans()});
+function subscribe(id){
+  const t=id==="empresa"?"emp":"cand";if(!gate(t,"assinar um plano"))return;
+  const plan=(t==="cand"?CAND_PLANS:EMP_PLANS).find(p=>p.id===id);
+  openCheckout(`Assinar plano ${plan.nome}`,[[`Plano ${plan.nome} · 1 mês`,plan.preco]],()=>{
+    const ate=new Date(Date.now()+30*864e5).toISOString();
+    if(t==="cand"){P.plano={id,ate};save("ej-perfil",P)}else{C.plano={id,ate};save("ej-empresa",C)}
+    renderAll();renderPlans();toast(`Plano ${plan.nome} ativado até ${new Date(ate).toLocaleDateString("pt-BR")}.`);
+  });
+}
+$("#plans").addEventListener("click",e=>{
+  const s=e.target.closest("[data-sub]");if(s){subscribe(s.dataset.sub);return}
+  const c=e.target.closest("[data-cancel]");if(c){const t=c.dataset.cancel;if(t==="cand"&&P){P.plano=null;save("ej-perfil",P)}if(t==="emp"&&C){C.plano=null;save("ej-empresa",C)}renderAll();renderPlans();toast("Plano cancelado. Você pode assinar de novo quando quiser.");return}
+  if(e.target.closest("[data-boostnew]")){S.preDest=true;openPublish()}
+});
+function boostPosted(id){
+  const p=posted.find(x=>x.id===id);if(!p)return;
+  const q=pubQuote(p.kind==="job"?"job":"bico",true),line=q.lines[1];
+  const apply=()=>{p.destAte=new Date(Date.now()+7*864e5).toISOString();const live=(p.kind==="job"?JOBS:BICOS).find(x=>x.id===id);if(live)live.destAte=p.destAte;
+    if(planOn(C)==="empresa"&&!line[1]){const u=C.uso&&C.uso.mes===mesAtual()?C.uso:{mes:mesAtual(),pub:0,dest:0};u.dest++;C.uso=u;save("ej-empresa",C)}
+    save("ej-publicadas",posted);renderAll();toast("Destaque ativado por 7 dias.")};
+  line[1]?openCheckout("Destacar anúncio",[line],apply):apply();
+}
+ACTIONS.apoiar=()=>openSheet("Apoie o Emprega Já",`<p class="sh-desc">Sua contribuição ajuda a pagar o servidor e a manter o site grátis para quem procura trabalho.</p>
+  <div class="seg" id="apVal"><button type="button" aria-pressed="false" data-v="5">R$ 5</button><button type="button" aria-pressed="true" data-v="10">R$ 10</button><button type="button" aria-pressed="false" data-v="20">R$ 20</button><button type="button" aria-pressed="false" data-v="50">R$ 50</button></div>
+  <p class="lock">${I.lock}<span>A chave Pix oficial será publicada aqui quando os pagamentos forem ativados. Nunca envie dinheiro para chaves passadas por mensagem.</span></p>`,
+  `<button class="btn btn-accent" id="apOk">Continuar</button>`,()=>{let v=10;$("#apVal").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;v=+b.dataset.v;$$("#apVal button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};
+  $("#apOk").onclick=()=>openCheckout("Apoio ao Emprega Já",[["Apoio voluntário",v]],()=>toast("Obrigado pelo apoio!"))});
+
 /* ---------- Conta (entrar/sair) e barreira de identificação ---------- */
 let ACC=load("ej-acesso",{}),SESS=load("ej-sessao",{});
 let P_LOCK=null,C_LOCK=null,LT="cand",loginMsg="",lgFails=0,lgUntil=0;
@@ -2089,8 +2233,8 @@ const FAQ=[
  {q:"Como criar meu perfil?",k:/perfil|curricul|cadastr/,a:"Toque em “Criar perfil grátis” no topo. São poucas informações e leva 1 minuto.",btn:"Criar perfil",fn:()=>ACTIONS.perfil()},
  {q:"Como me candidatar?",k:/candidat|aplicar|inscrev|conseguir/,a:"Na busca de vagas, toque em “Candidatar-se”. A empresa responde em Mensagens.",btn:"Buscar vagas",go:"vagas"},
  {q:"O que são bicos?",k:/bico|diaria|freela|por hora|empreitada/,a:"Trabalhos rápidos, pagos por hora, diária ou empreitada: pedreiro, diarista, colheita, pintura e outros.",btn:"Ver bicos",go:"bicos"},
- {q:"Como anunciar uma vaga?",k:/publicar|anunciar|contratar|contratante|empresa|patrao/,a:"Toque em “Anunciar vaga grátis”, preencha cargo, valor e cidade e publique.",btn:"Anunciar vaga",fn:()=>openPublish()},
- {q:"É grátis?",k:/gratis|pagar|pago|custa|taxa|preco/,a:"Sim. Grátis para quem procura trabalho e para o contratante anunciar vagas."},
+ {q:"Como anunciar uma vaga?",k:/publicar|anunciar|contratar|contratante|empresa|patrao/,a:"Toque em “Anunciar vaga”, preencha cargo, valor e cidade e publique. Custa R$ 4,90 por vaga fixa ou R$ 1,90 por bico.",btn:"Anunciar vaga",fn:()=>openPublish()},
+ {q:"É grátis?",k:/gratis|pagar|pago|custa|taxa|preco|plano|assinatura/,a:"Para quem procura trabalho é grátis. Empresas pagam um valor simbólico para publicar. Também há planos opcionais para aparecer mais.",btn:"Ver planos",go:"planos"},
  {q:"Como meus dados são protegidos?",k:/lgpd|dado|privac|seguran|telefone|numero|email|endereco/,a:"Tudo é guardado com criptografia. Telefone, e-mail e bairro só aparecem para empresas se você permitir. Você pode ver, copiar ou apagar seus dados quando quiser.",btn:"Ver política",fn:()=>openPolicy()},
  {q:"Como apagar meus dados?",k:/apagar|excluir|deletar|remover/,a:"Em “Meu perfil”, toque em “Apagar todos os meus dados”.",btn:"Abrir meus dados",fn:()=>ACTIONS.perfil()},
  {q:"Como mudar a cidade?",k:/cidade|regiao|local|mudar|onde/,a:"Use o campo de cidade ao lado da busca.",btn:"Escolher cidade",fn:()=>{window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>{const s=$(`#view-${S.view} .place-sel`);s&&s.focus()},300)}},
