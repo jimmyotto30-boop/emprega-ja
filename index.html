@@ -302,6 +302,78 @@ section.alt{background:var(--bg-alt)}
 .seo-list small{color:var(--ink-3)}
 @media (max-width:900px){.solutions,.steps,.chatband,.tips{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
 
+/* Páginas de perfil (candidato e empresa) */
+.pf-top{background:var(--sec-blue);border-bottom:1px solid var(--line);padding-block:24px}
+.pf-top-in{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.pf-photo{width:80px;height:80px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:26px;overflow:hidden;flex-shrink:0;border:3px solid var(--card);box-shadow:var(--shadow)}
+.pf-photo img{width:100%;height:100%;object-fit:cover;max-width:100%}
+.pf-photo.sq{border-radius:18px;background:var(--accent)}
+.pf-top .mn{flex:1;min-width:220px}
+.pf-top h1{font-size:clamp(22px,3vw,30px)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 4px;max-width:360px}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:4px;transition:width .3s}
+.pf-top-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pf-grid{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start;padding-block:24px 120px}
+.pf-nav{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+.pf-nav button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;cursor:pointer;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.pf-nav button:hover{background:var(--bg-alt);color:var(--ink)}
+.pf-nav .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;color:var(--ink-3)}
+.pf-nav .done .dot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pf-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pf-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px;min-width:0}
+.pf-card h2{font-size:19px;display:flex;align-items:center;gap:10px}
+.pf-card h2 .n{width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-family:var(--fb);font-weight:800;flex-shrink:0}
+.pf-card > p.muted{margin-top:-8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;width:100%;min-height:92px;resize:vertical;outline:none;font:inherit;font-size:16px;color:var(--ink)}
+.fld textarea:focus{border-color:var(--brand)}
+.fld input:disabled{opacity:.5}
+.cnt{font-size:12px;color:var(--ink-3);text-align:right}
+.uploader{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.upl-btn{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--brand);color:var(--brand);border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--brand-soft)}
+.upl-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.upl-btn:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.items{display:flex;flex-direction:column;gap:12px}
+.items:empty{display:none}
+.item-card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-alt)}
+.item-head{display:flex;justify-content:space-between;align-items:center}
+.item-head b{font-size:14px}
+.rm{background:none;border:0;color:var(--danger);font-weight:600;cursor:pointer;font-size:13px;padding:4px 0;align-self:flex-start}
+.add-btn{align-self:flex-start;border:1.5px dashed var(--line);background:none;border-radius:10px;padding:10px 14px;font-weight:600;color:var(--brand);cursor:pointer}
+.add-btn:hover{border-color:var(--brand)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.thumbs:empty{display:none}
+.thumb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;min-width:0}
+.thumb img{width:100%;max-width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bg-alt);display:block}
+.thumb.wide img{aspect-ratio:4/3}
+.thumb .tb{padding:8px;display:flex;flex-direction:column;gap:6px}
+.thumb input{border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;font-size:16px;width:100%;background:var(--bg);color:var(--ink)}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:65;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,35,58,.06);padding-bottom:env(safe-area-inset-bottom,0px)}
+.savebar-in{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding-block:12px}
+body.has-savebar .help-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.has-savebar .help-panel{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+body.has-savebar .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.co-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.co-card .mn{flex:1;min-width:200px}
+.co-card h3{font-size:18px}
+.co-card .pf-photo{width:60px;height:60px;font-size:20px;border-width:2px}
+.cvp{display:flex;flex-direction:column;gap:14px}
+.cvp-head{display:flex;gap:14px;align-items:center}
+.cvp-head .pf-photo{width:64px;height:64px;font-size:22px}
+.cvp h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand)}
+.cvp p,.cvp li{font-size:14px;color:var(--ink-2)}
+.cvp ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.cvp .tags{display:flex;flex-wrap:wrap;gap:6px}
+.cvp .tags span{font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:4px 10px}
+.cvp .thumbs img{aspect-ratio:3/4}
+@media (max-width:900px){
+  .pf-grid{grid-template-columns:1fr;gap:14px;padding-top:12px}
+  .pf-nav{top:64px;z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px max(16px,env(safe-area-inset-left,0px));margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .pf-nav::-webkit-scrollbar{display:none}
+  .pf-nav button{padding:7px 10px;font-size:14px}
+}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}.pf-card{padding:16px}.savebar-in .btn{flex:1}}
+
 /* Página de resultados */
 .res-top{border-bottom:1px solid var(--line);padding-block:14px 16px;background:var(--bg)}
 .crumbs{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-3);margin-bottom:12px;flex-wrap:wrap}
@@ -478,6 +550,7 @@ body.has-notice .help-fab{display:none}
         <div class="dd-menu wide" hidden>
           <button data-act="publicar"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Anunciar vaga grátis</b><small>Emprego fixo ou bico em 2 minutos</small></span></button>
           <button data-go="contratante"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Minhas vagas</b><small>Veja e gerencie seus anúncios</small></span></button>
+          <button data-go="empresa"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span><span><b>Perfil da empresa</b><small>Logo, benefícios e o que você procura</small></span></button>
           <button data-go="contratante" data-scroll="pessoas"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg></span><span><b>Pessoas disponíveis</b><small>Chame no chat quem procura trabalho</small></span></button>
         </div></div>
     </nav>
@@ -502,6 +575,7 @@ body.has-notice .help-fab{display:none}
     <button class="dl" data-act="msgs">Minhas mensagens</button>
     <h4>Para contratantes</h4>
     <button class="dl" data-go="contratante">Minhas vagas</button>
+    <button class="dl" data-go="empresa">Perfil da empresa</button>
     <button class="dl" data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button>
     <h4>Ajuda</h4>
     <button class="dl" data-act="privacidade">Privacidade</button>
@@ -710,6 +784,7 @@ body.has-notice .help-fab{display:none}
   </div>
   <section class="block" style="padding-block:32px">
     <div class="wrap">
+      <div id="coCard" style="margin-bottom:24px"></div>
       <div class="steps" style="margin-bottom:28px">
         <div class="step"><span class="step-n">1</span><h3>Anuncie</h3><p>Cargo, valor e cidade. Leva 2 minutos.</p></div>
         <div class="step"><span class="step-n">2</span><h3>Receba candidatos</h3><p>Quem mora perto vê sua vaga primeiro.</p></div>
@@ -722,6 +797,27 @@ body.has-notice .help-fab{display:none}
       <div class="people" id="workers"></div>
     </div>
   </section>
+</div>
+<!-- ===== PERFIL DO CANDIDATO ===== -->
+<div id="view-perfil" data-view hidden>
+  <div class="pf-top"><div class="wrap pf-top-in">
+    <div class="pf-photo" id="cvTopPhoto"></div>
+    <div class="mn"><h1 id="cvTopName">Meu perfil profissional</h1><p class="muted" id="cvTopSub">Quanto mais completo, mais as empresas chamam você.</p><div class="meter" aria-hidden="true"><span id="cvMeter"></span></div><small class="muted" id="cvPct"></small></div>
+    <div class="pf-top-acts"><button class="btn btn-ghost btn-sm" type="button" id="cvPreviewBtn">Ver como a empresa vê</button><button class="btn btn-plain btn-sm" type="button" data-act="dados">Privacidade e dados</button></div>
+  </div></div>
+  <div class="wrap pf-grid"><nav class="pf-nav" id="cvNav" aria-label="Seções do perfil"></nav><form class="pf-main" id="cvForm" novalidate></form></div>
+  <div class="savebar"><div class="wrap savebar-in"><span class="muted" id="cvStatus"></span><button class="btn btn-brand" type="submit" form="cvForm">Salvar perfil</button></div></div>
+</div>
+
+<!-- ===== PERFIL DA EMPRESA ===== -->
+<div id="view-empresa" data-view hidden>
+  <div class="pf-top"><div class="wrap pf-top-in">
+    <div class="pf-photo sq" id="coTopPhoto"></div>
+    <div class="mn"><h1 id="coTopName">Perfil da empresa</h1><p class="muted" id="coTopSub">Empresas com perfil completo recebem mais candidatos.</p><div class="meter" aria-hidden="true"><span id="coMeter"></span></div><small class="muted" id="coPct"></small></div>
+    <div class="pf-top-acts"><button class="btn btn-ghost btn-sm" type="button" id="coPreviewBtn">Ver como o candidato vê</button><button class="btn btn-plain btn-sm" type="button" data-go="contratante">Minhas vagas</button></div>
+  </div></div>
+  <div class="wrap pf-grid"><nav class="pf-nav" id="coNav" aria-label="Seções do perfil da empresa"></nav><form class="pf-main" id="coForm" novalidate></form></div>
+  <div class="savebar"><div class="wrap savebar-in"><span class="muted" id="coStatus"></span><button class="btn btn-accent" type="submit" form="coForm">Salvar perfil da empresa</button></div></div>
 </div>
 </main>
 
@@ -916,7 +1012,7 @@ const matches=(q,hay)=>{const ws=norm(q).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.
 const salNum=s=>{const m=String(s).match(/R\$\s*([\d.]+)/);if(!m)return 0;const v=parseInt(m[1].replace(/\./g,""),10);return /hora/.test(s)?v*160:v};
 
 /* Armazenamento criptografado (AES-GCM 256, chave não exportável guardada no IndexedDB do aparelho) */
-const SECURE_KEYS=["ej-perfil","ej-chat","ej-candidaturas","ej-servicos","ej-publicadas"];
+const SECURE_KEYS=["ej-perfil","ej-chat","ej-candidaturas","ej-servicos","ej-publicadas","ej-empresa"];
 let CK=null;const saveQ={};
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open("emprega-ja",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function getKey(){
@@ -970,14 +1066,18 @@ function scrollToId(id){const el=document.getElementById(id);if(!el)return;const
 function lockScroll(){document.body.style.overflow=($("#sheetOv").hidden&&$("#chatOv").hidden&&$("#drawer").hidden)?"":"hidden"}
 
 /* Navegação */
-const VIEWS=["inicio","vagas","bicos","contratante"];
+const VIEWS=["inicio","vagas","bicos","contratante","perfil","empresa"];
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 function show(v){
   if(v==="patrao")v="contratante";
   if(!VIEWS.includes(v))v="inicio";
   const changed=S.view!==v;S.view=v;
   $$("[data-view]").forEach(el=>el.hidden=el.id!=="view-"+v);
   $$(".nl[data-go]").forEach(b=>b.dataset.go===v&&!b.dataset.scroll?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  $("#ddContr").classList.toggle("on",v==="contratante");
+  $("#ddContr").classList.toggle("on",v==="contratante"||v==="empresa");
+  document.body.classList.toggle("has-savebar",v==="perfil"||v==="empresa");
+  if(changed&&v==="perfil")renderCv();
+  if(changed&&v==="empresa")renderCo();
   if(changed)window.scrollTo(0,0);
 }
 function go(v,scrollId){if(location.hash!=="#"+v)history.pushState(null,"","#"+v);show(v);if(scrollId)setTimeout(()=>scrollToId(scrollId),40)}
@@ -986,7 +1086,8 @@ window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 function closeMenus(){$$(".dd-menu").forEach(m=>m.hidden=true);$$(".dd-btn").forEach(b=>b.setAttribute("aria-expanded","false"));if(!$("#drawer").hidden){$("#drawer").hidden=true;$("#burger").setAttribute("aria-expanded","false");lockScroll()}}
 
 const ACTIONS={
-  perfil:()=>P?openMyData():openProfileForm(),
+  perfil:()=>{closeSheet();go("perfil")},
+  dados:()=>P?openMyData():toast("Você ainda não salvou nenhum dado."),
   privacidade:()=>openPolicy(),
   termos:()=>openTerms(),
   faq:()=>openFaq(),
@@ -1032,7 +1133,7 @@ $("#sheetOv").onclick=e=>{if(e.target.id==="sheetOv")closeSheet()};
 /* Perfil e LGPD */
 function renderProfileBits(){
   const pb=$("#pfBtn");
-  if(P){pb.className="pf-chip hide-m";pb.innerHTML=`<span class="me-av">${esc(initials(P.nome))}</span>${esc(P.nome.split(" ")[0])}`;pb.setAttribute("aria-label","Meu perfil")}
+  if(P){pb.className="pf-chip hide-m";pb.innerHTML=`<span class="me-av" style="overflow:hidden">${avatarHTML(P.foto,P.nome)}</span>${esc(P.nome.split(" ")[0])}`;pb.setAttribute("aria-label","Meu perfil")}
   else{pb.className="btn btn-brand btn-sm hide-m";pb.textContent="Criar perfil grátis";pb.removeAttribute("aria-label")}
   const n=P?JOBS.filter(j=>inPlace(j.city)&&P.areas.includes(j.a)).length:0;
   const al=alertJobs();
@@ -1088,7 +1189,7 @@ function openProfileForm(){
       const wasNew=!P;
       P={nome,cidade:$("#pf-cidade").value,areas,tipo:$("#pf-tipo").value,exp:$("#pf-exp").value,tel:digits(tel),email,bairro:$("#pf-bairro").value.trim(),share:$("#pf-share").checked,consent:o.consent||{em:new Date().toISOString(),versao:"1.0"}};
       save("ej-perfil",P);closeSheet();renderAll();
-      if(S.pendingApply){const id=S.pendingApply;S.pendingApply=null;applyJob(id)}else toast(wasNew?"Perfil criado. Agora é só se candidatar.":"Dados atualizados.");
+      if(S.pendingApply){const id=S.pendingApply;S.pendingApply=null;applyJob(id)}else toast(wasNew?"Perfil criado. Complete seu currículo em Meu perfil para aparecer mais.":"Dados atualizados.");
     };
   });
 }
@@ -1106,10 +1207,10 @@ function openMyData(){
   </dl>
   <div class="seg"><button type="button" id="mdEdit">Editar dados</button><button type="button" id="mdExport">Copiar meus dados</button><button type="button" data-act="privacidade">Política de privacidade</button></div>`,
   `<button class="btn btn-plain" id="mdDelete" style="color:var(--danger)">Apagar todos os meus dados</button>`,()=>{
-    $("#mdEdit").onclick=openProfileForm;$("#mdExport").onclick=openExport;$("#mdDelete").onclick=confirmDelete;
+    $("#mdEdit").onclick=()=>{closeSheet();go("perfil")};$("#mdExport").onclick=openExport;$("#mdDelete").onclick=confirmDelete;
   });
 }
-function allMyData(){return JSON.stringify({perfil:P,candidaturas:[...applied],conversas:CONVS,servicos:WORKERS.filter(w=>w.mine),vagas_publicadas:posted,preferencias:{tema:load("ej-tema","light"),regiao:S.place}},null,2)}
+function allMyData(){return JSON.stringify({perfil:P,empresa:C,candidaturas:[...applied],conversas:CONVS,servicos:WORKERS.filter(w=>w.mine),vagas_publicadas:posted,preferencias:{tema:load("ej-tema","light"),regiao:S.place}},null,2)}
 function openExport(){
   openSheet("Copiar meus dados",`<p class="muted">Isto é tudo o que o site guardou sobre você neste aparelho.</p><textarea class="export" id="exTxt" readonly aria-label="Seus dados">${esc(allMyData())}</textarea>`,
   `<button class="btn btn-plain" data-act="perfil">Voltar</button><button class="btn btn-brand" id="exCopy">Copiar</button>`,()=>{
@@ -1121,7 +1222,7 @@ function confirmDelete(){
   openSheet("Apagar meus dados?",`<p>Isto apaga do aparelho seu perfil, contato, candidaturas, conversas, serviços e vagas que você publicou.</p><p><strong>Não dá para desfazer.</strong></p>`,
   `<button class="btn btn-plain" data-act="perfil">Cancelar</button><button class="btn btn-danger" id="delYes">Apagar tudo</button>`,()=>{
     $("#delYes").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("ej-")&&k!=="ej-tema"&&k!=="ej-aviso").forEach(k=>localStorage.removeItem(k))}catch(e){}
-      P=null;applied=new Set();posted=[];CONVS=seedConvs();JOBS=JOBS.filter(j=>!j.mine);BICOS=BICOS.filter(b=>!b.mine);WORKERS=WORKERS.filter(w=>!w.mine);
+      P=null;C=null;applied=new Set();posted=[];CONVS=seedConvs();JOBS=JOBS.filter(j=>!j.mine);BICOS=BICOS.filter(b=>!b.mine);WORKERS=WORKERS.filter(w=>!w.mine);
       closeSheet();renderAll();toast("Seus dados foram apagados.")};
   });
 }
@@ -1264,7 +1365,7 @@ function jobList(){
 function jobCard(j){
   const done=applied.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}</div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}</div>
     <ul class="meta"><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}Presencial · ${esc(j.k)}</li><li>${I.money}<span class="sal">${esc(j.s)}</span></li><li>${I.cal}${pubTxt(j.d||0)}</li></ul>
     <p class="desc">${esc(DESC[j.a]||"")}</p>
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Mais detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
@@ -1358,13 +1459,14 @@ function openPublish(){
       $("#pjQFld").querySelector("span").textContent=bico?"Quando":"Contrato";
       $("#pj-quando").outerHTML=bico?'<input id="pj-quando" placeholder="Sábado, 7h">':`<select id="pj-quando">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select>`};
     setTipo("job");
+    if(C){$("#pj-nome").value=C.nome||"";if(C.cidade)$("#pj-cidade").value=C.cidade}
     $("#pjTipo").onclick=e=>{const b=e.target.closest("[data-v]");if(b)setTipo(b.dataset.v)};
     $("#pjForm").onsubmit=e=>{e.preventDefault();const err=$("#pjErr"),fail=m=>{err.textContent=m;err.hidden=false};
       const nome=$("#pj-nome").value.trim(),cargo=$("#pj-cargo").value.trim(),val=$("#pj-valor").value.trim();
       if(!nome||!cargo||!val)return fail(`Preencha nome, ${tipo==="bico"?"serviço":"cargo"} e valor.`);
       if(!$("#pj-lgpd").checked)return fail("Confirme a declaração para publicar.");
       const city=$("#pj-cidade").value,q=$("#pj-quando").value.trim();let item;
-      if(tipo==="job"){item={kind:"job",id:"pj"+Date.now(),t:cargo,c:nome,a:$("#pj-area").value,city,s:/^R\$/.test(val)?val:"R$ "+val,k:q||"CLT",n:true,d:0,mine:true};JOBS.unshift(item)}
+      if(tipo==="job"){item={kind:"job",id:"pj"+Date.now(),t:cargo,c:nome,a:$("#pj-area").value,city,s:/^R\$/.test(val)?val:"R$ "+val,k:q||"CLT",n:true,d:0,mine:true,logo:C&&C.nome===nome?safeImg(C.logo):""};JOBS.unshift(item)}
       else{item={kind:"bico",id:"pb"+Date.now(),t:cargo,cat:$("#pj-area").value,who:nome,city,v:val.replace(/^R\$\s*/,""),u:"diária",when:q||"A combinar",mine:true};BICOS.unshift(item)}
       posted.unshift(item);save("ej-publicadas",posted);
       if(!inPlace(city)){S.place="br";save("ej-local","br")}
@@ -1381,7 +1483,7 @@ $("#posted").addEventListener("click",e=>{const b=e.target.closest("[data-unpost
 function renderWorkers(){
   const list=[...(P?[{id:"me",nome:P.nome,sv:P.areas.join(", "),city:P.cidade,price:P.exp,me:true}]:[]),...WORKERS].filter(w=>inPlace(w.city)).sort(byDist);
   $("#workersCount").textContent=`(${list.length})`;
-  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)}">${esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':""}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
+  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':""}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
 }
 
 /* Chat */
@@ -1453,6 +1555,269 @@ $("#chBack").onclick=openInbox;$("#chClose").onclick=closeChat;
 $("#chatOv").onclick=e=>{if(e.target.id==="chatOv")closeChat()};
 Object.values(CONVS).forEach(c=>c.typing=false);
 
+/* ---------- Perfis completos (candidato e empresa) ---------- */
+const CAM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const CNH=["Não tenho","A","B","AB","C","D","E"];
+const DISP=["Manhã","Tarde","Noite","Fins de semana","Pode viajar"];
+const ESCOL=["Fundamental incompleto","Fundamental completo","Médio incompleto","Médio completo","Técnico","Superior incompleto","Superior completo","Pós-graduação"];
+const SKILLS=["Atendimento ao cliente","Vendas","Caixa","Informática básica","Excel","Trabalho em equipe","Pontualidade","Limpeza","Cozinha","Direção","Operação de máquinas","Manutenção","Organização de estoque","Comunicação"];
+const BENEF=["Vale-transporte","Vale-alimentação","Vale-refeição","Refeição no local","Plano de saúde","Plano odontológico","Cesta básica","Comissão","Uniforme","Folga aos domingos"];
+const PORTE=["MEI","Pequena (até 9 pessoas)","Média (10 a 99)","Grande (100 ou mais)"];
+const QTD=["1 pessoa","2 a 5 pessoas","6 a 10 pessoas","Mais de 10"];
+const PRAZO=["Imediato","Este mês","Próximos 3 meses","Sem pressa"];
+const safeImg=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)?s:"";
+const fmtPhone=t=>{const d=digits(t);if(d.length===11)return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;if(d.length===10)return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;return t||""};
+const avatarHTML=(img,name)=>safeImg(img)?`<img src="${safeImg(img)}" alt="">`:esc(initials(name||"?"));
+function readImage(file,max,q=.82){return new Promise((res,rej)=>{
+  if(!file||!/^image\//.test(file.type))return rej(new Error("tipo"));
+  if(file.size>15e6)return rej(new Error("grande"));
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",q))};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("ler"))};img.src=url})}
+const imgErr=e=>toast(e.message==="tipo"?"Escolha um arquivo de imagem (JPG ou PNG).":e.message==="grande"?"Imagem muito grande. Use uma de até 15 MB.":"Não foi possível ler a imagem.");
+const secHTML=(id,n,t,sub,body)=>`<section class="pf-card" id="${id}"><h2><span class="n">${n}</span>${t}</h2>${sub?`<p class="muted">${sub}</p>`:""}${body}</section>`;
+const chipsHTML=(name,list,sel)=>`<div class="seg" data-multi="${name}">${list.map(x=>`<button type="button" aria-pressed="${sel.includes(x)}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+const taHTML=(id,label,ph,v,max)=>`<label class="fld"><span>${label}</span><textarea id="${id}" maxlength="${max}" placeholder="${esc(ph)}">${esc(v||"")}</textarea><small class="cnt"><span>${(v||"").length}</span>/${max}</small></label>`;
+const optHTML=(list,sel,blank)=>(blank?`<option value="">${blank}</option>`:"")+list.map(x=>`<option ${x===sel?"selected":""}>${esc(x)}</option>`).join("");
+const thumbsHTML=(arr,list,withName)=>arr.map((c,i)=>`<div class="thumb${withName?"":" wide"}"><img src="${safeImg(c.img)}" alt="${withName?"Carta de recomendação":"Foto do local"} ${i+1}"><div class="tb">${withName?`<input data-list="${list}" data-i="${i}" data-k="nome" placeholder="Quem recomenda" value="${esc(c.nome||"")}" aria-label="Quem recomenda">`:""}<button type="button" class="rm" data-rm="${list}" data-i="${i}">Remover</button></div></div>`).join("");
+const gv=id=>{const el=document.getElementById(id);return el?String(el.value||"").trim():""};
+function navHTML(secs,d,extra){return secs.map(([id,label,ok],i)=>`<button type="button" data-goto="${id}" class="${ok(d,extra)?"done":""}"><span class="dot">${ok(d,extra)?"✓":i+1}</span>${label}</button>`).join("")}
+const pctOf=(secs,d,extra)=>Math.round(secs.filter(s=>s[2](d,extra)).length/secs.length*100);
+function bindDraftForm(form,getD,lists,onDirty){
+  form.addEventListener("click",e=>{
+    const chip=e.target.closest("[data-multi] button");
+    if(chip){const name=chip.parentElement.dataset.multi,v=chip.dataset.v,d=getD();d[name]=d[name].includes(v)?d[name].filter(x=>x!==v):[...d[name],v];chip.setAttribute("aria-pressed",String(d[name].includes(v)));onDirty();return}
+    const rm=e.target.closest("[data-rm]");
+    if(rm){getD()[rm.dataset.rm].splice(+rm.dataset.i,1);lists[rm.dataset.rm]();onDirty()}
+  });
+  const upd=t=>{const it=getD()[t.dataset.list]?.[+t.dataset.i];if(!it)return;it[t.dataset.k]=t.type==="checkbox"?t.checked:t.value;
+    if(t.dataset.k==="atual"){const f=t.closest(".item-card").querySelector('[data-k="fim"]');if(f)f.disabled=t.checked}};
+  form.addEventListener("input",e=>{const t=e.target;if(t.dataset.list)upd(t);
+    if(t.matches("textarea[maxlength]")){const c=t.parentElement.querySelector(".cnt span");if(c)c.textContent=t.value.length}
+    onDirty()});
+  form.addEventListener("change",e=>{const t=e.target;if(t.type==="file")return;if(t.dataset.list)upd(t);onDirty()});
+}
+function bindNav(navId){$(navId).addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b)scrollToId(b.dataset.goto)})}
+
+/* Candidato */
+let CV={areas:[],cnh:[],disp:[],habilidades:[],experiencias:[],cursos:[],cartas:[],foto:""};
+const CV_SECS=[
+ ["cv-dados","Foto e dados",d=>!!(d.foto&&d.nome&&(d.tel||d.email))],
+ ["cv-obj","Objetivo e metas",d=>!!(d.cargo&&d.areas.length&&d.resumo&&d.metas)],
+ ["cv-exp","Experiência",d=>d.experiencias.length>0||d.exp==="Primeiro emprego"],
+ ["cv-cursos","Formação e cursos",d=>!!d.escol&&d.cursos.length>0],
+ ["cv-hab","Habilidades",d=>d.habilidades.length>0],
+ ["cv-cartas","Cartas de recomendação",d=>d.cartas.length>0],
+ ["cv-obs","Observações",d=>!!d.obs],
+ ["cv-priv","Privacidade",(d,c)=>!!c]];
+const expHTML=(x,i)=>`<div class="item-card"><div class="item-head"><b>Experiência ${i+1}</b><button type="button" class="rm" data-rm="experiencias" data-i="${i}">Remover</button></div>
+  <div class="grid2"><label class="fld"><span>Cargo</span><input data-list="experiencias" data-i="${i}" data-k="cargo" value="${esc(x.cargo||"")}" placeholder="Ex.: Repositor"></label><label class="fld"><span>Empresa</span><input data-list="experiencias" data-i="${i}" data-k="empresa" value="${esc(x.empresa||"")}" placeholder="Ex.: Mercado Bom Preço"></label></div>
+  <div class="grid2"><label class="fld"><span>Início</span><input type="month" data-list="experiencias" data-i="${i}" data-k="inicio" value="${esc(x.inicio||"")}"></label><label class="fld"><span>Fim</span><input type="month" data-list="experiencias" data-i="${i}" data-k="fim" value="${esc(x.fim||"")}" ${x.atual?"disabled":""}></label></div>
+  <label class="check"><input type="checkbox" data-list="experiencias" data-i="${i}" data-k="atual" ${x.atual?"checked":""}><span>Trabalho aqui atualmente</span></label>
+  <label class="fld"><span>O que você fazia</span><textarea data-list="experiencias" data-i="${i}" data-k="desc" maxlength="300" placeholder="Ex.: Atendia clientes e organizava o estoque.">${esc(x.desc||"")}</textarea></label></div>`;
+const curHTML=(x,i)=>`<div class="item-card"><div class="item-head"><b>Curso ${i+1}</b><button type="button" class="rm" data-rm="cursos" data-i="${i}">Remover</button></div>
+  <div class="grid2"><label class="fld"><span>Nome do curso</span><input data-list="cursos" data-i="${i}" data-k="nome" value="${esc(x.nome||"")}" placeholder="Ex.: Atendimento ao cliente"></label><label class="fld"><span>Instituição</span><input data-list="cursos" data-i="${i}" data-k="inst" value="${esc(x.inst||"")}" placeholder="Ex.: SENAI, SEBRAE, online"></label></div>
+  <div class="grid2"><label class="fld"><span>Ano de conclusão</span><input inputmode="numeric" maxlength="4" data-list="cursos" data-i="${i}" data-k="ano" value="${esc(x.ano||"")}" placeholder="2025"></label><label class="fld"><span>Carga horária</span><input data-list="cursos" data-i="${i}" data-k="horas" value="${esc(x.horas||"")}" placeholder="Ex.: 40 horas"></label></div></div>`;
+const renderExpList=()=>{$("#expList").innerHTML=CV.experiencias.map(expHTML).join("")};
+const renderCurList=()=>{$("#curList").innerHTML=CV.cursos.map(curHTML).join("")};
+const renderCartaList=()=>{$("#cartaList").innerHTML=thumbsHTML(CV.cartas,"cartas",true);$("#cartaAddLbl").hidden=CV.cartas.length>=3};
+function collectCv(){return {nome:gv("cv-nome"),nasc:gv("cv-nasc"),cidade:gv("cv-cidade"),bairro:gv("cv-bairro"),tel:digits(gv("cv-tel")),email:gv("cv-email").toLowerCase(),pret:gv("cv-pret"),
+  cargo:gv("cv-cargo"),tipo:gv("cv-tipo")||"Os dois",resumo:gv("cv-resumo"),metas:gv("cv-metas"),exp:gv("cv-exp-n"),escol:gv("cv-escol"),idiomas:gv("cv-idiomas"),obs:gv("cv-obs-t"),
+  share:!!$("#cv-share")?.checked,foto:CV.foto,areas:[...CV.areas],cnh:[...CV.cnh],disp:[...CV.disp],habilidades:[...CV.habilidades],
+  experiencias:CV.experiencias.filter(x=>x.cargo||x.empresa).map(x=>({...x})),cursos:CV.cursos.filter(x=>x.nome).map(x=>({...x})),cartas:CV.cartas.map(x=>({...x}))}}
+function cvTop(d,consent){
+  $("#cvTopPhoto").innerHTML=avatarHTML(d.foto,d.nome||"Eu");
+  $("#cvTopName").textContent=d.nome||"Meu perfil profissional";
+  $("#cvTopSub").textContent=[d.cargo,d.cidade].filter(Boolean).join(" · ")||"Quanto mais completo, mais as empresas chamam você.";
+  const p=pctOf(CV_SECS,d,consent);$("#cvMeter").style.width=p+"%";$("#cvPct").textContent=`Perfil ${p}% completo`;
+  $("#cvNav").innerHTML=navHTML(CV_SECS,d,consent);
+}
+function renderCv(){
+  const o=P||{};
+  CV={foto:safeImg(o.foto),areas:[...(o.areas||[])],cnh:[...(o.cnh||[])],disp:[...(o.disp||[])],habilidades:[...(o.habilidades||[])],
+    experiencias:(o.experiencias||[]).map(x=>({...x})),cursos:(o.cursos||[]).map(x=>({...x})),cartas:(o.cartas||[]).filter(c=>safeImg(c.img)).map(x=>({...x}))};
+  const v=k=>esc(o[k]||"");
+  $("#cvForm").innerHTML=
+   secHTML("cv-dados",1,"Foto e dados pessoais","Uma foto de rosto, com boa luz, ajuda a empresa a lembrar de você.",`
+    <div class="uploader"><div class="pf-photo" id="cvFotoPrev">${avatarHTML(CV.foto,o.nome||"Eu")}</div><div style="display:flex;flex-direction:column;gap:6px"><label class="upl-btn">${CAM}<span>${CV.foto?"Trocar foto":"Adicionar foto"}</span><input type="file" accept="image/*" id="cvFoto" aria-label="Escolher foto"></label><button type="button" class="rm" id="cvFotoRm" ${CV.foto?"":"hidden"}>Remover foto</button><small class="muted">JPG ou PNG, guardada com criptografia.</small></div></div>
+    <div class="grid2"><label class="fld"><span>Nome completo *</span><input id="cv-nome" autocomplete="name" value="${v("nome")}" placeholder="Ex.: Maria da Silva"></label><label class="fld"><span>Data de nascimento</span><input id="cv-nasc" type="date" value="${v("nasc")}"></label></div>
+    <div class="grid2"><label class="fld"><span>Cidade *</span><select id="cv-cidade">${cityOpts(o.cidade||CP)}</select></label><label class="fld"><span>Bairro</span><input id="cv-bairro" value="${v("bairro")}" placeholder="Ex.: Centro"></label></div>
+    <div class="grid2"><label class="fld"><span>Telefone / WhatsApp</span><input id="cv-tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(fmtPhone(o.tel))}" placeholder="(91) 9 0000-0000"></label><label class="fld"><span>E-mail</span><input id="cv-email" type="email" inputmode="email" autocomplete="email" value="${v("email")}" placeholder="voce@email.com"></label></div>
+    <fieldset class="fld"><legend>CNH</legend>${chipsHTML("cnh",CNH,CV.cnh)}</fieldset>
+    <fieldset class="fld"><legend>Disponibilidade</legend>${chipsHTML("disp",DISP,CV.disp)}</fieldset>
+    <label class="fld"><span>Pretensão salarial</span><input id="cv-pret" value="${v("pret")}" placeholder="Ex.: R$ 1.800 ou a combinar"></label>`)
+  +secHTML("cv-obj",2,"Objetivo e metas","Conte o que você procura e onde quer chegar.",`
+    <div class="grid2"><label class="fld"><span>Cargo desejado</span><input id="cv-cargo" value="${v("cargo")}" placeholder="Ex.: Operador(a) de caixa"></label><label class="fld"><span>Procura</span><select id="cv-tipo">${optHTML(["Emprego fixo","Bicos","Os dois"],o.tipo||"Os dois")}</select></label></div>
+    <fieldset class="fld"><legend>Áreas de interesse *</legend>${chipsHTML("areas",AREAS,CV.areas)}</fieldset>
+    ${taHTML("cv-resumo","Sobre você","Ex.: Sou comunicativa, gosto de atender pessoas e tenho 2 anos de experiência em supermercado.",o.resumo,600)}
+    ${taHTML("cv-metas","Metas profissionais","Ex.: Quero crescer para fiscal de caixa e fazer um curso de administração.",o.metas,400)}`)
+  +secHTML("cv-exp",3,"Experiência","Inclua empregos, estágios, bicos e trabalhos informais.",`
+    <label class="fld"><span>Tempo total de experiência</span><select id="cv-exp-n">${optHTML(["Primeiro emprego","Menos de 1 ano","1 a 3 anos","Mais de 3 anos"],o.exp)}</select></label>
+    <div class="items" id="expList"></div><button type="button" class="add-btn" id="expAdd">+ Adicionar experiência</button>`)
+  +secHTML("cv-cursos",4,"Formação e cursos","Cursos curtos e online também contam.",`
+    <label class="fld"><span>Escolaridade</span><select id="cv-escol">${optHTML(ESCOL,o.escol,"Selecione")}</select></label>
+    <div class="items" id="curList"></div><button type="button" class="add-btn" id="curAdd">+ Adicionar curso</button>`)
+  +secHTML("cv-hab",5,"Habilidades","Toque para marcar, ou escreva outras.",`
+    <div id="habWrap">${chipsHTML("habilidades",[...new Set([...SKILLS,...CV.habilidades])],CV.habilidades)}</div>
+    <div class="grid2"><label class="fld"><span>Outra habilidade</span><input id="cv-hab-new" placeholder="Ex.: Solda, Photoshop" enterkeyhint="done"></label><button type="button" class="btn btn-plain" id="habAdd" style="align-self:end">Adicionar</button></div>
+    <label class="fld"><span>Idiomas</span><input id="cv-idiomas" value="${v("idiomas")}" placeholder="Ex.: Espanhol básico"></label>`)
+  +secHTML("cv-cartas",6,"Cartas de recomendação","Tire uma foto da carta e diga quem recomenda. Até 3 cartas.",`
+    <div class="thumbs" id="cartaList"></div>
+    <label class="upl-btn" id="cartaAddLbl">${CAM}<span>Adicionar carta</span><input type="file" accept="image/*" id="cvCarta" aria-label="Escolher foto da carta"></label>`)
+  +secHTML("cv-obs",7,"Observações","Algo a mais que a empresa deve saber.",taHTML("cv-obs-t","Observações","Ex.: Tenho moto própria. Posso começar imediatamente.",o.obs,400))
+  +secHTML("cv-priv",8,"Privacidade","",`
+    <label class="check"><input type="checkbox" id="cv-share" ${o.share?"checked":""}><span>Mostrar meu telefone e e-mail para as empresas em que eu me candidatar</span></label>
+    <label class="check"><input type="checkbox" id="cv-lgpd" ${o.consent?"checked":""}><span>Li e aceito a <button type="button" class="link" data-act="privacidade">Política de Privacidade</button> e autorizo o uso dos meus dados para buscar trabalho. *</span></label>
+    <p class="err" id="cvErr" hidden></p>`);
+  renderExpList();renderCurList();renderCartaList();
+  $("#cvStatus").textContent=P?"Tudo salvo":"Preencha e toque em Salvar";
+  cvTop(collectCv(),!!o.consent);
+}
+const cvDirty=()=>{$("#cvStatus").textContent="Alterações não salvas";cvTop(collectCv(),!!$("#cv-lgpd")?.checked)};
+bindDraftForm($("#cvForm"),()=>CV,{experiencias:renderExpList,cursos:renderCurList,cartas:renderCartaList},cvDirty);
+bindNav("#cvNav");
+$("#cvForm").addEventListener("click",e=>{
+  if(e.target.closest("#expAdd")){CV.experiencias.push({});renderExpList();cvDirty();$("#expList").lastElementChild?.querySelector("input")?.focus();return}
+  if(e.target.closest("#curAdd")){CV.cursos.push({});renderCurList();cvDirty();$("#curList").lastElementChild?.querySelector("input")?.focus();return}
+  if(e.target.closest("#cvFotoRm")){CV.foto="";$("#cvFotoPrev").innerHTML=avatarHTML("",gv("cv-nome")||"Eu");$("#cvFotoRm").hidden=true;cvDirty();return}
+  if(e.target.closest("#habAdd")){const i=$("#cv-hab-new"),t=i.value.trim();if(!t)return;if(!CV.habilidades.includes(t))CV.habilidades.push(t);i.value="";
+    $("#habWrap").innerHTML=chipsHTML("habilidades",[...new Set([...SKILLS,...CV.habilidades])],CV.habilidades);cvDirty()}
+});
+$("#cvForm").addEventListener("keydown",e=>{if(e.target.id==="cv-hab-new"&&e.key==="Enter"){e.preventDefault();$("#habAdd").click()}});
+$("#cvForm").addEventListener("change",async e=>{
+  const t=e.target;if(t.type!=="file"||!t.files[0])return;const f=t.files[0];t.value="";
+  try{
+    if(t.id==="cvFoto"){CV.foto=await readImage(f,480);$("#cvFotoPrev").innerHTML=avatarHTML(CV.foto,"");$("#cvFotoRm").hidden=false}
+    else if(t.id==="cvCarta"){if(CV.cartas.length>=3)return toast("Você já adicionou 3 cartas.");CV.cartas.push({nome:"",img:await readImage(f,1200,.8)});renderCartaList()}
+    cvDirty();
+  }catch(err){imgErr(err)}
+});
+$("#cvForm").onsubmit=e=>{
+  e.preventDefault();const d=collectCv(),err=$("#cvErr"),fail=(m,id)=>{err.textContent=m;err.hidden=false;toast(m);if(id)scrollToId(id)};
+  err.hidden=true;
+  if(d.nome.length<2)return fail("Escreva seu nome completo.","cv-dados");
+  if(d.tel&&!validPhone(d.tel))return fail("Telefone inválido. Use DDD + número.","cv-dados");
+  if(d.email&&!validEmail(d.email))return fail("E-mail inválido.","cv-dados");
+  if(!d.areas.length)return fail("Escolha pelo menos uma área de interesse.","cv-obj");
+  if(!$("#cv-lgpd").checked)return fail("Para salvar, aceite a Política de Privacidade.","cv-priv");
+  P={...(P||{}),...d,consent:P?.consent||{em:new Date().toISOString(),versao:"1.1"}};
+  save("ej-perfil",P);$("#cvStatus").textContent="Tudo salvo";cvTop(collectCv(),true);renderAll();
+  if(S.pendingApply){const id=S.pendingApply;S.pendingApply=null;applyJob(id)}else toast(`Perfil salvo. ${pctOf(CV_SECS,d,true)}% completo.`);
+};
+$("#cvPreviewBtn").onclick=()=>{const d=collectCv();
+  const exp=d.experiencias.map(x=>`<li><b>${esc(x.cargo||"Cargo")}</b>${x.empresa?` · ${esc(x.empresa)}`:""}${x.inicio?` · ${esc(x.inicio)} a ${x.atual?"atual":esc(x.fim||"")}`:""}${x.desc?`<br>${esc(x.desc)}`:""}</li>`).join("");
+  const cur=d.cursos.map(x=>`<li><b>${esc(x.nome)}</b>${x.inst?` · ${esc(x.inst)}`:""}${x.ano?` · ${esc(x.ano)}`:""}${x.horas?` · ${esc(x.horas)}`:""}</li>`).join("");
+  openSheet("Como a empresa vê seu perfil",`<div class="cvp">
+    <div class="cvp-head"><div class="pf-photo">${avatarHTML(d.foto,d.nome||"Eu")}</div><div><b style="font-size:18px">${esc(d.nome||"Seu nome")}</b><p>${esc([d.cargo,d.cidade].filter(Boolean).join(" · "))}</p></div></div>
+    ${d.resumo?`<div><h4>Sobre</h4><p>${esc(d.resumo)}</p></div>`:""}
+    ${d.metas?`<div><h4>Metas</h4><p>${esc(d.metas)}</p></div>`:""}
+    <div><h4>Experiência</h4>${exp?`<ul>${exp}</ul>`:`<p>${esc(d.exp||"Não informada")}</p>`}</div>
+    <div><h4>Formação</h4><p>${esc(d.escol||"Não informada")}</p>${cur?`<ul>${cur}</ul>`:""}</div>
+    ${d.habilidades.length?`<div><h4>Habilidades</h4><div class="tags">${d.habilidades.map(h=>`<span>${esc(h)}</span>`).join("")}</div></div>`:""}
+    ${d.cnh.length||d.disp.length?`<div><h4>CNH e disponibilidade</h4><p>${esc([d.cnh.length?"CNH: "+d.cnh.join(", "):"",d.disp.join(", ")].filter(Boolean).join(" · "))}</p></div>`:""}
+    ${d.cartas.length?`<div><h4>Cartas de recomendação</h4><div class="thumbs">${d.cartas.map(c=>`<div class="thumb"><img src="${safeImg(c.img)}" alt="Carta de recomendação"><div class="tb"><small>${esc(c.nome||"Recomendação")}</small></div></div>`).join("")}</div></div>`:""}
+    ${d.obs?`<div><h4>Observações</h4><p>${esc(d.obs)}</p></div>`:""}
+    <div><h4>Contato</h4><p>${d.share?esc([fmtPhone(d.tel),d.email].filter(Boolean).join(" · ")||"Não informado"):"Protegido. A empresa fala com você pelo chat."}</p></div>
+  </div>`);
+};
+
+/* Empresa */
+let C=null;
+let CO={logo:"",beneficios:[],fotos:[]};
+const CO_SECS=[
+ ["co-dados","Logo e dados",d=>!!(d.logo&&d.nome&&d.seg)],
+ ["co-contato","Contato e endereço",d=>!!(d.cidade&&(d.tel||d.email)&&d.bairro)],
+ ["co-sobre","Sobre e benefícios",d=>!!(d.sobre&&d.beneficios.length)],
+ ["co-metas","Metas de contratação",d=>!!(d.qtd&&d.perfil)],
+ ["co-fotos","Fotos do local",d=>d.fotos.length>0],
+ ["co-obs","Observações",d=>!!d.obs],
+ ["co-priv","Termos",(d,c)=>!!c]];
+const renderFotoList=()=>{$("#fotoList").innerHTML=thumbsHTML(CO.fotos,"fotos",false);$("#fotoAddLbl").hidden=CO.fotos.length>=3};
+function collectCo(){return {nome:gv("co-nome"),razao:gv("co-razao"),doc:digits(gv("co-doc")),seg:gv("co-seg"),porte:gv("co-porte"),cidade:gv("co-cidade"),bairro:gv("co-bairro"),tel:digits(gv("co-tel")),email:gv("co-email").toLowerCase(),
+  site:gv("co-site"),horario:gv("co-horario"),sobre:gv("co-sobre-t"),qtd:gv("co-qtd"),prazo:gv("co-prazo"),perfil:gv("co-perfil"),metas:gv("co-metas-t"),obs:gv("co-obs-t"),
+  logo:CO.logo,beneficios:[...CO.beneficios],fotos:CO.fotos.map(x=>({...x}))}}
+function coTop(d,consent){
+  $("#coTopPhoto").innerHTML=avatarHTML(d.logo,d.nome||"Empresa");
+  $("#coTopName").textContent=d.nome||"Perfil da empresa";
+  $("#coTopSub").textContent=[d.seg,d.cidade].filter(Boolean).join(" · ")||"Empresas com perfil completo recebem mais candidatos.";
+  const p=pctOf(CO_SECS,d,consent);$("#coMeter").style.width=p+"%";$("#coPct").textContent=`Perfil ${p}% completo`;
+  $("#coNav").innerHTML=navHTML(CO_SECS,d,consent);
+}
+function renderCo(){
+  const o=C||{};
+  CO={logo:safeImg(o.logo),beneficios:[...(o.beneficios||[])],fotos:(o.fotos||[]).filter(f=>safeImg(f.img)).map(x=>({...x}))};
+  const v=k=>esc(o[k]||"");
+  $("#coForm").innerHTML=
+   secHTML("co-dados",1,"Logo e dados da empresa","A logo aparece nas suas vagas e passa mais confiança.",`
+    <div class="uploader"><div class="pf-photo sq" id="coLogoPrev">${avatarHTML(CO.logo,o.nome||"Empresa")}</div><div style="display:flex;flex-direction:column;gap:6px"><label class="upl-btn">${CAM}<span>${CO.logo?"Trocar logo":"Adicionar logo"}</span><input type="file" accept="image/*" id="coLogo" aria-label="Escolher logo"></label><button type="button" class="rm" id="coLogoRm" ${CO.logo?"":"hidden"}>Remover logo</button><small class="muted">JPG ou PNG, quadrada de preferência.</small></div></div>
+    <div class="grid2"><label class="fld"><span>Nome da empresa *</span><input id="co-nome" value="${v("nome")}" placeholder="Ex.: Mercadinho São José"></label><label class="fld"><span>Razão social</span><input id="co-razao" value="${v("razao")}" placeholder="Opcional"></label></div>
+    <div class="grid2"><label class="fld"><span>CNPJ ou CPF</span><input id="co-doc" inputmode="numeric" value="${v("doc")}" placeholder="Opcional, só números"></label><label class="fld"><span>Ramo de atuação</span><select id="co-seg">${optHTML(AREAS,o.seg,"Selecione")}</select></label></div>
+    <label class="fld"><span>Porte</span><select id="co-porte">${optHTML(PORTE,o.porte,"Selecione")}</select></label>`)
+  +secHTML("co-contato",2,"Contato e endereço","Esses dados aparecem para candidatos só depois que você conversar com eles.",`
+    <div class="grid2"><label class="fld"><span>Cidade *</span><select id="co-cidade">${cityOpts(o.cidade||CP)}</select></label><label class="fld"><span>Endereço ou bairro</span><input id="co-bairro" value="${v("bairro")}" placeholder="Ex.: Rua Principal, Centro"></label></div>
+    <div class="grid2"><label class="fld"><span>Telefone / WhatsApp</span><input id="co-tel" type="tel" inputmode="tel" value="${esc(fmtPhone(o.tel))}" placeholder="(91) 9 0000-0000"></label><label class="fld"><span>E-mail</span><input id="co-email" type="email" inputmode="email" value="${v("email")}" placeholder="contato@empresa.com"></label></div>
+    <div class="grid2"><label class="fld"><span>Site ou Instagram</span><input id="co-site" value="${v("site")}" placeholder="Ex.: @minhaempresa"></label><label class="fld"><span>Horário de funcionamento</span><input id="co-horario" value="${v("horario")}" placeholder="Ex.: Seg a sáb, 7h às 19h"></label></div>`)
+  +secHTML("co-sobre",3,"Sobre a empresa e benefícios","Conte quem vocês são e o que oferecem.",`
+    ${taHTML("co-sobre-t","Sobre a empresa","Ex.: Somos um mercado de bairro há 12 anos, com equipe de 15 pessoas.",o.sobre,600)}
+    <fieldset class="fld"><legend>Benefícios oferecidos</legend>${chipsHTML("beneficios",BENEF,CO.beneficios)}</fieldset>`)
+  +secHTML("co-metas",4,"Metas de contratação","Ajuda a mostrar sua vaga para as pessoas certas.",`
+    <div class="grid2"><label class="fld"><span>Quantas pessoas pretende contratar</span><select id="co-qtd">${optHTML(QTD,o.qtd,"Selecione")}</select></label><label class="fld"><span>Para quando</span><select id="co-prazo">${optHTML(PRAZO,o.prazo,"Selecione")}</select></label></div>
+    ${taHTML("co-perfil","Perfil ideal do candidato","Ex.: Pessoa pontual, que goste de atender o público. Não precisa de experiência.",o.perfil,400)}
+    ${taHTML("co-metas-t","Metas da empresa","Ex.: Abrir uma segunda loja este ano e montar equipe para o turno da noite.",o.metas,400)}`)
+  +secHTML("co-fotos",5,"Fotos do local","Fachada, ambiente de trabalho ou equipe. Até 3 fotos.",`
+    <div class="thumbs" id="fotoList"></div>
+    <label class="upl-btn" id="fotoAddLbl">${CAM}<span>Adicionar foto</span><input type="file" accept="image/*" id="coFoto" aria-label="Escolher foto do local"></label>`)
+  +secHTML("co-obs",6,"Observações","",taHTML("co-obs-t","Observações","Ex.: Damos preferência a quem mora perto. Temos vaga de estacionamento para moto.",o.obs,400))
+  +secHTML("co-priv",7,"Termos","",`
+    <label class="check"><input type="checkbox" id="co-lgpd" ${o.consent?"checked":""}><span>Declaro que as informações são verdadeiras e aceito os <button type="button" class="link" data-act="termos">Termos de uso</button> e a <button type="button" class="link" data-act="privacidade">Política de Privacidade</button>. *</span></label>
+    <p class="err" id="coErr" hidden></p>`);
+  renderFotoList();
+  $("#coStatus").textContent=C?"Tudo salvo":"Preencha e toque em Salvar";
+  coTop(collectCo(),!!o.consent);
+}
+const coDirty=()=>{$("#coStatus").textContent="Alterações não salvas";coTop(collectCo(),!!$("#co-lgpd")?.checked)};
+bindDraftForm($("#coForm"),()=>CO,{fotos:renderFotoList},coDirty);
+bindNav("#coNav");
+$("#coForm").addEventListener("click",e=>{if(e.target.closest("#coLogoRm")){CO.logo="";$("#coLogoPrev").innerHTML=avatarHTML("",gv("co-nome")||"Empresa");$("#coLogoRm").hidden=true;coDirty()}});
+$("#coForm").addEventListener("change",async e=>{
+  const t=e.target;if(t.type!=="file"||!t.files[0])return;const f=t.files[0];t.value="";
+  try{
+    if(t.id==="coLogo"){CO.logo=await readImage(f,360);$("#coLogoPrev").innerHTML=avatarHTML(CO.logo,"");$("#coLogoRm").hidden=false}
+    else if(t.id==="coFoto"){if(CO.fotos.length>=3)return toast("Você já adicionou 3 fotos.");CO.fotos.push({img:await readImage(f,1100,.8)});renderFotoList()}
+    coDirty();
+  }catch(err){imgErr(err)}
+});
+$("#coForm").onsubmit=e=>{
+  e.preventDefault();const d=collectCo(),err=$("#coErr"),fail=(m,id)=>{err.textContent=m;err.hidden=false;toast(m);if(id)scrollToId(id)};
+  err.hidden=true;
+  if(d.nome.length<2)return fail("Escreva o nome da empresa.","co-dados");
+  if(d.doc&&d.doc.length!==11&&d.doc.length!==14)return fail("CNPJ deve ter 14 números e CPF 11 números.","co-dados");
+  if(d.tel&&!validPhone(d.tel))return fail("Telefone inválido. Use DDD + número.","co-contato");
+  if(d.email&&!validEmail(d.email))return fail("E-mail inválido.","co-contato");
+  if(!$("#co-lgpd").checked)return fail("Para salvar, aceite os termos.","co-priv");
+  C={...(C||{}),...d,consent:C?.consent||{em:new Date().toISOString(),versao:"1.1"}};
+  save("ej-empresa",C);$("#coStatus").textContent="Tudo salvo";coTop(collectCo(),true);renderAll();
+  toast(`Perfil da empresa salvo. ${pctOf(CO_SECS,d,true)}% completo.`);
+};
+$("#coPreviewBtn").onclick=()=>{const d=collectCo();
+  openSheet("Como o candidato vê sua empresa",`<div class="cvp">
+    <div class="cvp-head"><div class="pf-photo sq">${avatarHTML(d.logo,d.nome||"Empresa")}</div><div><b style="font-size:18px">${esc(d.nome||"Nome da empresa")}</b><p>${esc([d.seg,d.cidade,d.porte].filter(Boolean).join(" · "))}</p></div></div>
+    ${d.sobre?`<div><h4>Sobre</h4><p>${esc(d.sobre)}</p></div>`:""}
+    ${d.beneficios.length?`<div><h4>Benefícios</h4><div class="tags">${d.beneficios.map(b=>`<span>${esc(b)}</span>`).join("")}</div></div>`:""}
+    ${d.perfil?`<div><h4>Quem procuramos</h4><p>${esc(d.perfil)}</p></div>`:""}
+    ${d.horario?`<div><h4>Horário</h4><p>${esc(d.horario)}</p></div>`:""}
+    ${d.fotos.length?`<div><h4>Fotos do local</h4><div class="thumbs">${d.fotos.map(f=>`<div class="thumb wide"><img src="${safeImg(f.img)}" alt="Foto do local"></div>`).join("")}</div></div>`:""}
+    ${d.site?`<div><h4>Site ou Instagram</h4><p>${esc(d.site)}</p></div>`:""}
+  </div>`);
+};
+function renderCoCard(){
+  const el=$("#coCard");if(!el)return;
+  if(!C){el.innerHTML=`<div class="co-card"><div class="pf-photo sq">+</div><div class="mn"><h3>Crie o perfil da sua empresa</h3><p class="muted">Logo, benefícios e o que você procura. Leva poucos minutos e atrai mais candidatos.</p></div><button class="btn btn-accent" data-go="empresa">Criar perfil da empresa</button></div>`;return}
+  const p=pctOf(CO_SECS,{...C,beneficios:C.beneficios||[],fotos:C.fotos||[]},!!C.consent);
+  el.innerHTML=`<div class="co-card"><div class="pf-photo sq">${avatarHTML(C.logo,C.nome)}</div><div class="mn"><h3>${esc(C.nome)}</h3><p class="muted">${esc([C.seg,C.cidade].filter(Boolean).join(" · "))} · perfil ${p}% completo</p><div class="meter"><span style="width:${p}%"></span></div></div><button class="btn btn-ghost" data-go="empresa">Editar perfil da empresa</button></div>`;
+}
+
 /* Tema */
 const MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -1497,7 +1862,7 @@ $("#noticeOk").onclick=()=>{save("ej-aviso",true);$("#notice").hidden=true;docum
 /* Início */
 function renderAll(){
   syncPlace();$$("[data-where]").forEach(el=>el.textContent=placeTxt());
-  fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderBadges();
+  fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderCoCard();renderBadges();
 }
 renderAll();show(location.hash.slice(1)||"inicio");
 (async()=>{
@@ -1507,8 +1872,11 @@ renderAll();show(location.hash.slice(1)||"inicio");
   applied=new Set(await secureLoad("ej-candidaturas",[]));
   const servicos=await secureLoad("ej-servicos",[]);
   CONVS=await secureLoad("ej-chat",null)||seedConvs();
+  C=await secureLoad("ej-empresa",null);
   Object.values(CONVS).forEach(c=>c.typing=false);
   buildData(servicos);renderAll();
+  if(S.view==="perfil")renderCv();
+  if(S.view==="empresa")renderCo();
 })();
 </script>
 
