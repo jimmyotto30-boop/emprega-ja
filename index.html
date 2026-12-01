@@ -386,7 +386,22 @@ footer li button:hover{color:var(--brand)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
 .check input{width:20px;height:20px;margin:1px 0 0;flex-shrink:0;accent-color:var(--brand)}
 .err{color:var(--danger);font-size:13px;font-weight:600}
-.policy h3{font-family:var(--fb);font-size:15px;margin-top:4px}
+.policy h3{font-family:var(--fb);font-size:15px;margin-top:6px}
+.policy{display:flex;flex-direction:column;gap:8px}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+.faq details[open]{border-color:var(--brand)}
+.faq summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:18px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{font-size:14px;color:var(--ink-2);padding-bottom:13px}
+.f-txt{font-size:14px;color:var(--ink-2)}
+/* Linha colorida separando as seções */
+section.block,footer{position:relative}
+section.block::before,footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+footer{border-top:0}
+.sec-title::before{content:"";display:block;width:48px;height:4px;border-radius:2px;background:var(--accent);margin:0 auto 14px}
 .policy p,.policy li{font-size:14px;color:var(--ink-2)}
 .policy ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 textarea.export{width:100%;min-height:160px;border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--bg-alt);font-family:ui-monospace,Consolas,monospace;font-size:12px}
@@ -706,12 +721,12 @@ body.has-notice .help-fab{display:none}
   <div class="wrap">
     <div class="f-grid">
       <div><button class="logo" data-go="inicio"><span class="logo-mark">✓</span><span>Emprega<b>Já</b></span></button><p style="margin-top:10px;font-size:14px;max-width:250px">Vagas e bicos perto de você, com chat entre contratado e contratante.</p></div>
-      <div><h4>Institucional</h4><ul><li><button data-act="sobre">Sobre o Emprega Já</button></li><li><button data-act="privacidade">Política de privacidade</button></li><li><button data-act="termos">Termos de uso</button></li></ul></div>
-      <div><h4>Candidatos</h4><ul><li><button data-go="vagas">Busca de vagas</button></li><li><button data-go="bicos">Bicos e diárias</button></li><li><button data-act="perfil">Criar perfil</button></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><button data-act="sobre">Sobre o Emprega Já</button></li><li><button data-act="privacidade">Política de privacidade</button></li><li><button data-act="termos">Termos e regras de uso</button></li><li><button data-act="faq">Perguntas frequentes</button></li></ul></div>
+      <div><h4>Candidatos</h4><ul><li><button data-go="vagas">Busca de vagas</button></li><li><button data-go="bicos">Bicos e diárias</button></li><li><button data-act="perfil">Criar perfil</button></li><li><button data-act="alerta">Alerta de vagas</button></li></ul></div>
       <div><h4>Contratantes</h4><ul><li><button data-act="publicar">Anúncio de vagas</button></li><li><button data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button></li></ul></div>
-      <div><h4>Ajuda</h4><ul><li><button data-act="ajuda">Perguntas frequentes</button></li><li><button data-act="perfil">Meus dados</button></li></ul></div>
+      <div><h4>Contato</h4><ul><li><span class="f-txt">Chai Tecnologia</span></li><li><span class="f-txt" id="fMail"></span></li><li><button data-act="ajuda">Falar com o assistente</button></li><li><button data-act="perfil">Meus dados</button></li></ul></div>
     </div>
-    <div class="f-bottom"><span>© 2026 Emprega Já. Protótipo com vagas de exemplo.</span><span>Feito no Pará</span></div>
+    <div class="f-bottom"><span>© 2026 Emprega Já · Desenvolvido por <b>Chai Tecnologia</b></span><span>Versão de teste com vagas de exemplo</span></div>
   </div>
 </footer>
 
@@ -966,7 +981,8 @@ const ACTIONS={
   perfil:()=>P?openMyData():openProfileForm(),
   privacidade:()=>openPolicy(),
   termos:()=>openTerms(),
-  sobre:()=>openSheet("Sobre o Emprega Já",`<p class="sh-desc">O Emprega Já liga quem procura trabalho a quem está contratando perto de casa. Vagas fixas, bicos e diárias, com conversa pelo chat e dados guardados com criptografia.</p><p class="muted">Esta é uma versão de teste com vagas de exemplo.</p>`),
+  faq:()=>openFaq(),
+  sobre:()=>openSheet("Sobre o Emprega Já",`<p class="sh-desc">O Emprega Já liga quem procura trabalho a quem está contratando perto de casa. Vagas fixas, bicos e diárias, com conversa pelo chat e dados guardados com criptografia.</p><p class="sh-desc">Desenvolvido e operado pela ${COMPANY}.</p><p class="muted">Esta é uma versão de teste com vagas de exemplo.</p>`),
   publicar:()=>openPublish(),
   servico:()=>openService(),
   msgs:()=>{closeSheet();openInbox()},
@@ -1101,26 +1117,58 @@ function confirmDelete(){
       closeSheet();renderAll();toast("Seus dados foram apagados.")};
   });
 }
+const COMPANY="Chai Tecnologia";
+const CONTACT_EMAIL="";
+$("#fMail").textContent=CONTACT_EMAIL?`E-mail: ${CONTACT_EMAIL}`:"E-mail: em breve";
+const contactTxt=()=>CONTACT_EMAIL?`pelo e-mail ${CONTACT_EMAIL}`:"pelo assistente de ajuda do site (o e-mail de contato será publicado aqui)";
 function openPolicy(){
-  openSheet("Privacidade",`<div class="policy">
-  <p>Como o Emprega Já trata seus dados, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
-  <h3>O que coletamos</h3><ul><li>Obrigatório: nome, cidade, áreas de interesse e experiência.</li><li>Opcional: telefone, e-mail e bairro.</li><li>Não pedimos CPF, RG nem documentos.</li></ul>
-  <h3>Para que usamos</h3><p>Mostrar vagas perto de você, enviar suas candidaturas e permitir conversas com contratantes.</p>
-  <h3>Base legal</h3><p>Seu consentimento (art. 7º, I) e procedimentos ligados à contratação feitos a seu pedido (art. 7º, V).</p>
-  <h3>Quem vê seus dados</h3><p>Contratantes veem nome, cidade, áreas e experiência. Telefone e e-mail só se você marcar essa opção. O bairro nunca é mostrado.</p>
-  <h3>Onde ficam</h3><p>Nesta versão de teste, só no seu aparelho, guardados com criptografia AES-256. Nada é enviado para servidor. Sem anúncios e sem rastreamento.</p>
-  <h3>Seus direitos (art. 18)</h3><p>Ver, corrigir, copiar e apagar seus dados a qualquer momento em Meu perfil, e retirar o consentimento.</p>
-  <h3>Encarregado de dados</h3><p>O contato do encarregado (DPO) será publicado aqui antes do lançamento oficial.</p>
-  <p class="muted">Versão 1.0 · dezembro de 2026</p></div>`,
+  openSheet("Política de privacidade",`<div class="policy">
+  <p>Esta política explica como o Emprega Já, desenvolvido e operado pela ${COMPANY}, coleta, usa e protege seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+  <h3>1. Quem é o responsável</h3><p>A ${COMPANY} é a controladora dos dados tratados no Emprega Já. Fale conosco ${contactTxt()}.</p>
+  <h3>2. Dados que coletamos</h3><ul><li><b>Perfil:</b> nome, cidade, áreas de interesse, tipo de trabalho procurado e experiência.</li><li><b>Contato (opcional):</b> telefone, e-mail e bairro.</li><li><b>Uso do site:</b> candidaturas, mensagens do chat, alertas, vagas e serviços que você publica.</li><li>Não pedimos CPF, RG, foto nem dados bancários.</li></ul>
+  <h3>3. Para que usamos</h3><ul><li>Mostrar vagas e bicos perto de você.</li><li>Enviar suas candidaturas para as empresas.</li><li>Permitir conversas entre candidatos e contratantes.</li><li>Avisar sobre vagas novas, se você ativar o alerta.</li><li>Prevenir golpes e manter o site seguro.</li></ul>
+  <h3>4. Bases legais</h3><p>Usamos seus dados com o seu consentimento (art. 7º, I), para procedimentos ligados a uma contratação que você pediu (art. 7º, V) e para cumprir obrigações legais (art. 7º, II).</p>
+  <h3>5. Com quem compartilhamos</h3><p>Ao se candidatar, a empresa recebe nome, cidade, áreas e experiência. Telefone e e-mail só são enviados se você marcar essa opção no perfil. O bairro nunca é mostrado. Não vendemos nem alugamos seus dados.</p>
+  <h3>6. Armazenamento e segurança</h3><p>Seus dados e conversas são guardados com criptografia AES de 256 bits. Nesta versão de teste, tudo fica só no seu aparelho e nada é enviado para servidor.</p>
+  <h3>7. Por quanto tempo guardamos</h3><p>Enquanto sua conta estiver ativa. Contas sem uso por 24 meses podem ser apagadas. Você pode apagar tudo quando quiser.</p>
+  <h3>8. Seus direitos</h3><p>Você pode confirmar se tratamos seus dados, ver, corrigir, copiar, apagar e retirar o consentimento a qualquer momento (art. 18). Quase tudo pode ser feito em Meu perfil.</p>
+  <h3>9. Cookies e rastreamento</h3><p>Não usamos anúncios, cookies de terceiros nem ferramentas de rastreamento. Guardamos apenas o necessário para o site funcionar, como sua região e o tema escolhido.</p>
+  <h3>10. Menores de idade</h3><p>Pessoas a partir de 14 anos podem procurar vagas de jovem aprendiz. Menores de 18 anos devem usar o site com autorização do responsável.</p>
+  <h3>11. Mudanças nesta política</h3><p>Se esta política mudar, avisaremos no site e pediremos novo aceite quando necessário.</p>
+  <p class="muted">Versão 1.1 · dezembro de 2026 · ${COMPANY}</p></div>`,
   `<button class="btn btn-brand" data-act="perfil">${P?"Ver meus dados":"Criar perfil"}</button>`);
 }
 function openTerms(){
-  openSheet("Termos de uso",`<div class="policy"><ul>
-  <li>O Emprega Já é grátis para candidatos e para contratantes publicarem vagas.</li>
-  <li>O contratante declara que a vaga é real e usa os dados dos candidatos só para aquela contratação.</li>
-  <li>É proibido cobrar do candidato para participar de seleção.</li>
-  <li>Conversas ofensivas, golpes ou pedidos de dinheiro levam à remoção da conta.</li>
-  <li>Esta é uma versão de teste: as vagas exibidas são exemplos.</li></ul></div>`);
+  openSheet("Termos e regras de uso",`<div class="policy">
+  <p>Ao usar o Emprega Já, você concorda com estas regras. O site é desenvolvido e operado pela ${COMPANY}.</p>
+  <h3>1. O serviço</h3><p>O Emprega Já aproxima quem procura trabalho de quem está contratando, com vagas fixas, bicos e diárias e um chat entre as partes. Não somos empregadores nem agência de emprego, e não garantimos contratação.</p>
+  <h3>2. Cadastro</h3><ul><li>As informações do perfil devem ser verdadeiras.</li><li>Cada pessoa é responsável pelo uso da própria conta.</li><li>O cadastro é grátis para candidatos e contratantes.</li></ul>
+  <h3>3. Regras para candidatos</h3><ul><li>Candidate-se apenas a vagas que você realmente pode assumir.</li><li>Compareça às entrevistas marcadas ou avise pelo chat se não puder ir.</li></ul>
+  <h3>4. Regras para contratantes</h3><ul><li>Publique apenas vagas reais, com salário ou valor e local verdadeiros.</li><li>É proibido cobrar do candidato qualquer valor para participar da seleção.</li><li>É proibido discriminar por raça, cor, sexo, religião, idade, deficiência, orientação sexual ou origem.</li><li>Use os dados dos candidatos só para aquela contratação.</li></ul>
+  <h3>5. Condutas proibidas</h3><ul><li>Golpes, pedidos de dinheiro, pirâmides e vagas falsas.</li><li>Mensagens ofensivas, assédio ou ameaças.</li><li>Divulgar dados de outras pessoas sem autorização.</li><li>Usar robôs para copiar vagas ou perfis.</li></ul>
+  <h3>6. Chat</h3><p>Use o chat para tratar de vagas e serviços. Não envie fotos de documentos nem dados bancários antes da contratação.</p>
+  <h3>7. Suspensão de conta</h3><p>Contas que descumprirem estas regras podem ser suspensas ou removidas, e as vagas podem ser apagadas.</p>
+  <h3>8. Responsabilidade</h3><p>Os acordos de trabalho são feitos diretamente entre candidato e contratante. Fazemos o possível para manter o site seguro, mas cada parte responde pelo que publica e combina.</p>
+  <h3>9. Mudanças</h3><p>Estas regras podem ser atualizadas. A versão em vigor fica sempre disponível aqui.</p>
+  <h3>10. Contato</h3><p>Dúvidas ou denúncias: ${contactTxt()}.</p>
+  <p class="muted">Versão 1.1 · dezembro de 2026 · ${COMPANY}</p></div>`);
+}
+const FAQS=[
+ ["O Emprega Já é grátis?","Sim. Criar perfil, se candidatar, conversar no chat e anunciar vagas é grátis."],
+ ["Como crio meu perfil?","Toque em “Criar perfil grátis” no topo e preencha nome, cidade, áreas e experiência. Leva cerca de 1 minuto."],
+ ["Preciso ter um currículo pronto?","Não. O seu perfil já funciona como currículo e vai junto quando você se candidata."],
+ ["Como me candidato a uma vaga?","Abra a vaga e toque em “Candidatar-se”. Se ainda não tiver perfil, o site pede para criar e já envia a candidatura."],
+ ["Como sei se a empresa me chamou?","A resposta chega em Mensagens, no ícone de balão no topo. Um número vermelho mostra as mensagens novas."],
+ ["O que são bicos e diárias?","Trabalhos rápidos, pagos por hora, por dia ou por serviço: pedreiro, diarista, colheita, pintura, frete e outros."],
+ ["Como anuncio uma vaga?","Toque em “Anunciar vaga”, escolha emprego fixo ou bico, preencha cargo, valor e cidade e publique."],
+ ["Meus dados estão seguros?","Sim. Tudo é guardado com criptografia e seu telefone e e-mail só aparecem para empresas se você permitir."],
+ ["Como apago minha conta e meus dados?","Em Meu perfil, toque em “Apagar todos os meus dados”. Isso não pode ser desfeito."],
+ ["Vi uma vaga suspeita. O que faço?","Não envie dinheiro nem documentos. Pare a conversa e avise a equipe pelo assistente de ajuda."],
+ ["Funciona no celular?","Sim. O site foi feito para celular e computador, sem precisar instalar nada."],
+ ["Quais cidades são atendidas?","Começamos pela Região Norte. Você pode mudar a região no campo ao lado da busca."]];
+function openFaq(){
+  openSheet("Perguntas frequentes",`<div class="faq">${FAQS.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+  <p class="muted">Não achou sua resposta? Fale com o assistente de ajuda.</p>`,`<button class="btn btn-brand" data-act="ajuda">Falar com o assistente</button>`);
 }
 
 /* Início */
