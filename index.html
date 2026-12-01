@@ -303,6 +303,12 @@ section.alt{background:var(--bg-alt)}
 @media (max-width:900px){.solutions,.steps,.chatband,.tips{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
 
 /* Planos e pagamento */
+.launch-bar{display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;margin-top:14px;max-width:760px}
+.launch-bar.warn{background:#FFF1C2;color:#5C3D00}
+:root[data-theme="dark"] .launch-bar.warn{background:#3A2E0A;color:#FFE4A0}
+.launch-bar .lb-ic{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.launch-bar.warn .lb-ic{background:#E0A100;color:#2B1B00}
+.launch-bar:empty{display:none}
 .plan-tabs{max-width:420px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{position:relative;background:var(--card);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(20,35,58,.05),0 8px 26px rgba(20,35,58,.07)}
@@ -653,7 +659,7 @@ body.has-notice .help-fab{display:none}
       <button class="nl" data-go="planos">Planos</button>
       <div class="dd"><button class="dd-btn nl" id="ddContr" aria-expanded="false">Para contratantes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dd-menu wide" hidden>
-          <button data-act="publicar"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Anunciar vaga</b><small>A partir de R$ 1,90 · pronto em 2 minutos</small></span></button>
+          <button data-act="publicar"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Anunciar vaga</b><small id="dmPrice">Pronto em 2 minutos</small></span></button>
           <button data-go="contratante"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Minhas vagas</b><small>Veja e gerencie seus anúncios</small></span></button>
           <button data-go="empresa"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span><span><b>Perfil da empresa</b><small>Logo, benefícios e o que você procura</small></span></button>
           <button data-go="contratante" data-scroll="pessoas"><span class="dm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg></span><span><b>Pessoas disponíveis</b><small>Chame no chat quem procura trabalho</small></span></button>
@@ -890,7 +896,8 @@ body.has-notice .help-fab{display:none}
   <div class="hero" style="padding-block:36px 40px">
     <div class="wrap">
       <h1>Anuncie vagas e contrate <em data-where>na Região Norte</em></h1>
-      <p class="lead">Vaga fixa por R$ 4,90 ou bico por R$ 1,90, no ar por 30 dias. Os candidatos falam com você pelo chat.</p>
+      <p class="lead" id="ctLead">Publique vagas e bicos e converse com os candidatos pelo chat.</p>
+      <p class="launch-bar" data-launch></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-accent" data-act="publicar">Anunciar vaga</button><button class="btn btn-ghost" data-go="planos" data-pt-go="emp">Ver planos para empresas</button><button class="btn btn-ghost" data-scroll="pessoas">Ver pessoas disponíveis</button></div>
     </div>
   </div>
@@ -923,6 +930,7 @@ body.has-notice .help-fab{display:none}
     </div>
   </div>
   <div class="wrap" style="padding-block:22px 56px;display:flex;flex-direction:column;gap:22px">
+    <p class="launch-bar" data-launch></p>
     <div class="plans" id="plans"></div>
     <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pagamento por Pix e cartão será ativado em breve. Nesta versão de teste, os planos podem ser ativados para experimentar, sem nenhuma cobrança. Você pode cancelar quando quiser.</span></p>
     <div class="support">
@@ -1426,20 +1434,20 @@ function openTerms(){
   openSheet("Termos e regras de uso",`<div class="policy">
   <p>Ao usar o Emprega Já, você concorda com estas regras. O site é desenvolvido e operado pela ${COMPANY}.</p>
   <h3>1. O serviço</h3><p>O Emprega Já aproxima quem procura trabalho de quem está contratando, com vagas fixas, bicos e diárias e um chat entre as partes. Não somos empregadores nem agência de emprego, e não garantimos contratação.</p>
-  <h3>2. Cadastro e identificação obrigatória</h3><ul><li>As informações do perfil devem ser verdadeiras.</li><li>Para se candidatar, conversar ou oferecer serviços, o candidato precisa ter foto de rosto, nome completo, telefone com DDD, cidade e senha.</li><li>Para anunciar vagas ou chamar pessoas, a empresa precisa informar CNPJ (ou CPF do responsável), telefone, endereço, logo ou foto da fachada e senha.</li><li>Instagram ou site são recomendados para aumentar a confiança.</li><li>Cada pessoa é responsável pelo uso da própria conta.</li><li>Criar perfil e se candidatar é grátis. Publicar vagas tem um valor simbólico.</li></ul>
+  <h3>2. Cadastro e identificação obrigatória</h3><ul><li>As informações do perfil devem ser verdadeiras.</li><li>Para se candidatar, conversar ou oferecer serviços, o candidato precisa ter foto de rosto, nome completo, telefone com DDD, cidade e senha.</li><li>Para anunciar vagas ou chamar pessoas, a empresa precisa informar CNPJ (ou CPF do responsável), telefone, endereço, logo ou foto da fachada e senha.</li><li>Instagram ou site são recomendados para aumentar a confiança.</li><li>Cada pessoa é responsável pelo uso da própria conta.</li><li>Criar perfil e se candidatar é grátis. Publicar vagas é grátis no lançamento e depois tem um valor simbólico.</li></ul>
   <h3>3. Regras para candidatos</h3><ul><li>Candidate-se apenas a vagas que você realmente pode assumir.</li><li>Compareça às entrevistas marcadas ou avise pelo chat se não puder ir.</li></ul>
   <h3>4. Regras para contratantes</h3><ul><li>Publique apenas vagas reais, com salário ou valor e local verdadeiros.</li><li>É proibido cobrar do candidato qualquer valor para participar da seleção.</li><li>É proibido discriminar por raça, cor, sexo, religião, idade, deficiência, orientação sexual ou origem.</li><li>Use os dados dos candidatos só para aquela contratação.</li></ul>
   <h3>5. Condutas proibidas</h3><ul><li>Golpes, pedidos de dinheiro, pirâmides e vagas falsas.</li><li>Mensagens ofensivas, assédio ou ameaças.</li><li>Divulgar dados de outras pessoas sem autorização.</li><li>Usar robôs para copiar vagas ou perfis.</li></ul>
   <h3>6. Chat</h3><p>Use o chat para tratar de vagas e serviços. Não envie fotos de documentos nem dados bancários antes da contratação.</p>
   <h3>7. Suspensão de conta</h3><p>Contas que descumprirem estas regras podem ser suspensas ou removidas, e as vagas podem ser apagadas.</p>
   <h3>8. Responsabilidade</h3><p>Os acordos de trabalho são feitos diretamente entre candidato e contratante. Fazemos o possível para manter o site seguro, mas cada parte responde pelo que publica e combina.</p>
-  <h3>9. Planos e pagamentos</h3><ul><li>Candidatar-se a vagas é sempre grátis. Os planos para candidatos (Destaque e Prioridade) são opcionais e só aumentam a visibilidade do perfil; não garantem contratação.</li><li>Publicar vaga custa R$ 4,90 (fixa) ou R$ 1,90 (bico) por 30 dias. O destaque de vaga custa R$ 9,90 por 7 dias. O plano Empresa custa R$ 29,90 por mês.</li><li>Os planos podem ser cancelados a qualquer momento e valem até o fim do período pago.</li><li>Compras feitas pela internet podem ser desfeitas em até 7 dias, com devolução do valor, conforme o Código de Defesa do Consumidor (art. 49).</li><li>Os pagamentos são processados por empresa de pagamento parceira. O Emprega Já não guarda dados de cartão.</li></ul>
+  <h3>9. Planos e pagamentos</h3><ul><li>Candidatar-se a vagas é sempre grátis. Os planos para candidatos (Destaque e Prioridade) são opcionais e só aumentam a visibilidade do perfil; não garantem contratação.</li><li>Período de lançamento: até 28/02/2027, publicar vagas e bicos é grátis. Avisaremos no site 15 dias antes do fim.</li><li>Depois do lançamento, a primeira vaga de cada empresa continua grátis. As seguintes custam R$ 4,90 (fixa) ou R$ 1,90 (bico) por 30 dias. O destaque de vaga custa R$ 9,90 por 7 dias. O plano Empresa custa R$ 29,90 por mês.</li><li>Os planos podem ser cancelados a qualquer momento e valem até o fim do período pago.</li><li>Compras feitas pela internet podem ser desfeitas em até 7 dias, com devolução do valor, conforme o Código de Defesa do Consumidor (art. 49).</li><li>Os pagamentos são processados por empresa de pagamento parceira. O Emprega Já não guarda dados de cartão.</li></ul>
   <h3>10. Mudanças</h3><p>Estas regras podem ser atualizadas. A versão em vigor fica sempre disponível aqui.</p>
   <h3>11. Contato</h3><p>Dúvidas ou denúncias: ${contactTxt()}.</p>
   <p class="muted">Versão 1.1 · dezembro de 2026 · ${COMPANY}</p></div>`);
 }
 const FAQS=[
- ["O Emprega Já é grátis?","Para quem procura trabalho, sim: criar perfil, se candidatar e conversar no chat é grátis. Empresas pagam um valor simbólico para publicar: R$ 4,90 por vaga fixa ou R$ 1,90 por bico, por 30 dias."],
+ ["O Emprega Já é grátis?","Para quem procura trabalho, sim: criar perfil, se candidatar e conversar no chat é sempre grátis. Para empresas, publicar é grátis no lançamento, até 28/02/2027. Depois, a primeira vaga de cada empresa continua grátis e as próximas custam R$ 4,90 (vaga fixa) ou R$ 1,90 (bico), por 30 dias."],
  ["Para que servem os planos Destaque e Prioridade?","São opcionais. Seu perfil aparece antes para as empresas da sua região e ganha um selo. Não garantem contratação, e você pode cancelar quando quiser."],
  ["Como entro na minha conta?","Toque em “Entrar” no topo, escolha candidato ou empresa e use o e-mail ou telefone e a senha que você criou no perfil."],
  ["Por que preciso me identificar?","Para proteger as duas partes contra golpes e roubo de dados. Candidatos colocam foto, nome completo e telefone. Empresas informam CNPJ ou CPF, telefone, endereço e foto."],
@@ -1682,6 +1690,7 @@ function openPublish(){
         if(tipo==="job")JOBS.unshift(item);else BICOS.unshift(item);
         posted.unshift(item);save("ej-publicadas",posted);
         if(quote.empPlan){const u=C.uso&&C.uso.mes===mesAtual()?C.uso:{mes:mesAtual(),pub:0,dest:0};u.pub++;if(dest)u.dest++;C.uso=u;save("ej-empresa",C)}
+        if(quote.firstFree&&C){C.primeiraUsada=true;save("ej-empresa",C)}
         if(!inPlace(city)){S.place="br";save("ej-local","br")}
         closeSheet();renderAll();go("contratante");toast(tipo==="job"?"Vaga publicada por 30 dias. Ela já aparece na busca.":"Bico publicado por 30 dias. Ele já aparece em Bicos e diárias.")};
       if(quote.total>0)openCheckout(tipo==="job"?"Pagamento da vaga":"Pagamento do bico",quote.lines,finish);else finish()};
@@ -2047,6 +2056,21 @@ function renderCoCard(){
 
 /* ---------- Planos, pagamentos e destaques ---------- */
 const PRICE={job:4.9,bico:1.9,dest:9.9};
+const LAUNCH_END=new Date("2027-02-28T23:59:59-03:00"),LAUNCH_TXT="28/02/2027";
+const launchOn=()=>new Date()<=LAUNCH_END;
+const launchDays=()=>Math.max(0,Math.ceil((LAUNCH_END-new Date())/864e5));
+function launchMsg(){
+  if(!launchOn())return {txt:"Sua primeira vaga é grátis. Depois, vaga fixa por R$ 4,90 ou bico por R$ 1,90, no ar por 30 dias.",warn:false};
+  const d=launchDays();
+  if(d<=15)return {txt:`A cobrança começa em ${d} ${d===1?"dia":"dias"}, depois de ${LAUNCH_TXT}. Sua primeira vaga continuará grátis; as próximas custarão a partir de R$ 1,90.`,warn:true};
+  return {txt:`Lançamento: publicar vagas e bicos é grátis até ${LAUNCH_TXT}. Depois, a primeira vaga continua grátis.`,warn:false};
+}
+function renderLaunch(){
+  const m=launchMsg();
+  $$("[data-launch]").forEach(el=>{el.innerHTML=`<span class="lb-ic">${m.warn?"!":"★"}</span><span>${esc(m.txt)}</span>`;el.classList.toggle("warn",m.warn)});
+  $("#ctLead").textContent=launchOn()?`Publique vagas e bicos de graça até ${LAUNCH_TXT}. Os candidatos falam com você pelo chat.`:"Sua primeira vaga é grátis. Depois, vaga fixa por R$ 4,90 ou bico por R$ 1,90, no ar por 30 dias.";
+  $("#dmPrice").textContent=launchOn()?`Grátis até ${LAUNCH_TXT}`:"Primeira vaga grátis · depois a partir de R$ 1,90";
+}
 const brl=v=>"R$ "+Number(v).toFixed(2).replace(".",",");
 const planOn=o=>o&&o.plano&&new Date(o.plano.ate)>new Date()?o.plano.id:"";
 const mesAtual=()=>new Date().toISOString().slice(0,7);
@@ -2056,17 +2080,20 @@ const CAND_PLANS=[
  {id:"destaque",nome:"Destaque",preco:9.9,per:"/mês",desc:"Apareça antes para as empresas da região.",itens:["Tudo do plano Grátis","Selo Destaque no seu perfil","Aparece antes em Pessoas disponíveis","Recomendado nas vagas da sua área"],pop:true},
  {id:"prioridade",nome:"Prioridade",preco:19.9,per:"/mês",desc:"O máximo de visibilidade para ser chamado.",itens:["Tudo do plano Destaque","Topo da lista de recomendados","Selo Prioridade no perfil","Aviso de vagas novas antes de todos"]}];
 const EMP_PLANS=[
- {id:"avulso",nome:"Por vaga",preco:4.9,per:"/vaga",desc:"Valor simbólico para manter o site no ar.",itens:["Vaga no ar por 30 dias","Bico ou diária por R$ 1,90","Chat com os candidatos","Perfil da empresa"]},
+ {id:"avulso",nome:"Por vaga",preco:4.9,per:"/vaga",desc:"Valor simbólico para manter o site no ar.",itens:["Primeira vaga sempre grátis","Vaga no ar por 30 dias","Bico ou diária por R$ 1,90","Chat com os candidatos"]},
  {id:"empresa",nome:"Empresa",preco:29.9,per:"/mês",desc:"Para quem contrata com frequência.",itens:["Até 10 vagas ou bicos por mês","1 destaque de vaga por mês","Selo Empresa parceira","Candidatos em destaque aparecem primeiro"],pop:true},
  {id:"dest",nome:"Vaga em destaque",preco:9.9,per:"/7 dias",desc:"Coloque uma vaga no topo da busca.",itens:["Primeiro lugar na lista de vagas","Selo Destaque na vaga","Mais pessoas vendo sua vaga"]}];
 let PT="cand";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pt-go]");if(b)PT=b.dataset.ptGo},true);
 function pubQuote(tipo,dest){
   const empPlan=planOn(C)==="empresa",u=C&&C.uso&&C.uso.mes===mesAtual()?C.uso:{pub:0,dest:0},lines=[];
-  const incl=empPlan&&u.pub<10;
-  lines.push([(tipo==="job"?"Publicação de vaga":"Publicação de bico")+" por 30 dias"+(incl?" (plano Empresa)":""),incl?0:(tipo==="job"?PRICE.job:PRICE.bico)]);
+  const label=(tipo==="job"?"Publicação de vaga":"Publicação de bico")+" por 30 dias";
+  let incl=false,firstFree=false;
+  if(launchOn())lines.push([`${label} (grátis no lançamento, até ${LAUNCH_TXT})`,0]);
+  else if(C&&!C.primeiraUsada){firstFree=true;lines.push([`${label} (sua primeira vaga é grátis)`,0])}
+  else{incl=empPlan&&u.pub<10;lines.push([label+(incl?" (plano Empresa)":""),incl?0:(tipo==="job"?PRICE.job:PRICE.bico)])}
   if(dest){const di=empPlan&&u.dest<1;lines.push(["Destaque por 7 dias"+(di?" (plano Empresa)":""),di?0:PRICE.dest])}
-  return {lines,total:lines.reduce((s,l)=>s+l[1],0),empPlan:incl};
+  return {lines,total:lines.reduce((s,l)=>s+l[1],0),empPlan:incl,firstFree};
 }
 function openCheckout(title,lines,onOk){
   const total=lines.reduce((s,l)=>s+l[1],0);
@@ -2088,7 +2115,7 @@ function renderPlans(){
     else btn=p.id==="avulso"?`<button class="btn btn-brand" data-act="publicar">Anunciar vaga</button>`:p.id==="empresa"?(isCur?`<button class="btn btn-plain" data-cancel="emp">Cancelar plano</button>`:`<button class="btn btn-accent" data-sub="empresa">Assinar Empresa</button>`):`<button class="btn btn-brand" data-boostnew>Anunciar com destaque</button>`;
     return `<div class="plan${p.pop?" pop":""}${isCur&&p.preco?" cur":""}">${p.pop?'<span class="plan-badge">Mais escolhido</span>':""}
       <h3>${p.nome}</h3><p class="muted">${p.desc}</p>
-      <p class="plan-price">${p.preco?brl(p.preco):"R$ 0"}<small>${p.per}</small></p>
+      ${p.id==="avulso"&&launchOn()?`<p class="plan-price">R$ 0<small>até ${LAUNCH_TXT}</small></p><p class="plan-cur">Depois: ${brl(p.preco)} por vaga</p>`:`<p class="plan-price">${p.preco?brl(p.preco):"R$ 0"}<small>${p.per}</small></p>`}
       ${ate&&p.preco?`<p class="plan-cur">Ativo até ${ate}</p>`:""}
       <ul class="sol-list">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul>${btn}</div>`}).join("");
 }
@@ -2233,8 +2260,8 @@ const FAQ=[
  {q:"Como criar meu perfil?",k:/perfil|curricul|cadastr/,a:"Toque em “Criar perfil grátis” no topo. São poucas informações e leva 1 minuto.",btn:"Criar perfil",fn:()=>ACTIONS.perfil()},
  {q:"Como me candidatar?",k:/candidat|aplicar|inscrev|conseguir/,a:"Na busca de vagas, toque em “Candidatar-se”. A empresa responde em Mensagens.",btn:"Buscar vagas",go:"vagas"},
  {q:"O que são bicos?",k:/bico|diaria|freela|por hora|empreitada/,a:"Trabalhos rápidos, pagos por hora, diária ou empreitada: pedreiro, diarista, colheita, pintura e outros.",btn:"Ver bicos",go:"bicos"},
- {q:"Como anunciar uma vaga?",k:/publicar|anunciar|contratar|contratante|empresa|patrao/,a:"Toque em “Anunciar vaga”, preencha cargo, valor e cidade e publique. Custa R$ 4,90 por vaga fixa ou R$ 1,90 por bico.",btn:"Anunciar vaga",fn:()=>openPublish()},
- {q:"É grátis?",k:/gratis|pagar|pago|custa|taxa|preco|plano|assinatura/,a:"Para quem procura trabalho é grátis. Empresas pagam um valor simbólico para publicar. Também há planos opcionais para aparecer mais.",btn:"Ver planos",go:"planos"},
+ {q:"Como anunciar uma vaga?",k:/publicar|anunciar|contratar|contratante|empresa|patrao/,a:"Toque em “Anunciar vaga”, preencha cargo, valor e cidade e publique. É grátis até 28/02/2027; depois, a primeira vaga continua grátis.",btn:"Anunciar vaga",fn:()=>openPublish()},
+ {q:"É grátis?",k:/gratis|pagar|pago|custa|taxa|preco|plano|assinatura/,a:"Para quem procura trabalho é sempre grátis. Para empresas, publicar é grátis até 28/02/2027; depois, a primeira vaga continua grátis e as próximas têm um valor simbólico. Também há planos opcionais para aparecer mais.",btn:"Ver planos",go:"planos"},
  {q:"Como meus dados são protegidos?",k:/lgpd|dado|privac|seguran|telefone|numero|email|endereco/,a:"Tudo é guardado com criptografia. Telefone, e-mail e bairro só aparecem para empresas se você permitir. Você pode ver, copiar ou apagar seus dados quando quiser.",btn:"Ver política",fn:()=>openPolicy()},
  {q:"Como apagar meus dados?",k:/apagar|excluir|deletar|remover/,a:"Em “Meu perfil”, toque em “Apagar todos os meus dados”.",btn:"Abrir meus dados",fn:()=>ACTIONS.perfil()},
  {q:"Como mudar a cidade?",k:/cidade|regiao|local|mudar|onde/,a:"Use o campo de cidade ao lado da busca.",btn:"Escolher cidade",fn:()=>{window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>{const s=$(`#view-${S.view} .place-sel`);s&&s.focus()},300)}},
@@ -2263,7 +2290,7 @@ $("#noticeOk").onclick=()=>{save("ej-aviso",true);$("#notice").hidden=true;docum
 /* Início */
 function renderAll(){
   syncPlace();$$("[data-where]").forEach(el=>el.textContent=placeTxt());
-  fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderCoCard();renderBadges();
+  fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderCoCard();renderLaunch();renderBadges();
 }
 renderAll();show(location.hash.slice(1)||"inicio");
 (async()=>{
