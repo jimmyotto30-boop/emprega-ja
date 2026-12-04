@@ -974,14 +974,14 @@ body.has-notice .help-fab{display:none}
           <button type="button" role="tab" data-lt="emp" aria-selected="false">Sou empresa</button>
         </div>
         <form class="form" id="loginForm" novalidate>
-          <label class="fld"><span>E-mail ou telefone</span><input id="lg-id" autocomplete="username" inputmode="email" placeholder="voce@email.com ou (91) 9 0000-0000"></label>
+          <label class="fld"><span>E-mail</span><input id="lg-id" type="email" autocomplete="username" inputmode="email" placeholder="voce@email.com"></label>
           <label class="fld"><span>Senha</span><span class="pw"><input id="lg-pw" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="pw-eye" data-eye="lg-pw" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
           <div class="login-row"><button type="button" class="link" id="lgForgot">Esqueci minha senha</button></div>
           <p class="err" id="lgErr" hidden></p>
           <button class="btn btn-brand" type="submit" id="lgBtn">Entrar</button>
         </form>
         <p class="login-alt" id="lgAlt"></p>
-        <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nesta versão de teste, sua conta fica guardada só neste aparelho, com criptografia. A senha nunca é guardada em texto.</span></p>
+        <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tudo é criptografado. A senha nunca é guardada em texto.</span></p>
       </div>
       <div class="login-side">
         <h2>Bom te ver de novo</h2>
@@ -1077,18 +1077,23 @@ body.has-notice .help-fab{display:none}
 </div>
 
 <div class="notice" id="notice" role="region" aria-label="Aviso de privacidade" hidden>
-  <p>Seus dados ficam só neste aparelho, guardados com criptografia. Sem anúncios e sem rastreamento.</p>
+  <p>Seus dados são guardados com criptografia. Sem anúncios e sem rastreamento.</p>
   <div><button class="btn btn-plain btn-sm" data-act="privacidade">Privacidade</button><button class="btn btn-brand btn-sm" id="noticeOk">Entendi</button></div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const plainSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const save=(k,v)=>secureSave(k,v);
+const save=(k,v)=>{secureSave(k,v);cloudOnSave(k,v)};
+/* Servidor (Supabase). A chave pública abaixo é feita para ficar no navegador; a segurança vem das regras do banco (RLS). */
+const SB_URL="https://qhwleyuvyuycxqjzwcts.supabase.co",SB_KEY="sb_publishable_NWfJyzvXZGc3y6gJ__So-g_nPDpIEUW",SB_PUB=SB_URL+"/storage/v1/object/public/publico/";
+const sb=(()=>{try{return window.supabase&&/^https?:$/.test(location.protocol)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null}catch(e){return null}})();
+let ME=null;
 const COLORS=["#0F766E","#B45309","#1D4ED8","#BE123C","#7C3AED","#C2410C","#15803D","#4338CA","#A16207","#0369A1"];
 const colorFor=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const initials=n=>String(n).replace(/^(Seu|Sr\.|Dona|Sra\.|Família)\s+/,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -1234,10 +1239,13 @@ const BASE_JOBS=RAW_JOBS.map((r,i)=>({id:"j"+i,t:r[0],c:r[1],a:r[2],city:r[3],s:
 const BASE_BICOS=RAW_BICOS.map((r,i)=>({id:"b"+i,t:r[0],cat:r[1],who:r[2],city:r[3],v:r[4],u:r[5],when:r[6]}));
 const BASE_WORKERS=RAW_WORKERS.map((r,i)=>({id:"w"+i,nome:r[0],sv:r[1],city:r[2],det:r[3],price:r[4]}));
 let posted=[],P=null,applied=new Set(),JOBS=[],BICOS=[],WORKERS=[];
+let CLOUD_VAGAS=[],CLOUD_WORKERS=[],LOCAL_SV=[];
 function buildData(servicos){
-  JOBS=[...posted.filter(p=>p.kind==="job"),...BASE_JOBS];
-  BICOS=[...posted.filter(p=>p.kind!=="job"),...BASE_BICOS];
-  WORKERS=[...servicos,...BASE_WORKERS];
+  if(servicos)LOCAL_SV=servicos;
+  const loc=posted.filter(p=>!p.real);
+  JOBS=[...loc.filter(p=>p.kind==="job"),...CLOUD_VAGAS.filter(p=>p.kind==="job"),...BASE_JOBS];
+  BICOS=[...loc.filter(p=>p.kind!=="job"),...CLOUD_VAGAS.filter(p=>p.kind!=="job"),...BASE_BICOS];
+  WORKERS=[...LOCAL_SV.filter(w=>!sb),...CLOUD_WORKERS,...BASE_WORKERS];
 }
 buildData([]);
 const S={view:"inicio",place:load("ej-local","norte"),q:"",area:"",type:"",sal:"",date:"",comp:"",match:false,limit:8,bq:"",bcat:"",seo:"cidade",pendingApply:null};
@@ -1401,7 +1409,7 @@ function openProfileForm(){
 function openMyData(){
   const c=P.consent?new Date(P.consent.em).toLocaleDateString("pt-BR"):"-";
   openSheet("Meus dados",`
-  <p class="lock">${I.lock}<span>Seus dados ficam guardados com criptografia, só neste aparelho. O contato aparece mascarado.</span></p>
+  <p class="lock">${I.lock}<span>Seus dados ficam guardados com criptografia. O contato aparece mascarado.</span></p>
   <dl class="facts">
     <div class="full"><dt>Nome</dt><dd>${esc(P.nome)}</dd></div>
     <div><dt>Cidade</dt><dd>${esc(P.cidade)}</dd></div><div><dt>Procura</dt><dd>${esc(P.tipo)}</dd></div>
@@ -1417,16 +1425,16 @@ function openMyData(){
 }
 function allMyData(){return JSON.stringify({perfil:P,empresa:C,candidaturas:[...applied],conversas:CONVS,servicos:WORKERS.filter(w=>w.mine),vagas_publicadas:posted,preferencias:{tema:load("ej-tema","light"),regiao:S.place}},null,2)}
 function openExport(){
-  openSheet("Copiar meus dados",`<p class="muted">Isto é tudo o que o site guardou sobre você neste aparelho.</p><textarea class="export" id="exTxt" readonly aria-label="Seus dados">${esc(allMyData())}</textarea>`,
+  openSheet("Copiar meus dados",`<p class="muted">Isto é tudo o que o site guardou sobre você.</p><textarea class="export" id="exTxt" readonly aria-label="Seus dados">${esc(allMyData())}</textarea>`,
   `<button class="btn btn-plain" data-act="perfil">Voltar</button><button class="btn btn-brand" id="exCopy">Copiar</button>`,()=>{
     $("#exCopy").onclick=()=>{const ta=$("#exTxt");const fb=()=>{ta.focus();ta.select();toast("Texto selecionado. Use Copiar do seu aparelho.")};
       try{navigator.clipboard.writeText(ta.value).then(()=>toast("Dados copiados."),fb)}catch(e){fb()}};
   });
 }
 function confirmDelete(){
-  openSheet("Apagar meus dados?",`<p>Isto apaga do aparelho seu perfil, contato, candidaturas, conversas, serviços e vagas que você publicou.</p><p><strong>Não dá para desfazer.</strong></p>`,
+  openSheet("Apagar meus dados?",`<p>Isto apaga sua conta e também seu perfil, contato, candidaturas, conversas, serviços e vagas que você publicou.</p><p><strong>Não dá para desfazer.</strong></p>`,
   `<button class="btn btn-plain" data-act="perfil">Cancelar</button><button class="btn btn-danger" id="delYes">Apagar tudo</button>`,()=>{
-    $("#delYes").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("ej-")&&k!=="ej-tema"&&k!=="ej-aviso").forEach(k=>localStorage.removeItem(k))}catch(e){}
+    $("#delYes").onclick=async()=>{if(sb&&ME&&!(await cloudDeleteAccount()))return;try{Object.keys(localStorage).filter(k=>k.startsWith("ej-")&&k!=="ej-tema"&&k!=="ej-aviso").forEach(k=>localStorage.removeItem(k))}catch(e){}
       P=null;C=null;P_LOCK=null;C_LOCK=null;ACC={};SESS={};applied=new Set();posted=[];SAVED=new Set();CONVS=seedConvs();JOBS=JOBS.filter(j=>!j.mine);BICOS=BICOS.filter(b=>!b.mine);WORKERS=WORKERS.filter(w=>!w.mine);
       closeSheet();renderAll();toast("Seus dados foram apagados.")};
   });
@@ -1443,7 +1451,7 @@ function openPolicy(){
   <h3>3. Para que usamos</h3><ul><li>Mostrar vagas e bicos perto de você.</li><li>Enviar suas candidaturas para as empresas.</li><li>Permitir conversas entre candidatos e contratantes.</li><li>Avisar sobre vagas novas, se você ativar o alerta.</li><li>Prevenir golpes e manter o site seguro.</li></ul>
   <h3>4. Bases legais</h3><p>Usamos seus dados com o seu consentimento (art. 7º, I), para procedimentos ligados a uma contratação que você pediu (art. 7º, V) e para cumprir obrigações legais (art. 7º, II).</p>
   <h3>5. Com quem compartilhamos</h3><p>Ao se candidatar, a empresa recebe nome, cidade, áreas e experiência. Telefone e e-mail só são enviados se você marcar essa opção no perfil. O bairro nunca é mostrado. Não vendemos nem alugamos seus dados. Pagamentos de planos e anúncios são feitos por empresa de pagamento parceira; não guardamos dados de cartão.</p>
-  <h3>6. Armazenamento e segurança</h3><p>Seus dados e conversas são guardados com criptografia AES de 256 bits. Nesta versão de teste, tudo fica só no seu aparelho e nada é enviado para servidor.</p>
+  <h3>6. Armazenamento e segurança</h3><p>Seus dados e conversas são guardados com criptografia AES de 256 bits. Ficam em servidor no Brasil, com acesso protegido: cada pessoa só vê o que é dela, e senhas nunca são guardadas em texto.</p>
   <h3>7. Por quanto tempo guardamos</h3><p>Enquanto sua conta estiver ativa. Contas sem uso por 24 meses podem ser apagadas. Você pode apagar tudo quando quiser.</p>
   <h3>8. Seus direitos</h3><p>Você pode confirmar se tratamos seus dados, ver, corrigir, copiar, apagar e retirar o consentimento a qualquer momento (art. 18). Quase tudo pode ser feito em Meu perfil.</p>
   <h3>9. Cookies e rastreamento</h3><p>Não usamos anúncios, cookies de terceiros nem ferramentas de rastreamento. Guardamos apenas o necessário para o site funcionar, como sua região e o tema escolhido.</p>
@@ -1595,9 +1603,9 @@ function jobList(){
 function jobCard(j){
   const done=applied.has(j.id),sv=SAVED.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}${j.mine?"":'<span class="ex">exemplo</span>'}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}${j.mine||j.real?"":'<span class="ex">exemplo</span>'}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
     <ul class="meta"><li class="money">${I.money}${esc(j.s)}</li><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}${esc(j.k)}</li><li>${I.cal}${pubTxt(j.d||0).replace("Publicada ","")}</li></ul>
-    <p class="desc">${esc(DESC[j.a]||"")}</p>
+    <p class="desc">${esc(j.desc||DESC[j.a]||"")}</p>
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
   </article>`;
 }
@@ -1617,13 +1625,14 @@ function openJob(id){
   const j=JOBS.find(x=>x.id===id);if(!j)return;const done=applied.has(id);
   openSheet(j.t,`<div class="sh-co"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><strong>${esc(j.c)}</strong><p class="muted">${cityLabel(j.city)} · ${pubTxt(j.d||0)}</p></div></div>
   <dl class="facts"><div class="full"><dt>Salário</dt><dd class="sal">${esc(j.s)}</dd></div><div><dt>Contrato</dt><dd>${esc(j.k)}</dd></div><div><dt>Área</dt><dd>${esc(j.a)}</dd></div><div><dt>Modalidade</dt><dd>Presencial</dd></div><div><dt>Local</dt><dd>${esc(j.city)}</dd></div></dl>
-  <p class="sh-desc">${esc(DESC[j.a]||"")}</p>
+  <p class="sh-desc">${esc(j.desc||DESC[j.a]||"")}</p>
   <p class="lock">${I.lock}<span>Ao se candidatar, a empresa vê seu nome, cidade, áreas e experiência. ${P&&P.share?"Você permitiu mostrar telefone e e-mail.":"Telefone, e-mail e bairro continuam protegidos."}</span></p>`,
-  `<button class="btn btn-ghost" data-chat="job:${id}">Conversar</button>${j.mine?"":`<button class="btn btn-accent" data-apply="${id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}`);
+  `${j.mine?"":`<button class="btn btn-ghost" data-chat="job:${id}">Conversar</button>`}${j.mine?"":`<button class="btn btn-accent" data-apply="${id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}`);
 }
 function applyJob(id){
   if(!gate("cand","se candidatar às vagas")){S.pendingApply=id;return}
   const j=JOBS.find(x=>x.id===id);if(!j||applied.has(id))return;
+  if(j.real)return cloudApply(j);
   applied.add(id);save("ej-candidaturas",[...applied]);closeSheet();
   const c=getConv("job:"+id);
   c.msgs.push({f:"sys",x:`Você se candidatou à vaga de ${j.t}`});
@@ -1641,7 +1650,7 @@ function renderBicos(){
   const list=BICOS.filter(b=>inPlace(b.city)&&(!S.bcat||b.cat===S.bcat)&&(!S.bq||matches(S.bq,`${b.t} ${b.cat} ${b.who} ${b.city}`))).sort(byDist);
   $("#bicoCount").innerHTML=`${list.length} ${list.length===1?"bico":"bicos"}${S.bcat?` de ${esc(S.bcat)}`:""}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · pagamento por hora, dia ou serviço</small>`;
   $("#bicos").innerHTML=list.length?list.map(b=>`<article class="jcard${b.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}${b.mine?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}${b.mine||b.real?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
     <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
     <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
   </article>`).join(""):emptyHTML("Nenhum bico com esse filtro");
@@ -1666,6 +1675,7 @@ function openService(){
     $("#svForm").onsubmit=e=>{e.preventDefault();const err=$("#svErr"),fail=m=>{err.textContent=m;err.hidden=false};
       const nome=$("#sv-nome").value.trim(),val=$("#sv-valor").value.trim().replace(/^R\$\s*/,"");
       if(nome.length<2)return fail("Escreva seu nome.");if(!val)return fail("Informe quanto você cobra.");if(!$("#sv-lgpd").checked)return fail("Aceite a Política de Privacidade para continuar.");
+      if(sb&&ME)return cloudService({nome,sv:$("#sv-cat").value,city:$("#sv-cidade").value,price:`R$ ${val} por ${$("#sv-unid").value}`});
       WORKERS.unshift({id:"ws"+Date.now(),nome,sv:$("#sv-cat").value,city:$("#sv-cidade").value,det:"",price:`R$ ${val} por ${$("#sv-unid").value}`,mine:true});
       save("ej-servicos",WORKERS.filter(x=>x.mine));closeSheet();renderWorkers();toast("Pronto! Você aparece para os contratantes da região.")};
   });
@@ -1708,7 +1718,8 @@ function openPublish(){
       if(tipo==="job")item={kind:"job",id:"pj"+now,t:cargo,c:nome,a:$("#pj-area").value,city,s:/^R\$/.test(val)?val:"R$ "+val,k:q||"CLT",n:true,d:0,mine:true,logo:C&&C.nome===nome?safeImg(C.logo):"",destAte,ate};
       else item={kind:"bico",id:"pb"+now,t:cargo,cat:$("#pj-area").value,who:nome,city,v:val.replace(/^R\$\s*/,""),u:"diária",when:q||"A combinar",mine:true,destAte,ate};
       const quote=pubQuote(tipo,dest);
-      const finish=()=>{
+      const finish=async()=>{
+        if(sb&&ME&&!(await cloudPublish(item)))return;
         if(tipo==="job")JOBS.unshift(item);else BICOS.unshift(item);
         posted.unshift(item);save("ej-publicadas",posted);
         if(quote.empPlan){const u=C.uso&&C.uso.mes===mesAtual()?C.uso:{mes:mesAtual(),pub:0,dest:0};u.pub++;if(dest)u.dest++;C.uso=u;save("ej-empresa",C)}
@@ -1722,22 +1733,22 @@ function openPublish(){
 function renderPosted(){
   $("#posted").innerHTML=posted.length?posted.map(p=>`<article class="jcard mine"><div class="jc-top"><div class="mn"><h3>${esc(p.t)} ${isDest(p)?'<span class="pill dest">★ Destaque</span>':""}</h3><p class="co">${esc(p.kind==="job"?p.c:p.who)}</p></div><span class="pill">${p.kind==="job"?"Emprego fixo":"Bico"}</span></div>
     <ul class="meta"><li>${I.pin}${cityLabel(p.city)}</li><li>${I.money}<span class="sal">${esc(p.kind==="job"?p.s:`R$ ${p.v} por ${p.u}`)}</span></li>${p.ate?`<li>${I.cal}No ar até ${new Date(p.ate).toLocaleDateString("pt-BR")}</li>`:""}${isDest(p)?`<li>★ Destaque até ${new Date(p.destAte).toLocaleDateString("pt-BR")}</li>`:""}</ul>
-    <div class="jc-acts"><button class="btn btn-ghost" ${p.kind==="job"?`data-job="${p.id}"`:`data-bico="${p.id}"`}>Ver anúncio</button>${isDest(p)?"":`<button class="btn btn-accent" data-boost="${p.id}">★ Destacar</button>`}<button class="btn btn-plain" data-unpost="${p.id}" style="color:var(--danger)">Remover</button></div></article>`).join("")
+    <div class="jc-acts"><button class="btn btn-ghost" ${p.kind==="job"?`data-job="${p.id}"`:`data-bico="${p.id}"`}>Ver anúncio</button>${p.real?`<button class="btn btn-brand" data-apps="${p.id}">Candidatos${APPS[p.id]?` (${APPS[p.id].length})`:""}</button>`:""}${isDest(p)?"":`<button class="btn btn-accent" data-boost="${p.id}">★ Destacar</button>`}<button class="btn btn-plain" data-unpost="${p.id}" style="color:var(--danger)">Remover</button></div></article>`).join("")
     :`<div class="empty">Você ainda não anunciou nenhuma vaga. <button class="link" data-act="publicar">Anunciar a primeira</button></div>`;
 }
-$("#posted").addEventListener("click",e=>{const bo=e.target.closest("[data-boost]");if(bo){boostPosted(bo.dataset.boost);return}const b=e.target.closest("[data-unpost]");if(!b)return;const id=b.dataset.unpost;posted=posted.filter(p=>p.id!==id);JOBS=JOBS.filter(j=>j.id!==id);BICOS=BICOS.filter(x=>x.id!==id);save("ej-publicadas",posted);renderAll();toast("Vaga removida.")});
+$("#posted").addEventListener("click",e=>{const bo=e.target.closest("[data-boost]");if(bo){boostPosted(bo.dataset.boost);return}const ac=e.target.closest("[data-apps]");if(ac){openApps(ac.dataset.apps);return}const b=e.target.closest("[data-unpost]");if(!b)return;const id=b.dataset.unpost;if(posted.find(p=>p.id===id)?.real){cloudUnpost(id);return}posted=posted.filter(p=>p.id!==id);JOBS=JOBS.filter(j=>j.id!==id);BICOS=BICOS.filter(x=>x.id!==id);save("ej-publicadas",posted);renderAll();toast("Vaga removida.")});
 function renderWorkers(){
   const myPlan=planOn(P),rank={prioridade:2,destaque:1};
   const list=[...(P?[{id:"me",nome:P.nome,sv:P.areas.join(", "),city:P.cidade,price:P.exp,me:true,plan:myPlan}]:[]),...WORKERS].filter(w=>inPlace(w.city)).sort((a,b)=>(rank[b.plan]||0)-(rank[a.plan]||0)||byDist(a,b));
   $("#workersCount").textContent=`(${list.length})`;
-  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.plan?`<span class="pill dest">★ ${w.plan==="prioridade"?"Prioridade":"Destaque"}</span> `:""}${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':'<span class="ex">exemplo</span>'}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
+  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.plan?`<span class="pill dest">★ ${w.plan==="prioridade"?"Prioridade":"Destaque"}</span> `:""}${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':w.real?"":'<span class="ex">exemplo</span>'}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
 }
 
 /* Chat */
 const seedConvs=()=>({});
 let CONVS=seedConvs();
 let current=null;
-const saveChat=()=>{Object.values(CONVS).forEach(c=>{if(c.msgs.length!==c.seen){c.seen=c.msgs.length;c.last=Date.now()}});save("ej-chat",CONVS)};
+const saveChat=()=>{Object.values(CONVS).forEach(c=>{if(!c.real&&c.msgs.length!==c.seen){c.seen=c.msgs.length;c.last=Date.now()}if(c.real&&!c.unread)markRead(c)});save("ej-chat",Object.fromEntries(Object.entries(CONVS).filter(([k,c])=>!c.real)))};
 function getConv(key){
   if(CONVS[key])return CONVS[key];
   const [kind,id]=key.split(":");let c;
@@ -1774,21 +1785,23 @@ function renderThread(){
   $("#chMsgs").scrollTop=$("#chMsgs").scrollHeight;
 }
 function refreshChat(){if(!$("#chatOv").hidden){if(current){CONVS[current].unread=0;saveChat();renderThread()}else renderList()}renderBadges()}
-const QUICK=["Ainda está disponível?","Qual o valor?","Qual o endereço?","Posso começar amanhã"],QUICK_W=["Quanto você cobra?","Pode vir amanhã?"];
+const QUICK_E=["Pode vir para uma entrevista?","Qual horário você tem livre?","Obrigado pelo interesse!"],QUICK=["Ainda está disponível?","Qual o valor?","Qual o endereço?","Posso começar amanhã"],QUICK_W=["Quanto você cobra?","Pode vir amanhã?"];
 function openInbox(){if(anyLocked()){LT=ACC.cand?"cand":"emp";loginMsg="Entre na sua conta para ver suas mensagens.";go("entrar");return}current=null;$("#chatOv").hidden=false;lockScroll();$("#chList").hidden=false;$("#chThread").hidden=true;$("#chBack").hidden=true;$("#chAv").hidden=true;$("#chTitle").textContent="Mensagens";$("#chSub").textContent=`${Object.keys(CONVS).length} conversas`;renderList()}
 function openChat(key){
-  const kind=key.split(":")[0];
-  if(!gate(kind==="worker"?"emp":"cand",kind==="worker"?"chamar pessoas no chat":"conversar com contratantes")){if(!$("#chatOv").hidden)closeChat();return}
+  const kind=key.split(":")[0],it=realItem(key);
+  if(it){if(gate(kind==="worker"?"emp":"cand",kind==="worker"?"chamar pessoas no chat":"conversar com contratantes"))cloudOpenConv(it,kind);else if(!$("#chatOv").hidden)closeChat();return}
+  if(kind!=="c"&&!gate(kind==="worker"?"emp":"cand",kind==="worker"?"chamar pessoas no chat":"conversar com contratantes")){if(!$("#chatOv").hidden)closeChat();return}
   const c=getConv(key);current=key;c.unread=0;saveChat();
   $("#chatOv").hidden=false;lockScroll();$("#chList").hidden=true;$("#chThread").hidden=false;$("#chBack").hidden=false;
   const av=$("#chAv");av.hidden=false;av.textContent=initials(c.name);av.style.background=colorFor(c.name);
-  $("#chTitle").textContent=c.name;$("#chSub").textContent="● online";$("#chAbout").textContent=`Sobre: ${c.about} · demonstração com respostas automáticas`;
-  $("#chQuick").innerHTML=(c.worker?QUICK_W:QUICK).map(q=>`<button type="button">${q}</button>`).join("");
+  $("#chTitle").textContent=c.name;$("#chSub").textContent=c.real?"Conversa protegida":"● online";$("#chAbout").textContent=c.real?`Sobre: ${c.about}`:`Sobre: ${c.about} · demonstração com respostas automáticas`;
+  $("#chQuick").innerHTML=(c.real&&ME&&tipoOf(ME)==="emp"?QUICK_E:c.worker?QUICK_W:QUICK).map(q=>`<button type="button">${q}</button>`).join("");
   renderThread();renderBadges();if(matchMedia("(hover:hover)").matches)$("#chText").focus();
 }
 function closeChat(){$("#chatOv").hidden=true;current=null;lockScroll();renderBadges()}
 function sendMsg(text){
   text=text.trim();if(!text||!current)return;const key=current,c=CONVS[key];
+  if(c.real)return cloudSend(c,text);
   c.msgs.push({f:"out",x:text,ts:hhmm()});
   if(SENSITIVE.test(text)&&!c.warned){c.warned=true;c.msgs.push({f:"sys",x:"Dica de segurança: só envie telefone, e-mail ou endereço quando tiver certeza da vaga"})}
   c.typing=true;saveChat();renderThread();
@@ -1811,7 +1824,7 @@ const BENEF=["Vale-transporte","Vale-alimentação","Vale-refeição","Refeiçã
 const PORTE=["MEI","Pequena (até 9 pessoas)","Média (10 a 99)","Grande (100 ou mais)"];
 const QTD=["1 pessoa","2 a 5 pessoas","6 a 10 pessoas","Mais de 10"];
 const PRAZO=["Imediato","Este mês","Próximos 3 meses","Sem pressa"];
-const safeImg=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)?s:"";
+const safeImg=s=>typeof s==="string"&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)||(s.startsWith(SB_PUB)&&/^[A-Za-z0-9:/._?=&-]+$/.test(s)))?s:"";
 const fmtPhone=t=>{const d=digits(t);if(d.length===11)return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;if(d.length===10)return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;return t||""};
 const avatarHTML=(img,name)=>safeImg(img)?`<img src="${safeImg(img)}" alt="">`:esc(initials(name||"?"));
 function readImage(file,max,q=.82){return new Promise((res,rej)=>{
@@ -1915,7 +1928,7 @@ function renderCv(){
     <div class="thumbs" id="cartaList"></div>
     <label class="upl-btn" id="cartaAddLbl">${CAM}<span>Adicionar carta</span><input type="file" accept="image/*" id="cvCarta" aria-label="Escolher foto da carta"></label>`)
   +secHTML("cv-obs",7,"Observações","Algo a mais que a empresa deve saber.",taHTML("cv-obs-t","Observações","Ex.: Tenho moto própria. Posso começar imediatamente.",o.obs,400))
-  +accessHTML("cv",8,ACC.cand,o.email||fmtPhone(o.tel))
+  +accessHTML("cv",8,ACC.cand,o.email||"")
   +secHTML("cv-priv",9,"Privacidade","",`
     <label class="check"><input type="checkbox" id="cv-share" ${o.share?"checked":""}><span>Mostrar meu telefone e e-mail para as empresas em que eu me candidatar</span></label>
     <label class="check"><input type="checkbox" id="cv-lgpd" ${o.consent?"checked":""}><span>Li e aceito a <button type="button" class="link" data-act="privacidade">Política de Privacidade</button> e autorizo o uso dos meus dados para buscar trabalho. *</span></label>
@@ -2022,7 +2035,7 @@ function renderCo(){
     <div class="thumbs" id="fotoList"></div>
     <label class="upl-btn" id="fotoAddLbl">${CAM}<span>Adicionar foto</span><input type="file" accept="image/*" id="coFoto" aria-label="Escolher foto do local"></label>`)
   +secHTML("co-obs",6,"Observações","",taHTML("co-obs-t","Observações","Ex.: Damos preferência a quem mora perto. Temos vaga de estacionamento para moto.",o.obs,400))
-  +accessHTML("co",7,ACC.emp,o.email||fmtPhone(o.tel))
+  +accessHTML("co",7,ACC.emp,o.email||"")
   +secHTML("co-priv",8,"Termos","",`
     <label class="check"><input type="checkbox" id="co-lgpd" ${o.consent?"checked":""}><span>Declaro que as informações são verdadeiras e aceito os <button type="button" class="link" data-act="termos">Termos de uso</button> e a <button type="button" class="link" data-act="privacidade">Política de Privacidade</button>. *</span></label>
     <p class="err" id="coErr" hidden></p>`);
@@ -2156,7 +2169,7 @@ $("#plans").addEventListener("click",e=>{
 function boostPosted(id){
   const p=posted.find(x=>x.id===id);if(!p)return;
   const q=pubQuote(p.kind==="job"?"job":"bico",true),line=q.lines[1];
-  const apply=()=>{p.destAte=new Date(Date.now()+7*864e5).toISOString();const live=(p.kind==="job"?JOBS:BICOS).find(x=>x.id===id);if(live)live.destAte=p.destAte;
+  const apply=()=>{p.destAte=new Date(Date.now()+7*864e5).toISOString();if(p.real&&sb)sb.from("vagas").update({destaque_ate:p.destAte}).eq("id",id).then(({error})=>{if(error)toast("Não foi possível salvar o destaque no servidor.")});const live=(p.kind==="job"?JOBS:BICOS).find(x=>x.id===id);if(live)live.destAte=p.destAte;
     if(planOn(C)==="empresa"&&!line[1]){const u=C.uso&&C.uso.mes===mesAtual()?C.uso:{mes:mesAtual(),pub:0,dest:0};u.dest++;C.uso=u;save("ej-empresa",C)}
     save("ej-publicadas",posted);renderAll();toast("Destaque ativado por 7 dias.")};
   line[1]?openCheckout("Destacar anúncio",[line],apply):apply();
@@ -2182,10 +2195,10 @@ async function hashPw(pw,saltB64){
   return {salt:toB64(salt),hash:toB64(bits)};
 }
 const accessHTML=(p,n,acc,def)=>secHTML(`${p}-acesso`,n,"Acesso à conta",acc?"Sua senha já está criada. Preencha só se quiser trocar.":"Crie uma senha para entrar na sua conta depois. Obrigatório.",`
-  <label class="fld"><span>E-mail ou telefone para entrar *</span><input id="${p}-login" autocomplete="username" value="${esc(acc?acc.show||"":def||"")}"></label>
+  <label class="fld"><span>E-mail para entrar *</span><input id="${p}-login" autocomplete="username" value="${esc(acc?acc.show||"":def||"")}"></label>
   <div class="grid2"><label class="fld"><span>${acc?"Nova senha":"Senha *"}</span><span class="pw"><input id="${p}-pw" type="password" autocomplete="new-password" placeholder="Mínimo 8, com letras e números"><button type="button" class="pw-eye" data-eye="${p}-pw" aria-label="Mostrar senha">${EYE}</button></span></label><label class="fld"><span>Confirmar senha</span><input id="${p}-pw2" type="password" autocomplete="new-password"></label></div>
   <small class="muted">A senha é guardada só de forma embaralhada (hash), nunca em texto.</small>`);
-async function applyAccess(t,p){
+async function applyAccessLocal(t,p){
   const raw=($("#"+p+"-login")?.value||"").trim(),login=normLogin(raw),pw=$("#"+p+"-pw")?.value||"",pw2=$("#"+p+"-pw2")?.value||"";
   if(!validLogin(login))return "Informe um e-mail ou telefone válido para entrar na conta.";
   if(!ACC[t]&&!pw)return "Crie uma senha para sua conta.";
@@ -2207,7 +2220,7 @@ function renderLogin(){
 }
 $$("[data-lt]").forEach(b=>b.onclick=()=>{LT=b.dataset.lt;loginMsg="";renderLogin()});
 $("#loginForm").onsubmit=async e=>{
-  e.preventDefault();const err=$("#lgErr"),fail=m=>{err.textContent=m;err.hidden=false};
+  e.preventDefault();if(sb)return cloudLogin();const err=$("#lgErr"),fail=m=>{err.textContent=m;err.hidden=false};
   if(Date.now()<lgUntil)return fail(`Muitas tentativas. Aguarde ${Math.ceil((lgUntil-Date.now())/1000)} segundos.`);
   const id=normLogin($("#lg-id").value),pw=$("#lg-pw").value;
   if(!id||!pw)return fail("Preencha e-mail ou telefone e senha.");
@@ -2223,13 +2236,14 @@ $("#loginForm").onsubmit=async e=>{
   go(LT==="cand"?"perfil":"contratante");
 };
 function logout(t){
+  if(sb&&ME){sb.auth.signOut().catch(()=>{});cloudClear()}
   SESS[t]=false;plainSave("ej-sessao",SESS);
   if(t==="cand"){P_LOCK=P;P=null}else{C_LOCK=C;C=null}
   closeSheet();renderAll();go("inicio");toast("Você saiu da conta.");
 }
 $("#cvLogout").onclick=()=>logout("cand");
 $("#coLogout").onclick=()=>logout("emp");
-$("#lgForgot").onclick=()=>openSheet("Esqueci minha senha",`<p class="sh-desc">Nesta versão de teste, a conta fica guardada só neste aparelho e ainda não conseguimos enviar e-mail para trocar a senha.</p><p class="sh-desc">Se você esqueceu a senha, pode apagar os dados deste aparelho e criar um perfil novo.</p>`,`<button class="btn btn-plain" id="fgBack">Voltar</button><button class="btn btn-danger" id="fgDel">Apagar dados deste aparelho</button>`,()=>{$("#fgBack").onclick=closeSheet;$("#fgDel").onclick=confirmDelete});
+$("#lgForgot").onclick=()=>sb?cloudForgot():openSheet("Esqueci minha senha",`<p class="sh-desc">Nesta versão de teste, a conta fica guardada só neste aparelho e ainda não conseguimos enviar e-mail para trocar a senha.</p><p class="sh-desc">Se você esqueceu a senha, pode apagar os dados deste aparelho e criar um perfil novo.</p>`,`<button class="btn btn-plain" id="fgBack">Voltar</button><button class="btn btn-danger" id="fgDel">Apagar dados deste aparelho</button>`,()=>{$("#fgBack").onclick=closeSheet;$("#fgDel").onclick=confirmDelete});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-eye]");if(!b)return;const i=document.getElementById(b.dataset.eye);if(!i)return;const show=i.type==="password";i.type=show?"text":"password";b.setAttribute("aria-label",show?"Esconder senha":"Mostrar senha")});
 
 function cvMissing(o){
@@ -2306,12 +2320,331 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#sheet
 if(!load("ej-aviso",false)){$("#notice").hidden=false;document.body.classList.add("has-notice")}
 $("#noticeOk").onclick=()=>{save("ej-aviso",true);$("#notice").hidden=true;document.body.classList.remove("has-notice")};
 
+/* ---------- Servidor: contas, perfis, vagas, candidaturas e chat ---------- */
+let APPS={},LIDAS=load("ej-lidas",{}),RT=null,LOGOS={},pushT={},pushP=Promise.resolve();
+const tipoOf=u=>u?.user_metadata?.tipo==="emp"?"emp":"cand";
+const tipoTxt=t=>t==="emp"?"empresa":"candidato";
+const isUuid=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s));
+function authErr(e){const m=String(e?.message||e||"");
+  if(/already registered|already exists/i.test(m))return "Este e-mail já tem conta. Use Entrar.";
+  if(/rate limit|too many|security purposes/i.test(m))return "Muitas tentativas agora. Aguarde alguns minutos e tente de novo.";
+  if(/not confirmed/i.test(m))return "Confirme seu e-mail pelo link que enviamos antes de entrar. Olhe também o spam.";
+  if(/invalid login|invalid credentials/i.test(m))return "E-mail ou senha incorretos.";
+  if(/password/i.test(m))return "Senha fraca. Use pelo menos 8 caracteres, com letras e números.";
+  if(/fetch|network|failed/i.test(m))return "Sem conexão com o servidor. Verifique a internet.";
+  return "Não foi possível concluir agora. Tente de novo.";}
+const pwErr=(pw,pw2)=>pw.length<8||!/[a-zA-Z]/.test(pw)||!/\d/.test(pw)?"A senha precisa ter pelo menos 8 caracteres, com letras e números.":pw!==pw2?"As senhas não conferem.":"";
+const clearPw=p=>{const a=$("#"+p+"-pw"),b=$("#"+p+"-pw2");if(a)a.value="";if(b)b.value=""};
+const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+
+/* Conta */
+async function applyAccess(t,p){
+  if(!sb)return applyAccessLocal(t,p);
+  const raw=($("#"+p+"-login")?.value||"").trim(),email=raw.toLowerCase(),pw=$("#"+p+"-pw")?.value||"",pw2=$("#"+p+"-pw2")?.value||"";
+  if(!validEmail(email))return "Informe um e-mail válido para entrar na conta.";
+  if(pw){const pe=pwErr(pw,pw2);if(pe)return pe}
+  if(ME){
+    if(tipoOf(ME)!==t)return `Você está conectado na conta de ${tipoTxt(tipoOf(ME))}. Saia dela para criar a conta de ${tipoTxt(t)} com outro e-mail.`;
+    const upd={};if(pw)upd.password=pw;if(email!==ME.email)upd.email=email;
+    if(Object.keys(upd).length){const{error}=await sb.auth.updateUser(upd);if(error)return authErr(error);if(upd.email)toast("Enviamos um link para o novo e-mail. Abra para confirmar a troca.")}
+  }else{
+    if(!pw)return "Crie uma senha para sua conta.";
+    const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{tipo:t},emailRedirectTo:location.origin+"/"}});
+    if(error)return authErr(error);
+    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return "Este e-mail já tem conta. Use Entrar.";
+    if(!data.session){
+      ACC[t]={login:email,show:raw,cloud:true};plainSave("ej-acesso",ACC);SESS[t]=false;plainSave("ej-sessao",SESS);clearPw(p);
+      setTimeout(()=>openSheet("Confirme seu e-mail",`<p class="sh-desc">Enviamos um link para <b>${esc(email)}</b>. Abra o link para ativar a conta. Depois é só entrar com seu e-mail e senha.</p><p class="muted">Não chegou? Olhe a caixa de spam.</p>`,`<button class="btn btn-brand" data-go="entrar">Ir para Entrar</button>`),300);
+      return "";
+    }
+    ME=data.user;setTimeout(()=>cloudSession(data.user,{keepProfile:true}),0);
+  }
+  ACC[t]={login:email,show:raw,cloud:true};plainSave("ej-acesso",ACC);
+  SESS[t]=true;plainSave("ej-sessao",SESS);clearPw(p);
+  return "";
+}
+async function cloudSession(user,opts={}){
+  ME=user;const t=tipoOf(user),o=t==="cand"?"emp":"cand";
+  ACC[t]={...(ACC[t]||{}),login:user.email,show:ACC[t]?.show||user.email,cloud:true};plainSave("ej-acesso",ACC);
+  if(SESS[o]){SESS[o]=false;if(o==="cand"&&P){P_LOCK=P;P=null}if(o==="emp"&&C){C_LOCK=C;C=null}}
+  SESS[t]=true;plainSave("ej-sessao",SESS);
+  try{
+    if(!opts.keepProfile){
+      const{data}=await sb.from(t==="cand"?"candidatos":"empresas").select("dados").eq("user_id",user.id).maybeSingle();
+      const own=x=>x&&(!x._uid||x._uid===user.id)?x:null;
+      if(t==="cand"){const loc=own(P)||own(P_LOCK);P_LOCK=null;if(data?.dados){P=data.dados;secureSave("ej-perfil",P)}else{P=loc;if(P)queuePush("cand")}}
+      else{const loc=own(C)||own(C_LOCK);C_LOCK=null;if(data?.dados){C=data.dados;secureSave("ej-empresa",C)}else{C=loc;if(C)queuePush("emp")}}
+    }
+    await cloudLoadMine();
+  }catch(e){console.warn(e)}
+  renderAll();
+  if(!opts.keepProfile){if(S.view==="perfil")renderCv();if(S.view==="empresa")renderCo()}
+  startRealtime();
+}
+function cloudClear(){
+  ME=null;if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}
+  Object.keys(CONVS).forEach(k=>{if(CONVS[k].real)delete CONVS[k]});
+  posted=posted.filter(p=>!p.real);APPS={};CLOUD_WORKERS=[];CLOUD_VAGAS.forEach(v=>v.mine=false);
+  applied=new Set([...applied].filter(id=>!isUuid(id)));
+  buildData();
+}
+async function cloudLogin(){
+  const err=$("#lgErr"),fail=m=>{err.textContent=m;err.hidden=false};
+  if(Date.now()<lgUntil)return fail(`Muitas tentativas. Aguarde ${Math.ceil((lgUntil-Date.now())/1000)} segundos.`);
+  const email=$("#lg-id").value.trim().toLowerCase(),pw=$("#lg-pw").value;
+  if(!validEmail(email)||!pw)return fail("Preencha seu e-mail e a senha.");
+  $("#lgBtn").disabled=true;
+  const{data,error}=await sb.auth.signInWithPassword({email,password:pw});
+  $("#lgBtn").disabled=false;
+  if(error){lgFails++;if(lgFails>=5){lgUntil=Date.now()+30000;lgFails=0}return fail(authErr(error))}
+  lgFails=0;$("#lg-pw").value="";loginMsg="";err.hidden=true;
+  if(ME&&ME.id!==data.user.id)cloudClear();
+  const t=tipoOf(data.user);
+  await cloudSession(data.user);
+  const nm=t==="cand"?P?.nome?.split(" ")[0]:C?.nome;
+  toast(`${t!==LT?`Esta é uma conta de ${tipoTxt(t)}. `:""}Bem-vindo(a) de volta${nm?", "+nm:""}!`);
+  LT=t;go(t==="cand"?"perfil":"contratante");
+}
+function cloudForgot(){
+  openSheet("Esqueci minha senha",`<p class="sh-desc">Digite o e-mail da sua conta. Vamos enviar um link para você criar uma senha nova.</p><form class="form" id="fgForm" novalidate><label class="fld"><span>E-mail</span><input id="fg-email" type="email" autocomplete="email" value="${esc($("#lg-id").value.trim())}"></label><p class="err" id="fgErr" hidden></p></form>`,
+  `<button class="btn btn-brand" type="submit" form="fgForm" id="fgBtn">Enviar link</button>`,()=>{
+    $("#fgForm").onsubmit=async e=>{e.preventDefault();const em=$("#fg-email").value.trim().toLowerCase(),err=$("#fgErr");
+      if(!validEmail(em)){err.textContent="Informe um e-mail válido.";err.hidden=false;return}
+      $("#fgBtn").disabled=true;const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/"});$("#fgBtn").disabled=false;
+      if(error){err.textContent=authErr(error);err.hidden=false;return}
+      closeSheet();toast("Se o e-mail tiver conta, o link chega em instantes. Olhe também o spam.")};
+  });
+}
+function openNewPw(){
+  openSheet("Criar nova senha",`<form class="form" id="npForm" novalidate><label class="fld"><span>Nova senha</span><input id="np-pw" type="password" autocomplete="new-password" placeholder="Mínimo 8, com letras e números"></label><label class="fld"><span>Confirmar senha</span><input id="np-pw2" type="password" autocomplete="new-password"></label><p class="err" id="npErr" hidden></p></form>`,
+  `<button class="btn btn-brand" type="submit" form="npForm">Salvar senha</button>`,()=>{
+    $("#npForm").onsubmit=async e=>{e.preventDefault();const pw=$("#np-pw").value,err=$("#npErr"),pe=pwErr(pw,$("#np-pw2").value);
+      if(pe){err.textContent=pe;err.hidden=false;return}
+      const{error}=await sb.auth.updateUser({password:pw});if(error){err.textContent=authErr(error);err.hidden=false;return}
+      closeSheet();toast("Senha alterada. Você já está conectado.")};
+  });
+}
+async function cloudDeleteAccount(){
+  const uid=ME.id;
+  try{await sb.storage.from("publico").remove([`${uid}/foto.jpg`,`${uid}/logo.jpg`])}catch(e){}
+  const{error}=await sb.rpc("apagar_minha_conta");
+  if(error){toast("Não foi possível apagar a conta agora. Tente de novo.");return false}
+  try{await sb.auth.signOut({scope:"local"})}catch(e){}
+  CLOUD_VAGAS=CLOUD_VAGAS.filter(v=>v.empresa_id!==uid);cloudClear();
+  return true;
+}
+
+/* Perfis */
+function cloudOnSave(k,v){
+  if(!sb||!ME||!v)return;const t=tipoOf(ME);
+  if(k==="ej-perfil"&&t==="cand")queuePush("cand");
+  if(k==="ej-empresa"&&t==="emp")queuePush("emp");
+}
+function queuePush(t){clearTimeout(pushT[t]);pushT[t]=setTimeout(()=>{pushT[t]=0;pushP=pushP.then(()=>pushProfile(t)).catch(()=>{})},400)}
+async function flushPush(){for(const t in pushT){if(pushT[t]){clearTimeout(pushT[t]);pushT[t]=0;pushP=pushP.then(()=>pushProfile(t)).catch(()=>{})}}await pushP}
+async function upImg(o,name,dataUrl){
+  const sig=dataUrl.length+":"+dataUrl.slice(-40);
+  if(o["_"+name+"Sig"]===sig&&o["_"+name+"Url"])return o["_"+name+"Url"];
+  const b64=dataUrl.split(",")[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const type=dataUrl.slice(5,dataUrl.indexOf(";")),path=`${ME.id}/${name}.jpg`;
+  const{error}=await sb.storage.from("publico").upload(path,new Blob([u],{type}),{upsert:true,contentType:type,cacheControl:"3600"});
+  if(error){console.warn(error);return null}
+  const url=SB_PUB+path+"?v="+Date.now();o["_"+name+"Sig"]=sig;o["_"+name+"Url"]=url;return url;
+}
+async function pushProfile(t){
+  if(!ME||tipoOf(ME)!==t)return;const o=t==="cand"?P:C;if(!o)return;o._uid=ME.id;
+  const img=t==="cand"?o.foto:o.logo,url=safeImg(img)?(img.startsWith(SB_PUB)?img:await upImg(o,t==="cand"?"foto":"logo",img)):null;
+  const now=new Date().toISOString(),plano=o.plano&&new Date(o.plano.ate)>new Date()?o.plano:null;
+  const row=t==="cand"?{user_id:ME.id,nome:o.nome||"",cidade:o.cidade||"",bairro:o.bairro||null,telefone:o.tel||null,email:o.email||null,instagram:o.insta||null,
+    nascimento:/^\d{4}-\d{2}-\d{2}$/.test(o.nasc||"")?o.nasc:null,cargo:o.cargo||null,tipo_busca:o.tipo||"Os dois",areas:o.areas||[],resumo:o.resumo||null,metas:o.metas||null,
+    experiencia_nivel:o.exp||null,experiencias:o.experiencias||[],escolaridade:o.escol||null,cursos:o.cursos||[],habilidades:o.habilidades||[],idiomas:o.idiomas||null,
+    cnh:o.cnh||[],disponibilidade:o.disp||[],pretensao:o.pret||null,observacoes:o.obs||null,foto_path:url,compartilhar_contato:!!o.share,
+    plano:plano?.id||null,plano_ate:plano?.ate||null,dados:o,atualizado_em:now}
+   :{user_id:ME.id,nome:o.nome||"",razao_social:o.razao||null,documento:o.doc||null,ramo:o.seg||null,porte:o.porte||null,cidade:o.cidade||"",endereco:o.bairro||null,
+    telefone:o.tel||null,email:o.email||null,site:o.site||null,horario:o.horario||null,sobre:o.sobre||null,beneficios:o.beneficios||[],qtd_contratar:o.qtd||null,
+    prazo:o.prazo||null,perfil_ideal:o.perfil||null,metas:o.metas||null,observacoes:o.obs||null,logo_path:url,plano:plano?.id||null,plano_ate:plano?.ate||null,
+    primeira_vaga_usada:!!o.primeiraUsada,dados:o,atualizado_em:now};
+  const{error}=await sb.from(t==="cand"?"candidatos":"empresas").upsert(row,{onConflict:"user_id"});
+  if(error){console.warn(error);toast("Não foi possível salvar no servidor. Verifique a internet e salve de novo.")}
+  else secureSave(t==="cand"?"ej-perfil":"ej-empresa",o);
+}
+
+/* Vagas e bicos */
+function mapVaga(v){
+  const d=Math.max(0,Math.floor((Date.now()-new Date(v.criado_em))/864e5)),mine=!!ME&&v.empresa_id===ME.id;
+  const base={id:v.id,real:true,empresa_id:v.empresa_id,mine,city:v.cidade,d,n:d<2,destAte:v.destaque_ate||"",ate:v.expira_em,status:v.status,desc:v.descricao||""};
+  return v.tipo==="job"?{...base,kind:"job",t:v.titulo,c:v.anunciante,a:v.area||"",s:v.salario||"A combinar",k:v.contrato||"CLT",logo:mine&&C?safeImg(C.logo):safeImg(LOGOS[v.empresa_id]||"")}
+    :{...base,kind:"bico",t:v.titulo,cat:v.area||"",who:v.anunciante,v:v.valor||"",u:v.unidade||"diária",when:v.quando||"A combinar"};
+}
+async function loadVagas(){
+  const{data,error}=await sb.from("vagas").select("*").eq("status","ativa").gt("expira_em",new Date().toISOString()).order("criado_em",{ascending:false}).limit(500);
+  if(error||!data)return;
+  const ids=[...new Set(data.map(v=>v.empresa_id))];
+  if(ids.length){const r=await sb.from("empresas_publicas").select("user_id,logo_path").in("user_id",ids);(r.data||[]).forEach(e=>{if(e.logo_path)LOGOS[e.user_id]=e.logo_path})}
+  CLOUD_VAGAS=data.map(mapVaga);
+}
+async function loadServicos(){
+  if(!ME){CLOUD_WORKERS=[];return}
+  const{data}=await sb.from("servicos").select("*").order("criado_em",{ascending:false}).limit(300);
+  CLOUD_WORKERS=(data||[]).map(s=>({id:s.id,real:true,user_id:s.user_id,nome:s.nome,sv:s.servico,city:s.cidade,det:"",price:s.preco||"a combinar",mine:s.user_id===ME.id}));
+}
+async function loadApps(){
+  APPS={};const ids=posted.filter(p=>p.real).map(p=>p.id);if(!ids.length)return;
+  const{data}=await sb.from("candidaturas").select("*").in("vaga_id",ids).order("criado_em",{ascending:false});
+  (data||[]).forEach(a=>(APPS[a.vaga_id]=APPS[a.vaga_id]||[]).push(a));
+}
+async function cloudLoadMine(){
+  if(!ME)return;const t=tipoOf(ME);
+  CLOUD_VAGAS.forEach(v=>v.mine=v.empresa_id===ME.id);
+  if(t==="cand"){const{data}=await sb.from("candidaturas").select("vaga_id").eq("candidato_id",ME.id);(data||[]).forEach(r=>applied.add(r.vaga_id))}
+  if(t==="emp"){
+    const{data}=await sb.from("vagas").select("*").eq("empresa_id",ME.id).order("criado_em",{ascending:false});
+    const mine=(data||[]).map(mapVaga),ids=new Set(mine.map(x=>x.id));
+    CLOUD_VAGAS=[...mine.filter(v=>v.status==="ativa"&&new Date(v.ate)>new Date()),...CLOUD_VAGAS.filter(v=>!ids.has(v.id))];
+    posted=[...posted.filter(p=>!p.real),...mine];
+    await loadApps();
+  }
+  await loadServicos();buildData();await loadConvs();
+}
+async function cloudPublish(item){
+  await flushPush();
+  const job=item.kind==="job";
+  const row={empresa_id:ME.id,tipo:job?"job":"bico",titulo:item.t,anunciante:job?item.c:item.who,area:job?item.a:item.cat,cidade:item.city,
+    salario:job?item.s:null,contrato:job?item.k:null,valor:job?null:item.v,unidade:job?null:item.u,quando:job?null:item.when,destaque_ate:item.destAte||null};
+  const ins=()=>sb.from("vagas").insert(row).select().single();
+  let r=await ins();
+  if(r.error&&/row-level|policy/i.test(r.error.message)){await pushProfile("emp");r=await ins()}
+  if(r.error){console.warn(r.error);toast("Não foi possível publicar agora. Verifique a internet e tente de novo.");return false}
+  Object.assign(item,mapVaga(r.data));CLOUD_VAGAS.unshift(item);APPS[item.id]=[];return true;
+}
+async function cloudUnpost(id){
+  const{error}=await sb.from("vagas").delete().eq("id",id);
+  if(error)return toast("Não foi possível remover agora. Tente de novo.");
+  posted=posted.filter(p=>p.id!==id);CLOUD_VAGAS=CLOUD_VAGAS.filter(v=>v.id!==id);JOBS=JOBS.filter(j=>j.id!==id);BICOS=BICOS.filter(x=>x.id!==id);
+  save("ej-publicadas",posted);renderAll();toast("Vaga removida.");
+}
+async function cloudService(w){
+  const{data,error}=await sb.from("servicos").insert({user_id:ME.id,nome:w.nome,servico:w.sv,cidade:w.city,preco:w.price}).select().single();
+  if(error)return toast("Não foi possível salvar agora. Tente de novo.");
+  CLOUD_WORKERS.unshift({id:data.id,real:true,user_id:ME.id,nome:w.nome,sv:w.sv,city:w.city,det:"",price:w.price,mine:true});
+  buildData();closeSheet();renderWorkers();toast("Pronto! Você aparece para os contratantes da região.");
+}
+
+/* Candidaturas */
+async function cloudApply(j){
+  if(!ME)return toast("Entre na sua conta para se candidatar.");
+  await flushPush();
+  const ins=()=>sb.from("candidaturas").insert({vaga_id:j.id,candidato_id:ME.id,compartilhou_contato:!!P.share});
+  let{error}=await ins();
+  if(error&&/row-level|policy/i.test(error.message)){await pushProfile("cand");({error}=await ins())}
+  if(error&&!/duplicate/i.test(error.message)){console.warn(error);return toast("Não foi possível enviar a candidatura. Tente de novo.")}
+  applied.add(j.id);save("ej-candidaturas",[...applied]);closeSheet();renderJobs();
+  toast(`Candidatura enviada para ${j.c}. A resposta chega em Mensagens.`);
+  const key=await ensureConv({vaga:j.id,cand:ME.id,emp:j.empresa_id,name:j.c,about:j.t});
+  if(key)await cloudSend(CONVS[key],`Olá! Acabei de me candidatar à vaga de ${j.t}.${P.share?" Deixei meu telefone e e-mail visíveis para vocês.":""}`,true);
+}
+async function openApps(id){
+  const p=posted.find(x=>x.id===id);if(!p||!ME)return;
+  await loadApps();renderPosted();
+  const list=APPS[id]||[];
+  if(!list.length)return openSheet(`Candidatos: ${p.t}`,`<p class="sh-desc">Ninguém se candidatou ainda. Quando alguém se candidatar, aparece aqui, e a mensagem da pessoa chega em Mensagens.</p>`);
+  const{data}=await sb.from("candidatos_publicos").select("*").in("user_id",list.map(a=>a.candidato_id));const by={};(data||[]).forEach(c=>by[c.user_id]=c);
+  const ct={};await Promise.all(list.filter(a=>a.compartilhou_contato).map(async a=>{const r=await sb.rpc("contato_candidato",{p_vaga:id,p_candidato:a.candidato_id});if(r.data&&r.data[0])ct[a.candidato_id]=r.data[0]}));
+  openSheet(`Candidatos: ${p.t}`,`<p class="sh-desc">${list.length} ${list.length===1?"pessoa se candidatou":"pessoas se candidataram"}.</p><div style="display:grid;gap:10px">${list.map(a=>{const c=by[a.candidato_id]||{nome:"Candidato"},k=ct[a.candidato_id];
+    return `<div class="person"><span class="av" style="background:${colorFor(c.nome)};overflow:hidden">${avatarHTML(c.foto_path,c.nome)}</span><div class="mn"><h3>${esc(c.nome)}${c.plano?' <span class="pill dest">★ Destaque</span>':""}</h3><span class="muted">${esc([c.cargo,c.cidade,c.experiencia_nivel].filter(Boolean).join(" · "))}</span>${(c.areas||[]).length?`<span style="font-size:14px">${esc(c.areas.join(", "))}</span>`:""}${c.resumo?`<span style="font-size:14px;color:var(--ink-2)">${esc(c.resumo)}</span>`:""}${(c.habilidades||[]).length?`<span class="muted">${esc(c.habilidades.join(", "))}</span>`:""}<span class="muted">${k?esc([fmtPhone(k.telefone),k.email].filter(Boolean).join(" · ")||"Contato não informado"):"Contato protegido. Fale pelo chat."}</span><button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-appchat="${esc(a.candidato_id)}">Conversar</button></div></div>`}).join("")}</div>`,"",()=>{
+    $$("[data-appchat]").forEach(b=>b.onclick=async()=>{const cid=b.dataset.appchat,c=by[cid]||{nome:"Candidato"};closeSheet();const key=await ensureConv({vaga:id,cand:cid,emp:ME.id,name:c.nome,about:p.t});if(key)openChat(key)});
+    if(list.some(a=>a.status==="enviada"))sb.from("candidaturas").update({status:"vista"}).eq("vaga_id",id).eq("status","enviada").then(()=>{});
+  });
+}
+
+/* Chat em tempo real */
+function realItem(key){const[k,id]=key.split(":");const L=k==="job"?JOBS:k==="bico"?BICOS:k==="worker"?WORKERS:null;const it=L&&L.find(x=>x.id===id);return it&&it.real?it:null}
+function markRead(c){const mx=Math.max(0,...c.msgs.map(m=>m.id||0));if(mx>(LIDAS[c.id]||0)){LIDAS[c.id]=mx;plainSave("ej-lidas",LIDAS)}c.unread=0}
+function pushMsg(m,live){
+  const c=CONVS["c:"+m.conversa_id];if(!c||!ME)return false;if(c.msgs.some(x=>x.id===m.id))return true;
+  const d=new Date(m.criado_em);c.msgs.push({id:m.id,f:m.autor_id===ME.id?"out":"in",x:m.texto,ts:hm(d)});c.last=+d;
+  if(live&&m.autor_id!==ME.id){if(current==="c:"+m.conversa_id&&!$("#chatOv").hidden)markRead(c);else{c.unread=(c.unread||0)+1;toast(`Nova mensagem de ${c.name}`)}}
+  return true;
+}
+async function ensureConv(o){
+  const find=()=>{let q=sb.from("conversas").select("*").eq("candidato_id",o.cand).eq("empresa_id",o.emp);return(o.vaga?q.eq("vaga_id",o.vaga):q.is("vaga_id",null)).limit(1)};
+  let{data}=await find();let row=data&&data[0];
+  if(!row){const r=await sb.from("conversas").insert({vaga_id:o.vaga||null,candidato_id:o.cand,empresa_id:o.emp}).select().single();
+    if(r.error){const r2=await find();row=r2.data&&r2.data[0]}else row=r.data}
+  if(!row){toast("Não foi possível abrir a conversa. Tente de novo.");return null}
+  const key="c:"+row.id;
+  if(!CONVS[key])CONVS[key]={real:true,id:row.id,name:o.name,about:o.about,other:ME.id===row.candidato_id?row.empresa_id:row.candidato_id,msgs:[],unread:0,last:Date.now()};
+  return key;
+}
+async function cloudOpenConv(it,kind){
+  if(!ME)return toast("Entre na sua conta para conversar.");
+  let key;
+  if(kind==="worker"){if(it.user_id===ME.id)return;key=await ensureConv({vaga:null,cand:it.user_id,emp:ME.id,name:it.nome,about:it.sv})}
+  else{if(it.empresa_id===ME.id)return;key=await ensureConv({vaga:it.id,cand:ME.id,emp:it.empresa_id,name:kind==="job"?it.c:it.who,about:it.t})}
+  if(key)openChat(key);
+}
+async function loadConvs(){
+  if(!ME)return;
+  const{data:cs}=await sb.from("conversas").select("*").order("criado_em",{ascending:false}).limit(200);
+  if(!cs)return;
+  const isC=c=>c.candidato_id===ME.id,names={},tit={};
+  const empIds=[...new Set(cs.filter(isC).map(c=>c.empresa_id))],candIds=[...new Set(cs.filter(c=>!isC(c)).map(c=>c.candidato_id))];
+  if(empIds.length){const r=await sb.from("empresas_publicas").select("user_id,nome").in("user_id",empIds);(r.data||[]).forEach(x=>names[x.user_id]=x.nome)}
+  if(candIds.length){const r=await sb.from("candidatos_publicos").select("user_id,nome").in("user_id",candIds);(r.data||[]).forEach(x=>names[x.user_id]=x.nome)}
+  CLOUD_VAGAS.forEach(v=>tit[v.id]=v.t);posted.forEach(v=>tit[v.id]=v.t);
+  const miss=[...new Set(cs.map(c=>c.vaga_id).filter(id=>id&&!tit[id]))];
+  if(miss.length){const r=await sb.from("vagas").select("id,titulo").in("id",miss);(r.data||[]).forEach(v=>tit[v.id]=v.titulo)}
+  const ids=cs.map(c=>c.id);
+  const{data:ms}=ids.length?await sb.from("mensagens").select("*").in("conversa_id",ids).order("id",{ascending:true}).limit(3000):{data:[]};
+  cs.forEach(c=>{const key="c:"+c.id,o=isC(c)?c.empresa_id:c.candidato_id,conv=CONVS[key]||{real:true,id:c.id};
+    conv.name=names[o]||conv.name||(isC(c)?"Empresa":"Candidato");conv.about=c.vaga_id?(tit[c.vaga_id]||"Vaga encerrada"):"Serviço";conv.other=o;
+    conv.msgs=[];conv.last=+new Date(c.criado_em);CONVS[key]=conv});
+  (ms||[]).forEach(m=>pushMsg(m,false));
+  Object.values(CONVS).forEach(c=>{if(c.real)c.unread=c.msgs.filter(m=>m.f==="in"&&m.id>(LIDAS[c.id]||0)).length});
+  renderBadges();
+}
+function startRealtime(){
+  if(RT||!ME)return;
+  RT=sb.channel("msgs-"+ME.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"mensagens"},async p=>{
+    const m=p.new;if(!m||!ME)return;
+    if(!CONVS["c:"+m.conversa_id])await loadConvs();else pushMsg(m,true);
+    refreshChat();
+  }).subscribe();
+}
+async function cloudSend(c,text,quiet){
+  if(!ME)return toast("Entre na sua conta para enviar mensagens.");
+  const{data,error}=await sb.from("mensagens").insert({conversa_id:c.id,autor_id:ME.id,texto:text.slice(0,2000)}).select().single();
+  if(error)return toast("Mensagem não enviada. Verifique a internet.");
+  pushMsg(data,false);
+  if(!quiet&&SENSITIVE.test(text)&&!c.warned){c.warned=true;c.msgs.push({f:"sys",x:"Dica de segurança: só envie telefone, e-mail ou endereço quando tiver certeza da vaga"})}
+  markRead(c);if(current==="c:"+c.id)renderThread();
+}
+
+/* Partida */
+async function cloudInit(){
+  if(!sb)return;
+  ["cand","emp"].forEach(t=>{if(ACC[t]&&!ACC[t].cloud){delete ACC[t];SESS[t]=false;if(t==="cand"&&P_LOCK){P=P_LOCK;P_LOCK=null}if(t==="emp"&&C_LOCK){C=C_LOCK;C_LOCK=null}}});
+  plainSave("ej-acesso",ACC);plainSave("ej-sessao",SESS);
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==="PASSWORD_RECOVERY")setTimeout(openNewPw,300);
+    if(ev==="SIGNED_IN"&&session&&(!ME||ME.id!==session.user.id))setTimeout(()=>{if(!ME||ME.id!==session.user.id)cloudSession(session.user)},0);
+    if(ev==="SIGNED_OUT"&&ME){cloudClear();["cand","emp"].forEach(t=>SESS[t]=false);plainSave("ej-sessao",SESS);renderAll()}
+  });
+  try{await loadVagas()}catch(e){}
+  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+  if(session){if(!ME)await cloudSession(session.user)}
+  else{
+    ["cand","emp"].forEach(t=>{if(SESS[t]){SESS[t]=false;if(t==="cand"&&P){P_LOCK=P;P=null}if(t==="emp"&&C){C_LOCK=C;C=null}}});
+    plainSave("ej-sessao",SESS);buildData();renderAll();
+  }
+}
+
 /* Início */
 function renderAll(){
   syncPlace();$$("[data-where]").forEach(el=>el.textContent=placeTxt());
   fillFilters();renderProfileBits();renderHome();renderJobs();renderBicos();renderPosted();renderWorkers();renderCoCard();renderLaunch();renderBadges();
 }
-renderAll();show(location.hash.slice(1)||"inicio");
+renderAll();show(/[=&]/.test(location.hash)?"inicio":location.hash.slice(1)||"inicio");
 (async()=>{
   CK=await getKey();
   posted=await secureLoad("ej-publicadas",[]);
@@ -2326,6 +2659,7 @@ renderAll();show(location.hash.slice(1)||"inicio");
   buildData(servicos);renderAll();
   if(S.view==="perfil")renderCv();
   if(S.view==="empresa")renderCo();
+  cloudInit();
 })();
 </script>
 
