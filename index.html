@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://emprega-ja.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Emprega JÃ¡">
+<meta property="og:title" content="Emprega JÃ¡ Â· Vagas e bicos perto de vocÃª">
+<meta property="og:description" content="Encontre vagas de emprego e bicos perto de vocÃª na RegiÃ£o Norte. GrÃ¡tis para quem procura trabalho, com chat direto com a empresa.">
+<meta property="og:url" content="https://emprega-ja.vercel.app/">
+<meta property="og:image" content="https://emprega-ja.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://emprega-ja.vercel.app/og-image.jpg">
 </head>
 <body>
 <title>Emprega Já</title>
@@ -101,10 +117,11 @@ header.scrolled{box-shadow:0 4px 20px rgba(20,35,58,.08)}
 .pf-chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px 3px 3px;font-weight:600;cursor:pointer;color:var(--ink);white-space:nowrap}
 .pf-chip:hover{border-color:var(--brand)}
 .me-av{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:12px;font-weight:700}
-@media (max-width:1100px){.link-a,.sep{display:none}}
+.nav-right .link-a,.nav-right .sep{display:none}
 @media (max-width:980px){.nl{padding:8px 9px;font-size:14px}.menu{margin-left:10px}}
 .burger{display:none}
-@media (max-width:900px){.menu,.hide-m{display:none!important}.burger{display:grid}}
+@media (max-width:1100px){.menu{margin-left:8px}.nl{padding:8px 8px;font-size:14px}}
+@media (max-width:1024px){.menu,.hide-m{display:none!important}.burger{display:grid}}
 .drawer-ov{position:fixed;inset:0;z-index:91;background:var(--overlay)}
 .drawer{position:absolute;left:0;top:0;bottom:0;width:min(300px,86vw);background:var(--card);padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .drawer h4{margin:14px 8px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
@@ -301,6 +318,10 @@ section.alt{background:var(--bg-alt)}
 .seo-list button:hover{color:var(--brand);text-decoration:underline}
 .seo-list small{color:var(--ink-3)}
 @media (max-width:900px){.solutions,.steps,.chatband,.tips{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}.seo-list{grid-template-columns:repeat(2,1fr)}}
+
+.prebar{background:var(--ink);color:var(--bg);font-size:13px;padding-block:8px;text-align:center}
+.prebar .link{color:var(--bg);font-weight:700}
+.ex{display:inline-block;font-size:11px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;line-height:17px}
 
 /* Planos e pagamento */
 .launch-bar{display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;margin-top:14px;max-width:760px}
@@ -675,6 +696,7 @@ body.has-notice .help-fab{display:none}
     </div>
   </div>
 </header>
+<div class="prebar" role="note"><div class="wrap"><b>Pré-lançamento.</b> As vagas, empresas e pessoas que aparecem agora são exemplos para você conhecer o site. <button class="link" data-act="perfil">Crie seu perfil</button> ou <button class="link" data-act="publicar">anuncie sua vaga</button>.</div></div>
 
 <div class="drawer-ov" id="drawer" hidden>
   <nav class="drawer" aria-label="Menu">
@@ -1573,7 +1595,7 @@ function jobList(){
 function jobCard(j){
   const done=applied.has(j.id),sv=SAVED.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}${j.mine?"":'<span class="ex">exemplo</span>'}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
     <ul class="meta"><li class="money">${I.money}${esc(j.s)}</li><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}${esc(j.k)}</li><li>${I.cal}${pubTxt(j.d||0).replace("Publicada ","")}</li></ul>
     <p class="desc">${esc(DESC[j.a]||"")}</p>
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
@@ -1619,7 +1641,7 @@ function renderBicos(){
   const list=BICOS.filter(b=>inPlace(b.city)&&(!S.bcat||b.cat===S.bcat)&&(!S.bq||matches(S.bq,`${b.t} ${b.cat} ${b.who} ${b.city}`))).sort(byDist);
   $("#bicoCount").innerHTML=`${list.length} ${list.length===1?"bico":"bicos"}${S.bcat?` de ${esc(S.bcat)}`:""}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · pagamento por hora, dia ou serviço</small>`;
   $("#bicos").innerHTML=list.length?list.map(b=>`<article class="jcard${b.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}${b.mine?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
     <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
     <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
   </article>`).join(""):emptyHTML("Nenhum bico com esse filtro");
@@ -1708,14 +1730,11 @@ function renderWorkers(){
   const myPlan=planOn(P),rank={prioridade:2,destaque:1};
   const list=[...(P?[{id:"me",nome:P.nome,sv:P.areas.join(", "),city:P.cidade,price:P.exp,me:true,plan:myPlan}]:[]),...WORKERS].filter(w=>inPlace(w.city)).sort((a,b)=>(rank[b.plan]||0)-(rank[a.plan]||0)||byDist(a,b));
   $("#workersCount").textContent=`(${list.length})`;
-  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.plan?`<span class="pill dest">★ ${w.plan==="prioridade"?"Prioridade":"Destaque"}</span> `:""}${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':""}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
+  $("#workers").innerHTML=list.length?list.map(w=>`<div class="person"><span class="av" style="background:${colorFor(w.nome)};overflow:hidden">${w.me?avatarHTML(P.foto,w.nome):esc(initials(w.nome))}</span><div class="mn"><h3>${esc(w.nome)} ${w.plan?`<span class="pill dest">★ ${w.plan==="prioridade"?"Prioridade":"Destaque"}</span> `:""}${w.me?'<span class="pill b">Você</span>':w.mine?'<span class="pill b">Seu serviço</span>':'<span class="ex">exemplo</span>'}</h3><span style="color:var(--brand);font-weight:600;font-size:14px">${esc(w.sv)}</span><span class="muted">${cityLabel(w.city)} · ${esc(w.price)}</span>${w.det?`<span style="font-size:14px;color:var(--ink-2)">${esc(w.det)}</span>`:""}${w.me||w.mine?"":`<button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px" data-chat="worker:${w.id}">Chamar no chat</button>`}</div></div>`).join(""):`<div class="empty">Ninguém disponível nesta região ainda.</div>`;
 }
 
 /* Chat */
-const seedConvs=()=>({
-  "job:j0":{name:"Supermercado Família Poço",about:"Operador(a) de caixa",price:"R$ 1.518 + vale-alimentação",city:CP,unread:1,msgs:[{f:"in",x:"Olá! Vimos que você tem interesse na vaga de operador(a) de caixa. Pode vir para uma entrevista quinta às 9h?",ts:"08:40"}]},
-  "bico:b0":{name:"Seu Antônio",about:"Pedreiro para levantar muro de 15 metros",price:"R$ 150 por diária",city:CP,unread:1,msgs:[{f:"in",x:"Bom dia! O muro é aqui no centro da cidade. Você consegue começar segunda às 7h?",ts:"07:15"}]}
-});
+const seedConvs=()=>({});
 let CONVS=seedConvs();
 let current=null;
 const saveChat=()=>{Object.values(CONVS).forEach(c=>{if(c.msgs.length!==c.seen){c.seen=c.msgs.length;c.last=Date.now()}});save("ej-chat",CONVS)};
@@ -1763,7 +1782,7 @@ function openChat(key){
   const c=getConv(key);current=key;c.unread=0;saveChat();
   $("#chatOv").hidden=false;lockScroll();$("#chList").hidden=true;$("#chThread").hidden=false;$("#chBack").hidden=false;
   const av=$("#chAv");av.hidden=false;av.textContent=initials(c.name);av.style.background=colorFor(c.name);
-  $("#chTitle").textContent=c.name;$("#chSub").textContent="● online";$("#chAbout").textContent=`Sobre: ${c.about}`;
+  $("#chTitle").textContent=c.name;$("#chSub").textContent="● online";$("#chAbout").textContent=`Sobre: ${c.about} · demonstração com respostas automáticas`;
   $("#chQuick").innerHTML=(c.worker?QUICK_W:QUICK).map(q=>`<button type="button">${q}</button>`).join("");
   renderThread();renderBadges();if(matchMedia("(hover:hover)").matches)$("#chText").focus();
 }
