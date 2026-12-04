@@ -931,6 +931,7 @@ body.has-notice .help-fab{display:none}
         <div class="step"><span class="step-n">2</span><h3>Receba candidatos</h3><p>Quem mora perto vê sua vaga primeiro.</p></div>
         <div class="step"><span class="step-n">3</span><h3>Converse e contrate</h3><p>Combine entrevista ou serviço pelo chat.</p></div>
       </div>
+      <div class="group" id="adminBar" hidden style="margin-bottom:16px"><p><strong>Equipe Emprega Já.</strong> Divulgue vagas reais da região que as empresas ainda não anunciaram aqui.</p><button class="btn btn-accent" type="button" id="divBtn" style="align-self:flex-start">Divulgar vaga de outra empresa</button></div>
       <h2 style="font-size:22px;margin-bottom:12px">Minhas vagas</h2>
       <div class="jlist" id="posted"></div>
       <h2 id="pessoas" style="font-size:22px;margin:32px 0 6px">Pessoas disponíveis <span class="muted" id="workersCount"></span></h2>
@@ -1525,9 +1526,9 @@ function jobList(){
 function jobCard(j){
   const done=applied.has(j.id),sv=SAVED.has(j.id);
   return `<article class="jcard${j.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.mine&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}${j.mine||j.real?"":'<span class="ex">exemplo</span>'}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(j.c)};overflow:hidden">${safeImg(j.logo)?`<img src="${safeImg(j.logo)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(j.c))}</span><div class="mn"><h3>${esc(j.t)} ${isDest(j)?'<span class="pill dest">★ Destaque</span> ':""}${j.mine?'<span class="pill">Sua vaga</span>':j.n?'<span class="pill">Nova</span>':""}${j.div?' <span class="pill b">Divulgada pela equipe</span>':""}${j.mine&&!j.div&&C&&!coMissing(C).length?' <span class="pill b">Empresa identificada</span>':""}</h3><p class="co">${esc(j.c)}${j.mine||j.real?"":'<span class="ex">exemplo</span>'}</p></div>${j.mine?"":`<button type="button" class="save-btn" data-save="${j.id}" aria-pressed="${sv}" aria-label="${sv?"Remover das vagas salvas":"Salvar vaga"}" title="${sv?"Salva":"Salvar vaga"}">${BOOKMARK}</button>`}</div>
     <ul class="meta"><li class="money">${I.money}${esc(j.s)}</li><li>${I.pin}${cityLabel(j.city)}</li><li>${I.bag}${esc(j.k)}</li><li>${I.cal}${pubTxt(j.d||0).replace("Publicada ","")}</li></ul>
-    <p class="desc">${esc(j.desc||DESC[j.a]||"")}</p>
+    ${(d=>d?`<p class="desc">${esc(d)}</p>`:"")(j.desc||(j.real?"":DESC[j.a]||""))}
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
   </article>`;
 }
@@ -1547,8 +1548,8 @@ function openJob(id){
   const j=JOBS.find(x=>x.id===id);if(!j)return;const done=applied.has(id);
   openSheet(j.t,`<div class="sh-co"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><strong>${esc(j.c)}</strong><p class="muted">${cityLabel(j.city)} · ${pubTxt(j.d||0)}</p></div></div>
   <dl class="facts"><div class="full"><dt>Salário</dt><dd class="sal">${esc(j.s)}</dd></div><div><dt>Contrato</dt><dd>${esc(j.k)}</dd></div><div><dt>Área</dt><dd>${esc(j.a)}</dd></div><div><dt>Modalidade</dt><dd>Presencial</dd></div><div><dt>Local</dt><dd>${esc(j.city)}</dd></div></dl>
-  <p class="sh-desc">${esc(j.desc||DESC[j.a]||"")}</p>
-  <p class="lock">${I.lock}<span>Ao se candidatar, a empresa vê seu nome, cidade, áreas e experiência. ${P&&P.share?"Você permitiu mostrar telefone e e-mail.":"Telefone, e-mail e bairro continuam protegidos."}</span></p>`,
+  ${(d=>d?`<p class="sh-desc">${esc(d)}</p>`:"")(j.desc||(j.real?"":DESC[j.a]||""))}
+  ${divInfo(j)}<p class="lock">${I.lock}<span>Ao se candidatar, a empresa vê seu nome, cidade, áreas e experiência. ${P&&P.share?"Você permitiu mostrar telefone e e-mail.":"Telefone, e-mail e bairro continuam protegidos."}</span></p>`,
   `${j.mine?"":`<button class="btn btn-ghost" data-chat="job:${id}">Conversar</button>`}${j.mine?"":`<button class="btn btn-accent" data-apply="${id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}`);
 }
 function applyJob(id){
@@ -1572,7 +1573,7 @@ function renderBicos(){
   const list=BICOS.filter(b=>inPlace(b.city)&&(!S.bcat||b.cat===S.bcat)&&(!S.bq||matches(S.bq,`${b.t} ${b.cat} ${b.who} ${b.city}`))).sort(byDist);
   $("#bicoCount").innerHTML=`${list.length} ${list.length===1?"bico":"bicos"}${S.bcat?` de ${esc(S.bcat)}`:""}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · pagamento por hora, dia ou serviço</small>`;
   $("#bicos").innerHTML=list.length?list.map(b=>`<article class="jcard${b.mine?" mine":""}">
-    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}${b.mine||b.real?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
+    <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}${b.div?' <span class="pill b">Divulgada pela equipe</span>':""}</h3><p class="co">${esc(b.who)}${b.mine||b.real?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
     <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
     <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
   </article>`).join(""):BICOS.length?emptyHTML("Nenhum bico com esse filtro"):emptyHTML("Ainda não há bicos publicados",`<button class="btn btn-accent" data-act="publicar" style="border-radius:999px">Anunciar bico grátis</button>`,"Precisa de alguém para um serviço? Anuncie aqui e receba interessados pelo chat.");
@@ -1580,7 +1581,7 @@ function renderBicos(){
 function openBico(id){
   const b=BICOS.find(x=>x.id===id);if(!b)return;
   openSheet(b.t,`<dl class="facts"><div class="full"><dt>Valor</dt><dd class="sal">R$ ${esc(b.v)} por ${esc(b.u)}</dd></div><div><dt>Quando</dt><dd>${esc(b.when)}</dd></div><div><dt>Categoria</dt><dd>${esc(b.cat)}</dd></div><div><dt>Onde</dt><dd>${cityLabel(b.city)}</dd></div><div><dt>Contratante</dt><dd>${esc(b.who)}</dd></div></dl>
-  <p class="lock">${I.lock}<span>Combine tudo pelo chat. Só passe seu telefone ou endereço quando tiver certeza.</span></p>`,
+  ${divInfo(b)}<p class="lock">${I.lock}<span>Combine tudo pelo chat. Só passe seu telefone ou endereço quando tiver certeza.</span></p>`,
   b.mine?"":`<button class="btn btn-accent" data-chat="bico:${id}">Tenho interesse</button>`);
 }
 function openService(){
@@ -1653,6 +1654,7 @@ function openPublish(){
   });
 }
 function renderPosted(){
+  $("#adminBar").hidden=!IS_ADMIN;
   $("#posted").innerHTML=posted.length?posted.map(p=>`<article class="jcard mine"><div class="jc-top"><div class="mn"><h3>${esc(p.t)} ${isDest(p)?'<span class="pill dest">★ Destaque</span>':""}</h3><p class="co">${esc(p.kind==="job"?p.c:p.who)}</p></div><span class="pill">${p.kind==="job"?"Emprego fixo":"Bico"}</span></div>
     <ul class="meta"><li>${I.pin}${cityLabel(p.city)}</li><li>${I.money}<span class="sal">${esc(p.kind==="job"?p.s:`R$ ${p.v} por ${p.u}`)}</span></li>${p.ate?`<li>${I.cal}No ar até ${new Date(p.ate).toLocaleDateString("pt-BR")}</li>`:""}${isDest(p)?`<li>★ Destaque até ${new Date(p.destAte).toLocaleDateString("pt-BR")}</li>`:""}</ul>
     <div class="jc-acts"><button class="btn btn-ghost" ${p.kind==="job"?`data-job="${p.id}"`:`data-bico="${p.id}"`}>Ver anúncio</button>${p.real?`<button class="btn btn-brand" data-apps="${p.id}">Candidatos${APPS[p.id]?` (${APPS[p.id].length})`:""}</button>`:""}${isDest(p)?"":`<button class="btn btn-accent" data-boost="${p.id}">★ Destacar</button>`}<button class="btn btn-plain" data-unpost="${p.id}" style="color:var(--danger)">Remover</button></div></article>`).join("")
@@ -2297,6 +2299,7 @@ async function cloudSession(user,opts={}){
       if(t==="cand"){const loc=own(P)||own(P_LOCK);P_LOCK=null;if(data?.dados){P=data.dados;secureSave("ej-perfil",P)}else{P=loc;if(P)queuePush("cand")}}
       else{const loc=own(C)||own(C_LOCK);C_LOCK=null;if(data?.dados){C=data.dados;secureSave("ej-empresa",C)}else{C=loc;if(C)queuePush("emp")}}
     }
+    try{const a=await sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();IS_ADMIN=!!a.data}catch(e){IS_ADMIN=false}
     await cloudLoadMine();
   }catch(e){console.warn(e)}
   renderAll();
@@ -2304,7 +2307,7 @@ async function cloudSession(user,opts={}){
   startRealtime();
 }
 function cloudClear(){
-  ME=null;if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}
+  ME=null;IS_ADMIN=false;if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}
   Object.keys(CONVS).forEach(k=>{if(CONVS[k].real)delete CONVS[k]});
   posted=posted.filter(p=>!p.real);APPS={};CLOUD_WORKERS=[];CLOUD_VAGAS.forEach(v=>v.mine=false);
   applied=new Set([...applied].filter(id=>!isUuid(id)));
@@ -2394,8 +2397,8 @@ async function pushProfile(t){
 /* Vagas e bicos */
 function mapVaga(v){
   const d=Math.max(0,Math.floor((Date.now()-new Date(v.criado_em))/864e5)),mine=!!ME&&v.empresa_id===ME.id;
-  const base={id:v.id,real:true,empresa_id:v.empresa_id,mine,city:v.cidade,d,n:d<2,destAte:v.destaque_ate||"",ate:v.expira_em,status:v.status,desc:v.descricao||""};
-  return v.tipo==="job"?{...base,kind:"job",t:v.titulo,c:v.anunciante,a:v.area||"",s:v.salario||"A combinar",k:v.contrato||"CLT",logo:mine&&C?safeImg(C.logo):safeImg(LOGOS[v.empresa_id]||"")}
+  const base={id:v.id,real:true,div:!!v.divulgada,como:v.como_candidatar||"",fonte:v.fonte||"",empresa_id:v.empresa_id,mine,city:v.cidade,d,n:d<2,destAte:v.destaque_ate||"",ate:v.expira_em,status:v.status,desc:v.descricao||""};
+  return v.tipo==="job"?{...base,kind:"job",t:v.titulo,c:v.anunciante,a:v.area||"",s:v.salario||"A combinar",k:v.contrato||"CLT",logo:v.divulgada?"":mine&&C?safeImg(C.logo):safeImg(LOGOS[v.empresa_id]||"")}
     :{...base,kind:"bico",t:v.titulo,cat:v.area||"",who:v.anunciante,v:v.valor||"",u:v.unidade||"diária",when:v.quando||"A combinar"};
 }
 async function loadVagas(){
@@ -2541,6 +2544,54 @@ async function cloudSend(c,text,quiet){
   if(!quiet&&SENSITIVE.test(text)&&!c.warned){c.warned=true;c.msgs.push({f:"sys",x:"Dica de segurança: só envie telefone, e-mail ou endereço quando tiver certeza da vaga"})}
   markRead(c);if(current==="c:"+c.id)renderThread();
 }
+
+/* Vagas reais divulgadas pela equipe (só administradores) */
+let IS_ADMIN=false;
+const divInfo=x=>x&&x.div?`<div class="group"><p><strong>Como se candidatar:</strong> ${esc(x.como||"Fale pelo chat do Emprega Já")}</p><p class="muted">Vaga real divulgada pela equipe Emprega Já${x.fonte?` · Fonte: ${esc(x.fonte)}`:""}. Se você se candidatar pelo site, a equipe repassa seu perfil para a empresa.</p></div>`:"";
+function openDivulgar(){
+  if(!IS_ADMIN||!ME)return;let tipo="job";
+  openSheet("Divulgar vaga de outra empresa",`<form class="form" id="dvForm" novalidate>
+    <p class="sh-desc">Só divulgue vagas reais e abertas. A vaga sai do ar sozinha em 15 dias.</p>
+    <fieldset class="fld"><legend>Tipo</legend><div class="seg" id="dvTipo"><button type="button" aria-pressed="true" data-v="job">Emprego fixo</button><button type="button" aria-pressed="false" data-v="bico">Bico ou diária</button></div></fieldset>
+    <label class="fld"><span>Empresa ou contratante</span><input id="dv-nome" placeholder="Ex.: Supermercado Bom Preço"></label>
+    <label class="fld"><span id="dvCargoLbl">Cargo</span><input id="dv-cargo" placeholder="Ex.: Repositor"></label>
+    <div class="two-col"><label class="fld"><span id="dvValLbl">Salário</span><input id="dv-valor" placeholder="A combinar"></label>
+    <label class="fld"><span>Cidade</span><select id="dv-cidade">${cityOpts(CP)}</select></label></div>
+    <div class="two-col"><label class="fld"><span id="dvAreaLbl">Área</span><select id="dv-area"></select></label>
+    <label class="fld" id="dvQFld"><span>Contrato</span><select id="dv-quando"></select></label></div>
+    <label class="fld"><span>Descrição (opcional)</span><textarea id="dv-desc" rows="3" maxlength="2000" placeholder="Requisitos, horário, benefícios"></textarea></label>
+    <label class="fld"><span>Como se candidatar *</span><textarea id="dv-como" rows="2" maxlength="500" placeholder="Ex.: Levar currículo na loja, Rua X, das 8h às 12h"></textarea></label>
+    <label class="fld"><span>Fonte (aparece na vaga) *</span><input id="dv-fonte" maxlength="200" placeholder="Ex.: Instagram da loja, cartaz na fachada"></label>
+    <label class="check"><input type="checkbox" id="dv-ok"><span>Confirmo que a vaga é real, está aberta e que as informações vieram de divulgação pública ou da própria empresa.</span></label>
+    <p class="err" id="dvErr" hidden></p></form>`,`<button class="btn btn-accent" type="submit" form="dvForm" id="dvSend">Divulgar vaga</button>`,()=>{
+    const setTipo=v=>{tipo=v;const bico=v==="bico";$$("#dvTipo button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+      $("#dvCargoLbl").textContent=bico?"Serviço":"Cargo";$("#dvValLbl").textContent=bico?"Valor por diária (R$)":"Salário";
+      $("#dvAreaLbl").textContent=bico?"Categoria":"Área";$("#dv-area").innerHTML=(bico?BCATS:AREAS).map(a=>`<option>${a}</option>`).join("");
+      $("#dvQFld").querySelector("span").textContent=bico?"Quando":"Contrato";
+      $("#dv-quando").outerHTML=bico?'<input id="dv-quando" placeholder="Sábado, 7h">':`<select id="dv-quando">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select>`};
+    setTipo("job");
+    $("#dvTipo").onclick=e=>{const b=e.target.closest("[data-v]");if(b)setTipo(b.dataset.v)};
+    $("#dvForm").onsubmit=async e=>{e.preventDefault();const err=$("#dvErr"),fail=m=>{err.textContent=m;err.hidden=false};
+      const nome=$("#dv-nome").value.trim(),cargo=$("#dv-cargo").value.trim(),val=$("#dv-valor").value.trim(),como=$("#dv-como").value.trim(),fonte=$("#dv-fonte").value.trim(),q=$("#dv-quando").value.trim();
+      if(nome.length<2||cargo.length<2)return fail("Preencha a empresa e o cargo.");
+      if(como.length<5)return fail("Diga como a pessoa se candidata.");
+      if(fonte.length<3)return fail("Informe onde a vaga foi divulgada.");
+      if(!$("#dv-ok").checked)return fail("Confirme que a vaga é real e está aberta.");
+      const job=tipo==="job",row={empresa_id:ME.id,tipo,titulo:cargo,anunciante:nome,area:$("#dv-area").value,cidade:$("#dv-cidade").value,
+        salario:job?(val?(/^\d/.test(val)?"R$ "+val:val):"A combinar"):null,contrato:job?(q||"CLT"):null,
+        valor:job?null:(val.replace(/^R\$\s*/,"")||"A combinar"),unidade:job?null:"diária",quando:job?null:(q||"A combinar"),
+        descricao:$("#dv-desc").value.trim()||null,divulgada:true,como_candidatar:como,fonte,expira_em:new Date(Date.now()+15*864e5).toISOString()};
+      $("#dvSend").disabled=true;
+      const ins=()=>sb.from("vagas").insert(row).select().single();
+      let r=await ins();if(r.error&&/row-level|policy/i.test(r.error.message)&&C){await pushProfile("emp");r=await ins()}
+      $("#dvSend").disabled=false;
+      if(r.error){console.warn(r.error);return fail(/row-level|policy/i.test(r.error.message)?"Sua conta não tem permissão para divulgar, ou o perfil da empresa ainda não foi salvo.":"Não foi possível publicar agora. Tente de novo.")}
+      const item=mapVaga(r.data);CLOUD_VAGAS.unshift(item);posted.unshift(item);(job?JOBS:BICOS).unshift(item);APPS[item.id]=[];
+      closeSheet();renderAll();toast("Vaga divulgada. Ela já aparece na busca.");
+    };
+  });
+}
+$("#divBtn").onclick=openDivulgar;
 
 /* Partida */
 async function cloudInit(){
