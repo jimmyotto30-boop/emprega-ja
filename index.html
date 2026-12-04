@@ -696,7 +696,7 @@ body.has-notice .help-fab{display:none}
     </div>
   </div>
 </header>
-<div class="prebar" role="note"><div class="wrap"><b>Pré-lançamento.</b> As vagas, empresas e pessoas que aparecem agora são exemplos para você conhecer o site. <button class="link" data-act="perfil">Crie seu perfil</button> ou <button class="link" data-act="publicar">anuncie sua vaga</button>.</div></div>
+<div class="prebar" role="note"><div class="wrap"><b>Pré-lançamento.</b> O Emprega Já está começando agora na região, e anunciar é grátis. <button class="link" data-act="perfil">Crie seu perfil</button> ou <button class="link" data-act="publicar">anuncie sua vaga</button>.</div></div>
 
 <div class="drawer-ov" id="drawer" hidden>
   <nav class="drawer" aria-label="Menu">
@@ -727,7 +727,7 @@ body.has-notice .help-fab{display:none}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><i></i><span id="hNew">0</span> vagas novas hoje</span>
+        <span class="eyebrow"><i></i><span id="hEye"><span id="hNew">0</span> vagas novas hoje</span></span>
         <h1>Seu próximo emprego está <em>perto de você</em>.</h1>
         <p class="lead">Vagas e bicos <span data-where>na Região Norte</span>. Candidate-se grátis e fale direto com quem contrata.</p>
         <form class="search" id="homeSearch" role="search">
@@ -736,7 +736,7 @@ body.has-notice .help-fab{display:none}
           <button class="btn btn-accent" type="submit">Buscar</button>
         </form>
         <div class="popular">Mais buscadas: <button type="button" data-pop="Vendedor">Vendedor</button><button type="button" data-pop="Operador de caixa">Operador de caixa</button><button type="button" data-pop="Motorista">Motorista</button><button type="button" data-pop="Auxiliar administrativo">Auxiliar administrativo</button></div>
-        <div class="hstats"><div><strong id="hCount">0</strong><span>vagas abertas</span></div><div><strong id="hBicos">0</strong><span>bicos e diárias</span></div><div><strong id="hComps">0</strong><span>empresas contratando</span></div></div>
+        <div class="hstats" id="hStats"><div><strong id="hCount">0</strong><span>vagas abertas</span></div><div><strong id="hBicos">0</strong><span>bicos e diárias</span></div><div><strong id="hComps">0</strong><span>empresas contratando</span></div></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="art-panel"><div class="art-h"><strong>Vagas novas hoje</strong><span>Atualizado hoje</span></div><div id="artRows"></div></div>
@@ -1028,7 +1028,7 @@ body.has-notice .help-fab{display:none}
       <div><h4>Contratantes</h4><ul><li><button data-act="publicar">Anúncio de vagas</button></li><li><button data-go="contratante" data-scroll="pessoas">Pessoas disponíveis</button></li></ul></div>
       <div><h4>Contato</h4><ul><li><span class="f-txt">Chai Tecnologia</span></li><li><span class="f-txt" id="fMail"></span></li><li><button data-act="ajuda">Falar com o assistente</button></li><li><button data-act="perfil">Meus dados</button></li></ul></div>
     </div>
-    <div class="f-bottom"><span>© 2026 Emprega Já · Desenvolvido por <b>Chai Tecnologia</b></span><span>Versão de teste com vagas de exemplo</span></div>
+    <div class="f-bottom"><span>© 2026 Emprega Já · Desenvolvido por <b>Chai Tecnologia</b></span><span>Vagas e bicos perto de você</span></div>
   </div>
 </footer>
 
@@ -1128,87 +1128,6 @@ const DESC={
  "Agro e rural":"Trabalho no campo durante a safra, operação de máquinas ou manejo conforme a função. Transporte da cidade até a área.",
  "Educação":"Apoio pedagógico e acompanhamento de alunos. Formação ou curso na área conforme a vaga."};
 
-// [cargo, empresa, área, cidade, salário, contrato, nova]
-const RAW_JOBS=[
-["Operador(a) de caixa","Supermercado Família Poço","Comercial e vendas",CP,"R$ 1.518 + vale-alimentação","CLT",1],
-["Repositor(a) de mercadorias","Supermercado Família Poço","Comercial e vendas",CP,"R$ 1.518","CLT",0],
-["Açougueiro(a)","Supermercado Família Poço","Comercial e vendas",CP,"R$ 1.900","CLT",0],
-["Vendedor(a) de loja","Magazine Rio Guamá","Comercial e vendas",CP,"R$ 1.600 + comissão","CLT",1],
-["Jovem aprendiz administrativo","Magazine Rio Guamá","Administrativo",CP,"R$ 900","Jovem aprendiz",0],
-["Auxiliar administrativo","Escritório Contábil Poço Certo","Administrativo",CP,"R$ 1.700","CLT",0],
-["Estagiário(a) de contabilidade","Escritório Contábil Poço Certo","Finanças",CP,"Bolsa R$ 800","Estágio",1],
-["Recepcionista","Clínica São Lucas","Saúde",CP,"R$ 1.600","CLT",1],
-["Técnico(a) de enfermagem","Clínica São Lucas","Saúde",CP,"R$ 2.300","CLT",0],
-["Operador(a) de máquina agrícola","Agro Citrus Guamá","Agro e rural",CP,"R$ 2.400","CLT",1],
-["Trabalhador(a) rural na safra da laranja","Agro Citrus Guamá","Agro e rural",CP,"R$ 1.518 + produção","Temporário",1],
-["Encarregado(a) de campo","Agro Citrus Guamá","Agro e rural",CP,"R$ 2.800","CLT",0],
-["Motorista entregador (CNH B)","Distribuidora Norte Frio","Logística e transporte",CP,"R$ 1.900","CLT",0],
-["Ajudante de carga e descarga","Distribuidora Norte Frio","Logística e transporte",CP,"R$ 1.550","CLT",0],
-["Professor(a) de reforço escolar","Centro Educacional Saber","Educação",CP,"R$ 25 por hora","Meio período",0],
-["Cozinheiro(a)","Restaurante Sabor do Guamá","Gastronomia",CP,"R$ 1.800","CLT",0],
-["Atendente de lanchonete","Lanche Point","Gastronomia",CP,"R$ 1.518","CLT",1],
-["Auxiliar de serviços gerais","Escola Pequeno Saber","Serviços gerais",CP,"R$ 1.518","CLT",0],
-["Vigia noturno","Escola Pequeno Saber","Serviços gerais",CP,"R$ 1.700","CLT",0],
-["Técnico(a) de internet","Net Poço Telecom","Informática e TI",CP,"R$ 1.900","CLT",1],
-["Atendente de cooperativa de crédito","Cooperativa de Crédito Rural do Guamá","Finanças",CP,"R$ 2.100","CLT",0],
-["Ajudante de obra","Construtora Alicerce do Pará","Construção civil",CP,"R$ 1.600","CLT",0],
-["Mestre de obras","Construtora Alicerce do Pará","Construção civil",CP,"R$ 3.200","CLT",0],
-["Operador(a) de produção","Polpas Ourém","Indústria","Ourém","R$ 1.650","CLT",1],
-["Balconista de farmácia","Drogaria Ourém Saúde","Comercial e vendas","Ourém","R$ 1.600","CLT",0],
-["Vendedor(a) de produtos rurais","Agropecuária Garrafão","Comercial e vendas","Garrafão do Norte","R$ 1.800 + comissão","CLT",0],
-["Professor(a) de educação infantil","Escola Criança Feliz","Educação","Garrafão do Norte","R$ 2.000","CLT",0],
-["Auxiliar de escritório","Cooperativa Agrícola de Irituia","Administrativo","Irituia","R$ 1.600","CLT",0],
-["Tratorista","Fazenda Boa Vista","Agro e rural","Irituia","R$ 2.200","CLT",1],
-["Pedreiro(a)","Construtora Piriá","Construção civil","Nova Esperança do Piriá","R$ 2.400","CLT",0],
-["Ajudante de olaria","Cerâmica Guamá","Indústria","São Miguel do Guamá","R$ 1.600","CLT",0],
-["Assistente de logística","Atacado Capanema","Logística e transporte","Capanema","R$ 1.900","CLT",0],
-["Mecânico(a) de motos","Moto Peças Capanema","Indústria","Capanema","R$ 2.200","CLT",0],
-["Garçom / garçonete","Restaurante Caeté","Gastronomia","Bragança","R$ 1.518 + gorjeta","CLT",0],
-["Auxiliar de produção","Frigorífico Castanhal Carnes","Indústria","Castanhal","R$ 1.700","CLT",0],
-["Analista de RH","Grupo Varejo Pará","Administrativo","Castanhal","R$ 3.200","CLT",0],
-["Operador(a) de empilhadeira","Madeireira Verde Legal","Logística e transporte","Paragominas","R$ 2.300","CLT",0],
-["Desenvolvedor(a) web júnior","Açaí Tech","Informática e TI","Belém","R$ 3.500","CLT",1],
-["Enfermeiro(a)","Hospital Guajará","Saúde","Belém","R$ 4.200","CLT",0],
-["Atendente de telemarketing","Conecta Norte","Comercial e vendas","Macapá","R$ 1.518","CLT",0],
-["Montador(a) de eletrônicos","Polo Tech Amazonas","Indústria","Manaus","R$ 2.000","CLT",0],
-["Vendedor(a) externo","Agro Tocantins","Comercial e vendas","Palmas","R$ 2.000 + comissão","CLT",0],
-["Motorista carreteiro","Rota Madeira Transportes","Logística e transporte","Porto Velho","R$ 3.800","CLT",0],
-["Auxiliar de cozinha","Restaurante Mar Azul","Gastronomia","Fortaleza","R$ 1.600","CLT",0],
-["Assistente financeiro","Grupo Horizonte","Finanças","São Paulo","R$ 3.000","CLT",0],
-["Operador(a) de colheitadeira","Agro Cerrado","Agro e rural","Goiânia","R$ 3.500","Temporário",0],
-["Auxiliar de enfermagem","Clínica Vida Sul","Saúde","Curitiba","R$ 2.400","CLT",0]];
-
-// [serviço, categoria, contratante, cidade, valor, unidade, quando]
-const RAW_BICOS=[
-["Pedreiro para levantar muro de 15 metros","Pedreiro e servente","Seu Antônio",CP,"150","diária","Seg a sex, 7h às 17h"],
-["Servente de pedreiro","Pedreiro e servente","Construtora Alicerce do Pará",CP,"90","diária","Começa amanhã, 7h"],
-["Carpinteiro para reformar telhado","Pedreiro e servente","Dona Francisca","Irituia","180","diária","Próxima semana"],
-["Diarista para limpeza de casa","Diarista e limpeza","Dona Raimunda",CP,"120","diária","Sábado, 8h"],
-["Faxina pós-obra em loja","Diarista e limpeza","Magazine Rio Guamá",CP,"200","empreitada","Quinta-feira"],
-["Roçagem de terreno 20x40","Roçagem e capina","Sr. José Carlos",CP,"250","empreitada","Esta semana"],
-["Capina de quintal","Roçagem e capina","Dona Benedita","Ourém","80","diária","Sexta, 7h"],
-["Colheita de laranja na safra","Colheita","Sítio Laranjal",CP,"2","caixa colhida","Segunda, 6h"],
-["Apanhador de açaí","Colheita","Açaizal Santa Rita","Ourém","12","rasa","Todo dia, 5h"],
-["Colheita de pimenta-do-reino","Colheita","Fazenda Pimental","Garrafão do Norte","100","diária","A partir de segunda"],
-["Eletricista para trocar fiação e chuveiro","Eletricista e encanador","Mariana Costa",CP,"40","hora","Amanhã, 14h"],
-["Encanador para vazamento na pia","Eletricista e encanador","Bar do Zé",CP,"35","hora","Hoje"],
-["Pintor para casa de 2 quartos","Pintura","Dona Lúcia",CP,"800","empreitada","Começa dia 10"],
-["Frete com caminhonete até Ourém","Frete e mudança","Carlos Mendes",CP,"150","viagem","Sexta de manhã"],
-["Ajudante de mudança","Frete e mudança","Família Souza",CP,"80","meio período","Sábado, 8h"],
-["Cuidador(a) de idosa à noite","Cuidador(a)","Família Souza",CP,"100","noite","Seg, qua e sex"],
-["Babá meio período (tarde)","Cuidador(a)","Juliana Reis",CP,"15","hora","Seg a sex, 13h às 18h"],
-["Garçom para festa de aniversário","Garçom e eventos","Espaço Festa Poço",CP,"120","evento","Sábado, 18h à meia-noite"],
-["Ajudante de cozinha para casamento","Garçom e eventos","Buffet Delícias do Pará","Capanema","130","evento","Dia 14, a partir das 15h"]];
-
-// [nome, serviço, cidade, detalhe, valor]
-const RAW_WORKERS=[
-["Lucas Martins","Pedreiro",CP,"8 anos de experiência. Disponível hoje.","R$ 150 por diária"],
-["Ana Paula Lima","Diarista",CP,"Limpeza de casa e escritório. Tem referências.","R$ 120 por diária"],
-["Josué Santos","Tratorista","Irituia","CNH categoria C. Safra de laranja e pimenta.","R$ 130 por diária"],
-["Keila Rodrigues","Operadora de caixa",CP,"2 anos em supermercado.","a combinar"],
-["Francisco Alves","Eletricista","Ourém","Instalação residencial. Atende cidades vizinhas.","R$ 40 por hora"],
-["Bruna Lopes","Técnica de enfermagem",CP,"COREN ativo. Plantão noturno.","R$ 180 por plantão de 12h"],
-["Raimundo Costa","Roçagem e capina","Garrafão do Norte","Tem roçadeira própria.","R$ 90 por diária"]];
 const CARGOS=["Operador de caixa","Vendedor","Auxiliar administrativo","Motorista","Técnico de enfermagem","Professor","Cozinheiro","Pedreiro","Tratorista","Recepcionista","Ajudante","Garçom","Operador de produção","Mecânico","Enfermeiro","Atendente"];
 const STOP=new Set(["de","da","do","das","dos","em","para","e","a","o"]);
 const matches=(q,hay)=>{const ws=norm(q).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));const h=norm(hay);return ws.every(w=>h.includes(w))};
@@ -1235,9 +1154,9 @@ async function secureLoad(k,d){let v;try{v=localStorage.getItem(k)}catch(e){retu
   if(v.startsWith("enc1:")){if(!CK)return d;try{return JSON.parse(await decStr(v))}catch(e){return d}}
   try{const o=JSON.parse(v);if(CK)secureSave(k,o);return o}catch(e){return d}}
 
-const BASE_JOBS=RAW_JOBS.map((r,i)=>({id:"j"+i,t:r[0],c:r[1],a:r[2],city:r[3],s:r[4],k:r[5],n:!!r[6],d:r[6]?0:1+(i*5)%9}));
-const BASE_BICOS=RAW_BICOS.map((r,i)=>({id:"b"+i,t:r[0],cat:r[1],who:r[2],city:r[3],v:r[4],u:r[5],when:r[6]}));
-const BASE_WORKERS=RAW_WORKERS.map((r,i)=>({id:"w"+i,nome:r[0],sv:r[1],city:r[2],det:r[3],price:r[4]}));
+const BASE_JOBS=[];
+const BASE_BICOS=[];
+const BASE_WORKERS=[];
 let posted=[],P=null,applied=new Set(),JOBS=[],BICOS=[],WORKERS=[];
 let CLOUD_VAGAS=[],CLOUD_WORKERS=[],LOCAL_SV=[];
 function buildData(servicos){
@@ -1440,7 +1359,7 @@ function confirmDelete(){
   });
 }
 const COMPANY="Chai Tecnologia";
-const CONTACT_EMAIL="";
+const CONTACT_EMAIL="chaitechnologia@gmail.com";
 $("#fMail").textContent=CONTACT_EMAIL?`E-mail: ${CONTACT_EMAIL}`:"E-mail: em breve";
 const contactTxt=()=>CONTACT_EMAIL?`pelo e-mail ${CONTACT_EMAIL}`:"pelo assistente de ajuda do site (o e-mail de contato será publicado aqui)";
 function openPolicy(){
@@ -1504,11 +1423,13 @@ function renderHome(){
   $("#hBicos").textContent=BICOS.filter(b=>inPlace(b.city)).length;
   $("#hComps").textContent=new Set(base.map(j=>j.c)).size;
   const fresh=base.filter(j=>(j.d||0)===0);
-  $("#hNew").textContent=fresh.length;
+  $("#hEye").innerHTML=fresh.length?`<span id="hNew">${fresh.length}</span> ${fresh.length===1?"vaga nova":"vagas novas"} hoje`:"Novo na região · anunciar é grátis";
+  $("#hStats").hidden=!base.length&&!BICOS.some(b=>inPlace(b.city));
   $("#artRows").innerHTML=fresh.slice(0,4).map(j=>`<div class="art-row"><span class="lg" style="background:${colorFor(j.c)}">${esc(initials(j.c))}</span><div><b>${esc(j.t)}</b><small>${esc(j.c)}</small></div><em>${esc(j.s.split(" +")[0])}</em></div>`).join("");
   const svg=(p,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $("#areas").innerHTML=TILES.map(([a,label,p])=>{const n=base.filter(j=>j.a===a).length;return `<button class="area-tile" data-area="${a}">${svg(p,"big")}${svg(p,"ic")}<strong>${label}</strong><small>${n} ${n===1?"vaga":"vagas"}</small></button>`}).join("")
-    +`<button class="area-tile g" data-go="bicos">${svg(BICO_ICON,"big")}${svg(BICO_ICON,"ic")}<strong>Bicos e diárias</strong><small>${BICOS.filter(b=>inPlace(b.city)).length} bicos</small></button>`;
+  $("#areas").innerHTML=TILES.map(([a,label,p])=>{const n=base.filter(j=>j.a===a).length;return `<button class="area-tile" data-area="${a}">${svg(p,"big")}${svg(p,"ic")}<strong>${label}</strong><small>${n?`${n} ${n===1?"vaga":"vagas"}`:"Em breve"}</small></button>`}).join("")
+    +`<button class="area-tile g" data-go="bicos">${svg(BICO_ICON,"big")}${svg(BICO_ICON,"ic")}<strong>Bicos e diárias</strong><small>${(n=>n?`${n} ${n===1?"bico":"bicos"}`:"Em breve")(BICOS.filter(b=>inPlace(b.city)).length)}</small></button>`;
+  if(!fresh.length)$("#artRows").innerHTML=`<div class="art-row"><span class="lg" style="background:var(--brand)">+</span><div><b>As primeiras vagas aparecem aqui</b><small>Anuncie grátis até 28/02/2027</small></div><em></em></div>`;
   renderSeo();
 }
 const BICO_ICON='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
@@ -1544,6 +1465,7 @@ function renderSeo(){
   else if(S.seo==="area")items=AREAS.map(a=>[a,a,JOBS.filter(j=>j.a===a&&inPlace(j.city)).length]);
   else items=CARGOS.map(k=>[k,k,JOBS.filter(j=>inPlace(j.city)&&matches(k,j.t)).length]);
   items=items.filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,8);
+  $("#seoList").innerHTML=items.length?"":`<div class="empty">Ainda não há vagas publicadas aqui. <button class="link" data-act="publicar">Anuncie a primeira</button></div>`;if(!items.length)return;
   $("#seoList").innerHTML=items.map(([k,l,n],i)=>`<button class="trend-item" data-seoq="${esc(k)}"><span class="rank">${i+1}</span><span class="mn"><strong>${esc(l)}</strong><small>${n} ${n===1?"vaga":"vagas"}</small></span>${ARROW}</button>`).join("");
 }
 $("#areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(!b)return;resetFilters();S.area=b.dataset.area;go("vagas");renderJobs()});
@@ -1609,14 +1531,14 @@ function jobCard(j){
     <div class="jc-acts"><button class="btn btn-ghost" data-job="${j.id}">Ver detalhes</button>${j.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-apply="${j.id}" ${done?"disabled":""}>${done?"Candidatura enviada ✓":"Candidatar-se"}</button>`}</div>
   </article>`;
 }
-const emptyHTML=(t,btn)=>`<div class="empty"><span class="e-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><strong>${t}</strong><span class="muted">Tente outra região ou outro filtro.</span>${btn||""}</div>`;
+const emptyHTML=(t,btn,sub)=>`<div class="empty"><span class="e-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><strong>${t}</strong><span class="muted">${sub||"Tente outra região ou outro filtro."}</span>${btn||""}</div>`;
 function renderJobs(){
   syncFilterUI();renderQuick();
   const list=jobList();
   const label=S.saved?(list.length===1?"salva":"salvas"):S.match?"para o seu perfil":S.q?`para “${esc(S.q)}”`:S.area?`de ${esc(S.area)}`:S.comp?`em ${esc(S.comp)}`:"";
   $("#crumbQ").textContent=label?`› ${S.q||S.area||S.comp||(S.saved?"Salvas":"Para você")}`:"";
   $("#resCount").innerHTML=`${list.length} ${list.length===1?"vaga":"vagas"} ${label}<small>${esc(placeTxt().replace(/^\w/,c=>c.toUpperCase()))} · mais próximas primeiro</small>`;
-  $("#jobs").innerHTML=list.length?list.slice(0,S.limit).map(jobCard).join(""):emptyHTML(S.saved?"Você ainda não salvou nenhuma vaga":"Nenhuma vaga com esses filtros",`<button class="btn btn-ghost" id="emptyClear" style="border-radius:999px">Ver todas as vagas</button>`);
+  $("#jobs").innerHTML=list.length?list.slice(0,S.limit).map(jobCard).join(""):!JOBS.length&&!S.saved?emptyHTML("Ainda não há vagas publicadas",`<button class="btn btn-accent" data-act="publicar" style="border-radius:999px">Anunciar vaga grátis</button>`,"O Emprega Já está começando agora. As primeiras vagas aparecem aqui assim que forem publicadas."):emptyHTML(S.saved?"Você ainda não salvou nenhuma vaga":"Nenhuma vaga com esses filtros",`<button class="btn btn-ghost" id="emptyClear" style="border-radius:999px">Ver todas as vagas</button>`);
   const ec=$("#emptyClear");if(ec)ec.onclick=()=>{resetFilters();renderJobs()};
   $("#moreBtn").hidden=list.length<=S.limit;$("#moreBtn").textContent=`Ver mais vagas (${Math.max(0,list.length-S.limit)})`;
 }
@@ -1653,7 +1575,7 @@ function renderBicos(){
     <div class="jc-top"><span class="lg" style="background:${colorFor(b.who)}">${esc(initials(b.who))}</span><div class="mn"><h3>${esc(b.t)} ${isDest(b)?'<span class="pill dest">★ Destaque</span> ':""}${b.mine?'<span class="pill">Seu bico</span>':""}</h3><p class="co">${esc(b.who)}${b.mine||b.real?"":'<span class="ex">exemplo</span>'}</p></div><div style="text-align:right"><span class="price">R$ ${esc(b.v)}</span><br><small class="muted">por ${esc(b.u)}</small></div></div>
     <ul class="meta"><li>${I.clock}${esc(b.when)}</li><li>${I.pin}${cityLabel(b.city)}</li><li>${esc(b.cat)}</li></ul>
     <div class="jc-acts"><button class="btn btn-ghost" data-bico="${b.id}">Ver detalhes</button>${b.mine?`<button class="btn btn-plain" data-go="contratante">Gerenciar</button>`:`<button class="btn btn-accent" data-chat="bico:${b.id}">Tenho interesse</button>`}</div>
-  </article>`).join(""):emptyHTML("Nenhum bico com esse filtro");
+  </article>`).join(""):BICOS.length?emptyHTML("Nenhum bico com esse filtro"):emptyHTML("Ainda não há bicos publicados",`<button class="btn btn-accent" data-act="publicar" style="border-radius:999px">Anunciar bico grátis</button>`,"Precisa de alguém para um serviço? Anuncie aqui e receba interessados pelo chat.");
 }
 function openBico(id){
   const b=BICOS.find(x=>x.id===id);if(!b)return;
@@ -2652,6 +2574,7 @@ renderAll();show(/[=&]/.test(location.hash)?"inicio":location.hash.slice(1)||"in
   applied=new Set(await secureLoad("ej-candidaturas",[]));
   const servicos=await secureLoad("ej-servicos",[]);
   CONVS=await secureLoad("ej-chat",null)||seedConvs();
+  Object.keys(CONVS).forEach(k=>{if(/^(job|bico|worker):[jbw]d+$/.test(k))delete CONVS[k]});
   C=await secureLoad("ej-empresa",null);
   if(locked("cand")){P_LOCK=P;P=null}
   if(locked("emp")){C_LOCK=C;C=null}
